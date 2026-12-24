@@ -4,17 +4,59 @@ import { tracks } from "../data/tracks";
 import { recording } from "../components/rave/recording";
 import { finish, fps, sample, silent } from "../components/rave/score";
 
+// Media-clock spot checks from the masters, independent of the Python masks.
+const handoffs: Record<
+  string,
+  { seven: number[]; bassist: number[]; samples: number[] }
+> = {
+  break: {
+    seven: [19, 70, 229.5],
+    bassist: [52, 79.9, 128.5, 228.2],
+    samples: [1],
+  },
+  cheese: { seven: [13, 85, 149, 240], bassist: [], samples: [78] },
+  ride: {
+    seven: [16.5, 48, 142],
+    bassist: [10.5, 74.9, 116, 231.6],
+    samples: [22, 180],
+  },
+  mama: {
+    seven: [9, 15, 135, 196],
+    bassist: [14, 125, 146],
+    samples: [22, 203],
+  },
+  broke: {
+    seven: [11, 43, 119, 174],
+    bassist: [61.4, 107],
+    samples: [9, 19.5, 25, 170],
+  },
+};
+
 test.each(tracks)(
   "the $id cue file covers the master and routes its parts",
-  ({ id, seconds }) => {
+  ({ id, seconds, vocals }) => {
     const bytes = readFileSync(`public/audio/${id}.cues`);
     const frames = recording(Uint8Array.from(bytes).buffer, seconds, id);
+    const checks = handoffs[id];
+    if (checks) {
+      expect(frames).toHaveLength(Math.round(seconds * fps));
+      for (const role of ["seven", "bassist"] as const) {
+        for (const time of checks[role]) {
+          const cue = sample(frames, time);
+          expect(cue[role], `${role} at ${time}s`).toBeGreaterThan(0);
+          expect(cue[role === "seven" ? "bassist" : "seven"]).toBe(0);
+        }
+      }
+      for (const time of checks.samples) {
+        const cue = sample(frames, time);
+        expect(cue.keys, `sample at ${time}s`).toBeGreaterThan(0);
+        expect(cue).toMatchObject({ seven: 0, bassist: 0, backing: 0 });
+      }
+    }
     expect(frames[0].blackout).toBe(1);
     expect(frames.at(-1)?.blackout).toBe(1);
-    expect(frames.some((f) => f.seven > 0)).toBe(id !== "louder");
-    expect(frames.some((f) => f.bassist > 0)).toBe(
-      id === "louder" || id === "move",
-    );
+    expect(frames.some((f) => f.seven > 0)).toBe(vocals !== "bassist");
+    expect(frames.some((f) => f.bassist > 0)).toBe(vocals !== "seven");
     expect(frames.some((f) => f.laugh && f.vocal)).toBe(false);
     expect(
       frames.some((f) => (f.pick && !f.lead) || (f.pluck && !f.bass)),

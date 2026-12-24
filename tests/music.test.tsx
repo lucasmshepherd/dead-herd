@@ -164,13 +164,30 @@ test("Play all follows the release order and stops after the final recording", (
   expect(button("Play")).toBeTruthy();
 });
 
-test("the lyrics view displays the supplied lyrics without production notes", () => {
+function mockShowModal() {
   Object.defineProperty(HTMLDialogElement.prototype, "showModal", {
     configurable: true,
     value: function (this: HTMLDialogElement) {
       this.open = true;
     },
   });
+}
+
+test("the footer and About dialog link to the label in a new tab", () => {
+  mockShowModal();
+  render(<Home />);
+  fireEvent.click(button("About"));
+  for (const role of ["contentinfo", "dialog"]) {
+    const link = within(screen.getByRole(role)).getByRole("link", {
+      name: "Vellmont Music",
+    });
+    expect(link.getAttribute("href")).toBe("https://vellmontmusic.com");
+    expect(link.getAttribute("target")).toBe("_blank");
+  }
+});
+
+test("the lyrics view displays the supplied lyrics without production notes", () => {
+  mockShowModal();
   render(<Home />);
   fireEvent.click(button("Lyrics for " + tracks[1].title));
   const lyrics = screen.getByRole("dialog").textContent;
@@ -223,12 +240,7 @@ test("switching banners does not interrupt the selected audio and buttons target
   checkSlide(2);
   expect(media.getAttribute("src")).toBe(tracks[1].audio);
   expect(media.paused).toBe(false);
-  Object.defineProperty(HTMLDialogElement.prototype, "showModal", {
-    configurable: true,
-    value: function (this: HTMLDialogElement) {
-      this.open = true;
-    },
-  });
+  mockShowModal();
   fireEvent.click(within(hero).getByRole("button", { name: "Lyrics" }));
   expect(screen.getByRole("dialog").textContent).toContain(tracks[2].lyrics);
 });

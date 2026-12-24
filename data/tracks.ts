@@ -1,5 +1,6 @@
 export interface Track {
   id: string;
+  vocals: "seven" | "duet" | "bassist";
   background: string;
   headline: string;
   title: string;
@@ -14,6 +15,7 @@ export interface Track {
 export const tracks: Track[] = [
   {
     id: "bite",
+    vocals: "seven",
     background: "/images/hero.webp",
     headline: "/images/featured-title.webp",
     title: "Who Taught the Sheep to Bite?",
@@ -38,6 +40,7 @@ export const tracks: Track[] = [
   },
   {
     id: "floor",
+    vocals: "seven",
     background: "/images/floor-hero.webp",
     headline: "/images/floor-title.webp",
     title: "The Floor Hits Back",
@@ -62,6 +65,7 @@ export const tracks: Track[] = [
   },
   {
     id: "louder",
+    vocals: "bassist",
     background: "/images/louder-hero.webp",
     headline: "/images/louder-title.webp",
     title: "I Thought the End Would Be Louder",
@@ -86,6 +90,7 @@ export const tracks: Track[] = [
   },
   {
     id: "drop",
+    vocals: "seven",
     background: "/images/drop-hero.webp",
     headline: "/images/drop-title.webp",
     title: "Dead Till The Drop",
@@ -110,6 +115,7 @@ export const tracks: Track[] = [
   },
   {
     id: "move",
+    vocals: "duet",
     background: "/images/move-hero.webp",
     headline: "/images/move-title.webp",
     title: "Nobody Move",
@@ -119,5 +125,130 @@ export const tracks: Track[] = [
     cover: "/images/single-4.webp",
     alt: "A hooded figure in a white mask beneath a tower of loudspeakers against an orange sky",
     audio: "/audio/move.mp3",
+  },
+  {
+    id: "break",
+    vocals: "duet",
+    background: "/images/break-hero.webp",
+    headline: "/images/break-title.webp",
+    title: "Born to Break",
+    lyrics:
+      "Hush, little baby\nDon't you cry\nTonight's the night\nYou learn to fly\n\nBorn to break!\n\nLittle glass body, little black heart\nWhole lot of trouble in a little work of art\nOne short life, one long flight\nOne little mama to light up the night\n\nRound and round like a satellite\nOut of orbit\nSay goodnight\n\nSay goodnight\n\nOne kiss, one flash, whole world shakes\nMy baby, my baby was born to break\nOne kiss, one flash, whole world shakes\n\nBorn to break!\nBorn to break!\nBorn to break!\nBorn to break!\n\nShort life, long shadow, pretty little thing\nEverybody watching what tomorrow gonna bring\nNo slow dance, no second chance\nOne last kiss with the promised land\n\nEverybody make a wish\nNobody ask the star\nEverybody make a wish\nNobody ask the star\n\nFly\nLittle Molotov\n\nDown, down, down, down, down, down, down, down\nDown, down, down, down, down, down, down, down\nDown, down, down!\n\nOne kiss, one flash, whole world shakes\nMy baby, my baby was born to break\nOne kiss, one flash, whole world shakes\nMy baby, my baby was born to break\n\nBorn to break!\nBorn to break!\nBorn to break!\n\nBorn to break!\nBorn to break!\n\nBorn to break.",
+    seconds: 256.8,
+    wave: [
+      34, 41, 51, 51, 50, 54, 52, 52, 54, 57, 55, 55, 55, 46, 40, 38, 61, 57,
+      58, 58, 59, 57, 56, 57, 58, 48, 51, 57, 57, 59, 58, 60, 58, 58, 54, 52,
+      53, 78, 76, 77, 77, 76, 77, 75, 73, 69, 54, 66, 71, 70, 70, 71, 71, 71,
+      70, 61, 49, 48, 78, 75, 78, 75, 77, 77, 75, 74, 66, 66, 69, 57, 58, 57,
+      59, 60, 58, 59, 59, 60, 60, 81, 78, 79, 79, 81, 80, 79, 79, 79, 68, 74,
+      79, 80, 79, 79, 81, 79, 80, 80, 76, 62, 60, 43, 43, 42, 42, 59, 54, 49,
+      44, 44, 69, 68, 68, 66, 64, 63, 65, 64, 64, 58, 51, 81, 83, 82, 83, 83,
+      82, 83, 82, 67, 71, 71, 68, 67, 80, 81, 83, 81, 84, 84, 86, 85, 70, 69,
+      76, 88, 88, 88, 88, 88, 88, 88, 85, 80, 82, 81, 48, 45, 46, 51, 88, 97,
+      97, 96, 91, 80, 93, 94, 95, 94, 95, 93, 93, 92, 84, 87, 90, 23, 21, 11,
+    ],
+    cover: "/images/single-5.webp",
+    alt: "A cracked heart with moth wings over an industrial skyline",
+    audio: "/audio/break.mp3",
+  },
+  {
+    id: "cheese",
+    vocals: "seven",
+    background: "/images/cheese-hero.webp",
+    headline: "/images/cheese-title.webp",
+    title: "Everybody Say Cheese",
+    lyrics:
+      "I wore the blue dress like everybody said\nSpent forty-five minutes with the back of my head\nMade Daddy his coffee the way that he likes\nRemembered the candles, remembered the ice\n\nMy brother brought someone he met yesterday\nThey found her a chair and I gave mine away\nIt's funny the things you get used to somehow\nI used to get angry\nI don't anymore now\n\nLook at me, look at me\nJust for a second, everybody please\nMama come closer, Daddy don't leave\nIsn't it lovely when you're looking at me?\n\nOne, two, three\nEverybody say cheese\n\nEverybody say cheese\n\nI know who's allergic\nI know who can't drive\nI know who needs calling to know they're alive\nI know all the stories they tell every year\nSometimes they'll tell mine like I wasn't there\n\nThey laughed about Christmas when I was thirteen\nThe year I got nothing by accident, supposedly\nI laughed a little harder than everyone else\nI've gotten so good at forgetting myself\n\nLook at me, look at me\nJust for a second, everybody please\nMama come closer, Daddy don't leave\nIsn't it lovely when you're looking at me?\n\nOne, two, three\nEverybody say cheese\n\nEverybody say cheese\n\nThere's a little red light on the front of the lens\nAnd a little white square where the photograph ends\nAnd somewhere between those two little things\nI finally had the attention of kings\n\nNobody talking, nobody turning\nNobody asking what I had been earning\nNobody laughing unless I said so\nAnd nobody moved until I let go!\n\nLook at me, look at me\nJust for a second, everybody please\nMama come closer, Daddy don't leave\nIsn't it lovely when you're looking at me?\n\nOne, two, three\nLook at me!\n\nOne, two, three\nLook at me!\n\nWe had the strongest family tree\nIn the whole damn town\n\nTook me one night\nTo cut 'em all down.",
+    seconds: 267.6,
+    wave: [
+      9, 14, 20, 23, 45, 50, 26, 37, 57, 39, 40, 51, 51, 35, 38, 56, 53, 36,
+      39, 48, 47, 32, 41, 68, 60, 44, 47, 67, 55, 46, 57, 71, 55, 32, 37, 33,
+      26, 46, 63, 67, 63, 64, 65, 67, 63, 66, 70, 33, 24, 38, 45, 70, 66, 72,
+      77, 70, 66, 70, 69, 62, 45, 56, 59, 59, 50, 62, 69, 62, 46, 55, 57, 59,
+      38, 29, 56, 58, 50, 51, 60, 53, 46, 54, 49, 28, 28, 24, 35, 41, 51, 66,
+      74, 67, 70, 68, 71, 67, 72, 72, 21, 20, 33, 59, 73, 75, 78, 81, 74, 72,
+      79, 69, 26, 21, 26, 22, 24, 21, 29, 60, 57, 38, 41, 68, 62, 36, 33, 75,
+      69, 69, 70, 77, 66, 53, 47, 73, 69, 72, 68, 71, 68, 76, 74, 62, 65, 65,
+      68, 84, 83, 83, 91, 82, 84, 89, 90, 88, 89, 90, 92, 90, 90, 88, 78, 30,
+      18, 22, 21, 14, 14, 18, 28, 23, 17, 13, 15, 97, 88, 94, 96, 85, 22, 10,
+    ],
+    cover: "/images/single-6.webp",
+    alt: "A skull reflected in an instant camera among family photos and bare branches",
+    audio: "/audio/cheese.mp3",
+  },
+  {
+    id: "ride",
+    vocals: "duet",
+    background: "/images/ride-hero.webp",
+    headline: "/images/ride-title.webp",
+    title: "Ride Slow",
+    lyrics:
+      "You know why I drive so slow?\n\nI want 'em to see me.\n\nLet the motherfucker breathe!\nLet the motherfucker breathe!\n\nBlack paint, black plates, little bit of chrome\nEverybody looking like the devil coming home\nLeft hand leather, right hand gold\nGot a couple old ghosts that I take down this road\n\nUsed to roll their windows up when I walked by\nNow they roll their windows down when I drive by\nI ain't in a hurry, I ain't running from a thing\nEvery red light doing me a favor, baby\n\nRide slow\nRide slow\nRide slow\nLet the motherfucker breathe!\n\nBlack on black, gold on my teeth\nRolling through the city at funeral speed\nFuneral speed!\nFuneral speed!\nFuneral speed!\nFuneral speed!\n\nTwenty on the dash, ten years on my mind\nCouple hundred horses, I take my fucking time\nEngine sound sick like it's coughing up a lung\nGot the whole damn trunk speaking in tongues\n\nPreacher on the corner put his cigarette out\nOld lady next door know what I'm about\nEverybody asking who the funeral for\nThe man I used to be\nHe don't live here no more\n\nRide slow\nRide slow\nRide slow\nLet the motherfucker breathe!\n\nBlack on black, gold on my teeth\nRolling through the city at funeral speed\n\nNo sirens\nNo lights\nNo witnesses\nJust me and my consequences\n\nTurn that shit\nTurn that shit\n\nRide slow\nRide slow\nLet the motherfucker breathe!\n\nRide slow\nRide slow\nRide slow\nFuneral speed\n\nWe could've taken the highway.\nI know.",
+    seconds: 251.76,
+    wave: [
+      46, 46, 42, 46, 48, 51, 41, 46, 41, 37, 66, 46, 39, 48, 47, 45, 46, 48,
+      49, 47, 47, 46, 61, 68, 65, 66, 67, 67, 63, 62, 67, 63, 64, 65, 60, 62,
+      64, 70, 65, 60, 64, 68, 69, 66, 50, 63, 59, 70, 64, 58, 70, 67, 68, 62,
+      59, 61, 61, 61, 60, 58, 61, 62, 62, 64, 61, 63, 64, 66, 64, 62, 65, 65,
+      69, 70, 64, 65, 71, 76, 70, 63, 54, 54, 60, 63, 60, 61, 64, 70, 63, 63,
+      65, 67, 70, 64, 63, 62, 64, 71, 61, 48, 35, 32, 51, 65, 63, 64, 65, 67,
+      65, 66, 67, 70, 70, 86, 58, 78, 73, 53, 85, 58, 49, 56, 54, 81, 84, 79,
+      81, 80, 79, 84, 77, 78, 78, 72, 70, 71, 72, 72, 72, 70, 71, 74, 74, 81,
+      70, 70, 72, 73, 80, 74, 74, 76, 76, 94, 79, 54, 56, 63, 60, 58, 55, 54,
+      57, 96, 69, 40, 35, 72, 97, 95, 90, 93, 93, 93, 88, 84, 84, 84, 91, 77,
+    ],
+    cover: "/images/single-7.webp",
+    alt: "A black hearse with blazing headlights against an orange sunset",
+    audio: "/audio/ride.mp3",
+  },
+  {
+    id: "mama",
+    vocals: "duet",
+    background: "/images/mama-hero.webp",
+    headline: "/images/mama-title.webp",
+    title: "Mama Six Stories Tall",
+    lyrics:
+      "They painted my mama on a building.\nThat's beautiful.\nShe used to live there.\n\nMama...\n\nMama did hair on the corner of Fifth\nCould fix a broken heart with a comb and a clip\nBible on the counter, cigarette on her lip\nEverybody got a story, everybody got a tip\n\nThen the rent went up and the people went missing\nNow they sell our memories in limited editions\nTwelve-dollar coffee where the old folks played chess\nFunny how they love us when there's nobody left\n\nMama six stories tall\nBut she don't live here no more\nThey gave her the whole damn wall\nCouldn't spare her one door\nEverybody know her face\nEverybody come around\nMy mama six stories tall\nAnd her mail come to my house\n\nMail come to my house\nMail come to my...\n\nYo, yo\nI laid the brick, I poured the foundation\nBuilt a little heaven for another man's vacation\nKnow every pipe, every wire, every beam\nCan't afford a bedroom in my own damn dream\nAin't that a bitch?\n\nTook the jazz, took the blues\nTook the holes in our shoes\nPut a price on the pain, called it something brand new\nYou can love a whole community\nWithout loving anybody in it\nLet that sit a minute\n\nMama six stories tall\nBut she don't live here no more\nThey gave her the whole damn wall\nCouldn't spare her one door\nEverybody know her face\nEverybody come around\nMy mama six stories tall\nAnd her mail come to my house\n\nMail come to my house\n\nExcuse me\nCould you move?\nI'm trying to get a picture of the lady.\n\nBaby, that's me.",
+    seconds: 213.96,
+    wave: [
+      18, 21, 20, 22, 23, 56, 53, 37, 31, 35, 34, 38, 30, 62, 46, 38, 39, 38,
+      40, 42, 36, 47, 67, 41, 58, 60, 60, 63, 60, 67, 62, 71, 63, 63, 68, 68,
+      43, 34, 40, 37, 37, 60, 37, 40, 40, 38, 56, 45, 37, 57, 39, 38, 63, 33,
+      33, 30, 34, 55, 56, 52, 59, 53, 54, 66, 58, 56, 57, 54, 63, 58, 55, 62,
+      57, 57, 68, 64, 63, 42, 39, 56, 86, 87, 86, 86, 86, 83, 86, 86, 64, 60,
+      67, 85, 84, 86, 87, 86, 92, 87, 88, 56, 49, 61, 81, 83, 80, 80, 82, 89,
+      84, 83, 85, 74, 55, 82, 84, 81, 82, 85, 88, 83, 83, 60, 49, 66, 73, 49,
+      75, 70, 53, 82, 73, 59, 40, 49, 75, 81, 84, 89, 79, 82, 86, 80, 72, 45,
+      45, 81, 95, 96, 95, 96, 95, 96, 97, 86, 52, 55, 42, 30, 15, 29, 17, 29,
+      33, 15, 23, 20, 37, 85, 89, 89, 89, 94, 92, 89, 91, 73, 32, 51, 89, 58,
+    ],
+    cover: "/images/single-8.webp",
+    alt: "A mural of a woman in a headwrap on a boarded-up building between cranes",
+    audio: "/audio/mama.mp3",
+  },
+  {
+    id: "broke",
+    vocals: "duet",
+    background: "/images/broke-hero.webp",
+    headline: "/images/broke-title.webp",
+    title: "Cost Too Much To Be Broke",
+    lyrics:
+      "Your account has insufficient funds.\nI know.\nYou have been charged thirty-five dollars.\n\nFor knowing?\n\nThirty-five dollars for not having five\nHell of a cover charge just to be alive\nGot a coupon for a coffin if I purchase it today\nBut the interest might kill me 'fore the layaway\n\nRich man late, that's a grace period\nI'm a day late, they get real serious\nGod got a plan, everybody got a quote\nBut the devil got a pen and a reasonable note\n\nSign here.\n\nIt costs too much to be broke\nToo damn much to be broke\nEverybody laughing all the way to the bank\nAnd I'm the motherfucking joke\n\nLord, ain't it strange\nHow a dollar makes change?\nBut the less you got\nThe more you pay\n\nToo much\nToo much\nToo much\n\nBought a pair of boots for twenty-nine ninety-nine\nBy the end of the month had the pavement behind\nBought another pair, then another pair\nTwo hundred fifty on a fifty-dollar shoe\nThat's mathematics\n\nMy landlord got a landlord, landlord got a yacht\nMy doctor got a doctor, I got whatever I got\nMy therapist said happiness is something from within\nAnd then she charged a hundred eighty just to tell me that again\n\nBitch, I'm cured.\n\nIt costs too much to be broke\nToo damn much to be broke\nEverybody laughing all the way to the bank\nAnd I'm the motherfucking joke\n\nLord, ain't it strange\nHow a dollar makes change?\nBut the less you got\nThe more you pay\n\nWould you like to check your balance?\n\nHow much is it to look?",
+    seconds: 190.04,
+    wave: [
+      40, 40, 42, 37, 34, 35, 38, 36, 34, 26, 22, 30, 28, 63, 70, 48, 25, 29,
+      24, 45, 59, 66, 57, 65, 61, 68, 72, 62, 63, 61, 60, 74, 70, 60, 59, 58,
+      63, 60, 65, 73, 61, 63, 58, 58, 73, 70, 58, 60, 41, 58, 60, 46, 75, 60,
+      63, 55, 60, 57, 26, 69, 60, 58, 63, 62, 59, 69, 63, 61, 56, 60, 64, 60,
+      72, 61, 61, 64, 62, 62, 59, 38, 39, 28, 44, 50, 45, 74, 69, 70, 66, 67,
+      72, 83, 66, 75, 63, 74, 69, 51, 68, 68, 67, 65, 65, 70, 80, 67, 70, 64,
+      70, 69, 75, 69, 52, 50, 52, 52, 58, 55, 57, 52, 51, 60, 58, 60, 42, 23,
+      30, 66, 65, 67, 65, 70, 62, 68, 73, 66, 66, 65, 63, 66, 66, 52, 49, 48,
+      55, 51, 46, 47, 41, 40, 41, 44, 44, 59, 77, 76, 73, 80, 77, 79, 71, 34,
+      23, 20, 32, 86, 97, 78, 79, 80, 80, 80, 84, 77, 45, 51, 49, 40, 46, 48,
+    ],
+    cover: "/images/single-9.webp",
+    alt: "A shattered piggy bank with a curling receipt and coins flying out",
+    audio: "/audio/broke.mp3",
   },
 ];

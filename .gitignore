@@ -1,5 +1,7 @@
 node_modules/
 .next/
+.audio-review/
+__pycache__/
 out/
 coverage/
 *.tsbuildinfo

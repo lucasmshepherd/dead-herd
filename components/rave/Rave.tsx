@@ -137,12 +137,12 @@ export default function Rave({
       });
       worker.onmessage = (e: MessageEvent<Cue[]>) => {
         if (abort.signal.aborted) return;
-        // Keep register-based handoffs for the duet and local uploads.
-        if (!file && track.id !== "move")
+        // Keep register-based handoffs for duets and local uploads.
+        if (!file && track.vocals !== "duet")
           for (const cue of e.data) {
             const voice = Math.max(cue.seven, cue.bassist);
-            cue.seven = track.id === "louder" ? 0 : voice;
-            cue.bassist = track.id === "louder" ? voice : 0;
+            cue.seven = track.vocals === "bassist" ? 0 : voice;
+            cue.bassist = track.vocals === "bassist" ? voice : 0;
           }
         ctrl.frames = file ? e.data : stageTrack(e.data, track.id);
         setStatus("");

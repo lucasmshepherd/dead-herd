@@ -5,6 +5,7 @@ import { tracks, type Track } from "../data/tracks";
 import { formatTime, usePlayer } from "../hooks/usePlayer";
 import { Icon } from "./Icon";
 import Featured from "./Featured";
+import LabelLink from "./LabelLink";
 import Player from "./Player";
 import Rave from "./rave/Rave";
 
@@ -28,6 +29,9 @@ const about: Panel = {
       <p>Part protest. Part party. Part psychological experiment.</p>
       <p>
         <strong>Turn it up. Scare the shepherd.</strong>
+      </p>
+      <p>
+        Our label · <LabelLink />
       </p>
     </>
   ),

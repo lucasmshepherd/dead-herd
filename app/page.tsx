@@ -1,3 +1,4 @@
+import LabelLink from "../components/LabelLink";
 import MusicPage from "../components/MusicPage";
 
 export default function Home() {
@@ -6,7 +7,10 @@ export default function Home() {
       <MusicPage />
       <footer className="wrap">
         <img src="/images/footer-ram.webp" alt="" />
-        <span>© 2026 Dead Herd</span>
+        <div className="credits">
+          <span>© 2026 Dead Herd</span>
+          <LabelLink />
+        </div>
         <a href="#top">Back to top</a>
       </footer>
     </>

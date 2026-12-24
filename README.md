@@ -1,6 +1,6 @@
 # Dead Herd
 
-A single-page Next.js App Router project with strict TypeScript, React, and responsive CSS. The project includes five MP3s, lyrics, waveform data, artwork, wordmark, emblem and local fonts.
+A single-page Next.js App Router project with strict TypeScript, React, and responsive CSS. The project includes ten singles with lyrics, waveforms, artwork and performance cues. Follow the [song import workflow](AGENTS.md#importing-dead-herd-singles) when adding a recording.
 
 ## Run locally
 
@@ -50,7 +50,9 @@ On “Nobody Move”, Seven sings lead and the bassist answers the low calls. Th
 
 `components/rave/expressions.ts` blends ten poses and controls each performer's gaze and blink timing. The four portrait textures share an eye shader with individual landmarks. The jaw, brows, cheeks and lip corners move on the face mesh. If you replace a portrait, update its eye landmarks and the texture coordinates in `portrait.ts`.
 
-Run `python scripts/rave_cues.py --song move --export-stems` to regenerate “Nobody Move” and its six mono 22.05 kHz analysis stems in `stems/move/`. Use `--song drop` for “Dead Till The Drop”. The WAVs stay outside the public player. Lyrics were transcribed from the recordings. The artwork prompts for [Nobody Move](scripts/move-art-prompts.txt) and [Dead Till The Drop](scripts/drop-art-prompts.txt) cover each banner, title and cover.
+Seven sings “Everybody Say Cheese” and trades lines with the bassist on “Born to Break”, “Ride Slow”, “Mama Six Stories Tall” and “Cost Too Much To Be Broke”. The keyboard handles the chopped hooks and automated bank messages.
+
+Run `python scripts/rave_cues.py --song ride --export-stems` to regenerate “Ride Slow” and its six mono 22.05 kHz analysis stems in `stems/ride/`. Substitute the track's URL fragment for `ride`. The WAVs stay outside the public player. Lyrics were transcribed from the recordings. Banner, title and cover prompts for recent singles are in `scripts/<id>-art-prompts.txt`.
 
 [The part log](data/rave-parts.csv) lists approximate sections in seconds, grouping gaps up to one second within a part. The cue files retain individual hits and rests. The parts were estimated from the stereo masters, so layered synths, drum samples and vocal chops can be ambiguous. Local uploads and unavailable cue files use the less precise browser worker.
 
@@ -67,6 +69,11 @@ The wardrobe and face coordinates in `components/rave` use the supplied artwork 
 - [I Thought the End Would Be Louder](http://localhost:41737/#louder)
 - [Dead Till The Drop](http://localhost:41737/#drop)
 - [Nobody Move](http://localhost:41737/#move)
+- [Born to Break](http://localhost:41737/#break)
+- [Everybody Say Cheese](http://localhost:41737/#cheese)
+- [Ride Slow](http://localhost:41737/#ride)
+- [Mama Six Stories Tall](http://localhost:41737/#mama)
+- [Cost Too Much To Be Broke](http://localhost:41737/#broke)
 
 Opening a track link selects the song and waits for the visitor to press Play. Clicking a cover starts playback immediately.
 

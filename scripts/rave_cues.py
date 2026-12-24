@@ -1,7 +1,7 @@
 """Bake the stereo masters into seekable 50 Hz performance cues.
 
 Run from the project root with Python, numpy, scipy, miniaudio and onnxruntime.
-Supply local model files under .next/audio-review, excluded from the site:
+Supply local model files under .audio-review, excluded from the site:
 ht.onnx = StemSplitio/htdemucs-6s-onnx / htdemucs_6s.onnx
 tags.onnx = arnoldatse/volutora-sound-models / efficientat-mn04-3s.onnx
 Use --reuse only when the masters and model files haven't changed.
@@ -17,7 +17,7 @@ from scipy.io import wavfile
 from scipy.ndimage import gaussian_filter1d, median_filter, maximum_filter1d
 from scipy.signal import find_peaks, resample_poly
 
-CACHE = Path(".next/audio-review")
+CACHE = Path(".audio-review")
 AUDIO = Path("public/audio")
 FPS = 50
 HOP = 441
@@ -30,6 +30,59 @@ SHOW = {
     "louder": ("bassist", 25, 292, []),
     "drop": ("seven", 20.2, 327.9, [(357.52, 359.3)]),
     "move": ("seven", 22.9, 325.7, [(19.76, 21.96), (328.38, 329.28), (333.58, 335.68)]),
+    "break": ("seven", 18, 249, []),
+    "cheese": ("seven", 12.4, 258.8, []),
+    "ride": ("seven", 17.8, 232, []),
+    "mama": ("seven", 16.6, 197, []),
+    "broke": ("seven", 15, 175, []),
+}
+
+# Live mic windows in seconds, reviewed against the isolated voices. The
+# remaining pitched chops, echoes and recorded announcements go to keys.
+# Within each window the stem envelope still controls every syllable/rest.
+SEVEN = {
+    "break": [(18, 20.7), (21.64, 24.74), (29.8, 38.18), (67.74, 79.36),
+              (80.66, 82), (88.86, 90.4), (97.28, 108.68), (142.44, 157.14),
+              (157.74, 161.4), (164.6, 167.2), (172.06, 190.62),
+              (221.56, 228), (228.86, 231), (254.24, 255.36)],
+    "cheese": [(12.36, 55.42), (57.24, 71.88), (72.8, 75.86), (84.46, 87.44),
+               (87.86, 109.56), (110.42, 147.24), (148.4, 151.46),
+               (160.06, 162.62), (163.26, 210.14), (212.44, 220.54),
+               (224.18, 232.26), (238.46, 245.54), (250.8, 256.88)],
+    "ride": [(15.86, 17.64), (45.8, 74.44), (76.16, 77.94), (79.96, 87.12),
+             (140.36, 144.86), (146.58, 148.36), (150.68, 168.72),
+             (170.8, 172.14), (177.92, 179.24), (192.04, 195.1), (205.78, 208.1),
+             (212.86, 215.2), (219.84, 222.36), (227, 228.1), (229.22, 231.18)],
+    "mama": [(8.56, 10.7), (14.56, 15.88), (27.48, 27.96), (41.48, 94.9),
+             (104.76, 107.6), (117.68, 120.6), (133.74, 145.46),
+             (146.24, 172.92), (182.84, 197.44)],
+    "broke": [(10.7, 11.38), (18.08, 19.1), (34.58, 60.92), (61.96, 89.96),
+              (117.96, 133.88), (135.26, 161.68), (173.12, 174.62)],
+}
+BASSIST = {
+    "break": [(51.74, 52.8), (79.36, 80.66), (108.68, 112.84),
+              (115.46, 116.7), (119.34, 120.64), (123, 124.18),
+              (127.44, 141.4), (170.66, 172.06), (190.62, 191.86),
+              (194.28, 195.7), (197.98, 199.16), (201.74, 203),
+              (228, 228.86), (235.52, 236.54)],
+    "ride": [(10.06, 12.12), (29.88, 31.76), (44.08, 45.8), (74.44, 76.16),
+             (77.94, 79.96), (87.12, 89.94), (93.76, 95.7), (100.86, 102.4),
+             (107.92, 109.5), (114.9, 140.36), (144.86, 146.58), (148.36, 150.68),
+             (168.72, 170.8), (183.62, 187.4), (198.24, 200.12), (231.36, 232.08)],
+    # Two short interjections overlap the end of "mail come to my house".
+    "mama": [(13.54, 14.56), (118.92, 119.36), (119.78, 120.2),
+             (120.56, 133.74), (145.46, 146.24)],
+    "broke": [(60.92, 61.96), (103.7, 117.96)],
+}
+
+# Restrict the headset to layered passages. Growls and distortion can
+# otherwise look like an independent second harmonic series.
+HARMONIES = {
+    "break": [(97.28, 108.68), (172.06, 190.62)],
+    "cheese": [(57.24, 69.94), (132, 145.3), (197.8, 210), (226, 232)],
+    "ride": [(72, 87.12), (143, 158), (192.04, 195.1), (205.78, 215.2)],
+    "mama": [(68, 90), (146.5, 169.8)],
+    "broke": [(63, 84.86), (135.3, 156.92)],
 }
 
 
@@ -207,6 +260,40 @@ def bake(song, rows, export_stems=False):
     # Demucs groups synthesizers with other instruments, not just piano.
     synth = piano + other
     keys = part(synth, .004, (o(152, 153, 154, 155, 156, 157, 158, 159) > .062) | (level(piano) > .005))
+    if song == "break":
+        # The stuttered vowel under the lullaby and the last music box
+        # bleed into guitar. The chimes are played by the keyboard.
+        lead *= intervals(timeline, (3.88, 18.8), (37.8, 221.5), (231, 251.78))
+        bells = intervals(timeline, (11.36, 18.44), (150, 157.7), (221.56, 229),
+                          (251.6, 254.2))
+        keys[bells] = part(synth, .001)[bells]
+    if song == "cheese":
+        lead *= intervals(timeline, (5.9, 9), (35, 41), (55.74, 69.94),
+                          (75.2, 107.5), (132.3, 145.2), (151.2, 161),
+                          (186.5, 195.1), (197.8, 238), (258.9, 264.2))
+        bells = intervals(timeline, (0, 5.9), (9, 12.36), (163, 175),
+                          (238, 249), (264.2, 267.6))
+        keys[bells] = part(synth, .001)[bells]
+    if song == "ride":
+        # The bowed intro and coda share the guitar stem with the riff.
+        strings = intervals(timeline, (0, 4.4), (7.28, 10.12), (215.6, 229.1))
+        lead[strings] = 0
+        synth = synth + guitar * np.repeat(strings, HOP)
+        keys[strings] = part(synth, .002)[strings]
+    if song == "mama":
+        # Keep the two short strummed fills. The opening brass swells
+        # and the ticking under the closing exchange are keyboard sounds.
+        lead *= intervals(timeline, (117.74, 121.1), (182.5, 185.86))
+        intro = intervals(timeline, (0, 16.42))
+        synth = synth + guitar * np.repeat(intro, HOP)
+        bells = intro | intervals(timeline, (186.6, 199.26), (208.94, 210.6))
+        keys[bells] = part(synth, .001)[bells]
+    if song == "broke":
+        # Brass stabs behind the verse leak into guitar.
+        lead *= intervals(timeline, (0, 6.18), (154.7, 161.64))
+        brass = intervals(timeline, (6.18, 8.48), (114.5, 118.4), (183.1, 189))
+        synth = synth + guitar * np.repeat(brass, HOP)
+        keys[brass] = part(synth, .002)[brass]
     if song == "move":
         # Audible distorted chords and strums, excluding the pitched
         # "name" echo and the gated synth that bleed into the guitar stem.
@@ -248,6 +335,16 @@ def bake(song, rows, export_stems=False):
               & (treble > .45 * percussion[:, 16:300].sum(axis=1)))
     hat[~cymbal | (maximum_filter1d(snare, 5) > 0)] = 0
     hits = kick + snare + hat > 0
+    if song == "break":
+        hits &= ~intervals(timeline, (18.94, 37.2), (150, 157.7), (251.6, 256.8))
+    if song == "mama":
+        hits &= ~intervals(timeline, (186.6, 198.86))
+    if song == "cheese":
+        # Camera shutters between the counts and the title are one-shots.
+        hits &= ~intervals(timeline, (69.92, 74.82), (109.52, 110.42),
+                           (145.38, 151.14), (238.8, 249), (251.1, 258.84), (264.2, 267.6))
+        for t in (4.08, 71.96, 109.8, 147.62, 248.84):
+            fx[round(t * FPS)] = 1
     if song == "move":
         # Don't play the closing music box, breaths or laughs as drum hits.
         hits &= ~intervals(timeline, (9.2, 15.6), (17.25, 29.34), (205.3, 218.6),
@@ -313,6 +410,10 @@ def bake(song, rows, export_stems=False):
     female, male = (vocal, muted) if vocalist == "seven" else (muted, vocal)
     if song == "move":
         female, male = move_voices(timeline, vocal)
+    if song in SEVEN:
+        female = vocal * intervals(timeline, *SEVEN[song])
+        male = vocal * intervals(timeline, *BASSIST.get(song, []))
+        vocal = np.maximum(female, male)
     # Previously excluded risers, processed replies and sampled choirs
     # have their own note envelope, independent of the live microphones.
     samples = np.maximum(0, untreated - vocal)
@@ -321,6 +422,8 @@ def bake(song, rows, export_stems=False):
     key_note, _ = pitched(synth, 11, 113, keys > .04)
     fx[loops | (maximum_filter1d(keys, 13) > .04) | (laugh > 0)] = 0
     backing = backing_vocal(voice_spec, vocal, vocalist == "bassist")
+    if song in HARMONIES:
+        backing *= intervals(timeline, *HARMONIES[song])
     if song == "move":
         backing[intervals(timeline, (0, 30), (205.3, 218.6), (325.6, 336))] = 0
     if song == "drop":

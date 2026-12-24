@@ -1649,133 +1649,6 @@ ride,Guitar,233.5,235.54
 ride,Guitar,242.2,251.42
 ride,Intro or outro,0.0,18.74
 ride,Intro or outro,231.08,251.76
-mama,Electronic drums,6.66,7.1
-mama,Electronic drums,29.2,29.22
-mama,Electronic drums,30.44,31.28
-mama,Electronic drums,32.3,32.54
-mama,Electronic drums,33.72,35.8
-mama,Electronic drums,37.02,37.86
-mama,Electronic drums,38.86,39.1
-mama,Electronic drums,40.3,42.38
-mama,Electronic drums,48.94,48.96
-mama,Electronic drums,55.54,55.56
-mama,Electronic drums,58.8,58.82
-mama,Electronic drums,62.08,62.1
-mama,Electronic drums,68.68,68.7
-mama,Electronic drums,71.92,71.94
-mama,Electronic drums,75.2,75.22
-mama,Electronic drums,81.82,81.94
-mama,Electronic drums,94.9,103.92
-mama,Electronic drums,107.98,108.0
-mama,Electronic drums,109.2,110.04
-mama,Electronic drums,111.06,111.26
-mama,Electronic drums,114.52,114.54
-mama,Electronic drums,115.76,116.66
-mama,Electronic drums,121.06,121.08
-mama,Electronic drums,122.3,123.12
-mama,Electronic drums,124.12,124.36
-mama,Electronic drums,125.56,127.62
-mama,Electronic drums,128.84,129.64
-mama,Electronic drums,130.84,132.48
-mama,Electronic drums,134.1,134.12
-mama,Electronic drums,135.32,137.36
-mama,Electronic drums,138.56,140.68
-mama,Electronic drums,141.82,141.84
-mama,Electronic drums,160.02,160.16
-mama,Electronic drums,163.26,163.28
-mama,Electronic drums,172.92,182.18
-mama,Electronic drums,198.88,198.9
-mama,Electronic drums,200.1,200.92
-mama,Electronic drums,202.12,202.14
-mama,Electronic drums,203.34,205.38
-mama,Electronic drums,206.56,207.4
-mama,Electronic drums,211.42,212.02
-mama,Electronic effects,42.0,42.02
-mama,Electronic effects,74.0,74.02
-mama,Electronic effects,90.4,90.42
-mama,Electronic effects,119.44,119.46
-mama,Electronic effects,140.74,140.76
-mama,Electronic effects,163.64,163.88
-mama,Drum kit,6.5,7.0
-mama,Drum kit,10.7,11.88
-mama,Drum kit,16.08,16.1
-mama,Drum kit,25.88,27.42
-mama,Drum kit,29.18,44.82
-mama,Drum kit,46.44,46.46
-mama,Drum kit,47.46,51.4
-mama,Drum kit,53.02,64.54
-mama,Drum kit,68.56,89.16
-mama,Drum kit,90.36,90.8
-mama,Drum kit,94.46,116.98
-mama,Drum kit,121.04,132.48
-mama,Drum kit,134.08,145.28
-mama,Drum kit,147.06,147.08
-mama,Drum kit,160.0,160.84
-mama,Drum kit,162.02,167.28
-mama,Drum kit,168.46,169.5
-mama,Drum kit,172.9,185.38
-mama,Drum kit,198.88,207.78
-mama,Drum kit,211.4,212.24
-mama,Keyboard,0.36,14.0
-mama,Keyboard,15.94,26.04
-mama,Keyboard,27.96,41.48
-mama,Keyboard,69.98,71.64
-mama,Keyboard,72.74,73.56
-mama,Keyboard,76.22,88.36
-mama,Keyboard,89.76,89.8
-mama,Keyboard,94.9,104.76
-mama,Keyboard,107.6,117.68
-mama,Keyboard,156.78,162.28
-mama,Keyboard,164.1,164.72
-mama,Keyboard,172.92,182.84
-mama,Keyboard,186.6,195.64
-mama,Keyboard,197.58,212.44
-mama,Female vocals,8.6,10.66
-mama,Female vocals,14.56,15.86
-mama,Female vocals,27.5,27.96
-mama,Female vocals,41.48,94.9
-mama,Female vocals,104.76,107.6
-mama,Female vocals,117.68,120.6
-mama,Female vocals,133.74,160.6
-mama,Female vocals,162.0,163.78
-mama,Female vocals,164.92,172.92
-mama,Female vocals,182.84,187.92
-mama,Female vocals,189.0,189.88
-mama,Female vocals,192.06,193.88
-mama,Female vocals,195.62,197.42
-mama,Male vocals,13.58,14.46
-mama,Male vocals,118.92,133.74
-mama,Male vocals,145.46,146.24
-mama,Backing vocals,68.68,69.84
-mama,Backing vocals,75.4,76.0
-mama,Backing vocals,89.06,89.22
-mama,Backing vocals,146.96,149.42
-mama,Backing vocals,150.5,152.12
-mama,Backing vocals,153.86,154.42
-mama,Backing vocals,155.42,155.88
-mama,Backing vocals,167.16,168.86
-mama,Bass guitar,7.64,8.86
-mama,Bass guitar,15.8,17.54
-mama,Bass guitar,25.86,27.6
-mama,Bass guitar,29.22,43.16
-mama,Bass guitar,48.92,49.76
-mama,Bass guitar,55.54,56.3
-mama,Bass guitar,58.82,59.62
-mama,Bass guitar,62.06,62.92
-mama,Bass guitar,68.76,91.66
-mama,Bass guitar,94.86,104.76
-mama,Bass guitar,107.98,117.86
-mama,Bass guitar,121.06,132.72
-mama,Bass guitar,134.1,145.5
-mama,Bass guitar,147.0,156.82
-mama,Bass guitar,160.3,169.74
-mama,Bass guitar,172.9,182.64
-mama,Bass guitar,198.84,208.64
-mama,Bass guitar,211.92,213.88
-mama,Guitar,117.74,121.1
-mama,Guitar,182.54,185.82
-mama,Intro or outro,0.0,1.94
-mama,Intro or outro,196.08,213.96
 broke,Electronic drums,35.46,35.48
 broke,Electronic drums,55.56,57.72
 broke,Electronic drums,58.98,60.52
@@ -1901,3 +1774,144 @@ broke,Guitar,3.28,6.18
 broke,Guitar,154.7,161.64
 broke,Intro or outro,0.0,15.94
 broke,Intro or outro,174.08,190.04
+mama,Electronic drums,6.62,7.04
+mama,Electronic drums,30.08,30.1
+mama,Electronic drums,31.3,32.14
+mama,Electronic drums,33.14,36.66
+mama,Electronic drums,37.86,38.72
+mama,Electronic drums,43.22,43.24
+mama,Electronic drums,46.5,46.52
+mama,Electronic drums,49.78,49.8
+mama,Electronic drums,53.08,56.38
+mama,Electronic drums,57.6,57.62
+mama,Electronic drums,59.64,59.66
+mama,Electronic drums,60.88,62.96
+mama,Electronic drums,64.16,66.66
+mama,Electronic drums,68.28,69.32
+mama,Electronic drums,82.66,82.68
+mama,Electronic drums,85.94,85.96
+mama,Electronic drums,105.04,105.06
+mama,Electronic drums,108.66,108.68
+mama,Electronic drums,109.88,110.72
+mama,Electronic drums,111.72,111.94
+mama,Electronic drums,113.12,115.18
+mama,Electronic drums,116.36,117.2
+mama,Electronic drums,120.22,121.46
+mama,Electronic drums,122.84,122.86
+mama,Electronic drums,124.88,124.9
+mama,Electronic drums,126.08,126.1
+mama,Electronic drums,127.5,128.14
+mama,Electronic drums,129.32,129.34
+mama,Electronic drums,131.36,133.0
+mama,Electronic drums,134.58,134.6
+mama,Electronic drums,135.8,141.08
+mama,Electronic drums,142.26,145.72
+mama,Electronic drums,147.56,147.58
+mama,Electronic drums,150.82,151.1
+mama,Electronic drums,154.02,154.04
+mama,Electronic drums,157.2,157.36
+mama,Electronic drums,158.56,158.58
+mama,Electronic drums,160.32,160.58
+mama,Electronic drums,163.64,163.94
+mama,Electronic drums,173.2,182.44
+mama,Electronic drums,186.0,186.02
+mama,Electronic drums,198.94,198.96
+mama,Electronic drums,200.14,200.98
+mama,Electronic drums,202.08,205.44
+mama,Electronic drums,206.62,207.46
+mama,Electronic drums,211.88,211.9
+mama,Electronic effects,71.96,72.38
+mama,Electronic effects,75.66,75.68
+mama,Electronic effects,77.7,77.72
+mama,Electronic effects,78.72,78.94
+mama,Electronic effects,80.16,80.18
+mama,Electronic effects,90.6,90.62
+mama,Electronic effects,160.54,160.56
+mama,Electronic effects,162.96,163.2
+mama,Electronic effects,199.06,199.08
+mama,Drum kit,6.08,7.0
+mama,Drum kit,10.12,10.26
+mama,Drum kit,13.5,13.68
+mama,Drum kit,15.66,15.68
+mama,Drum kit,16.88,17.4
+mama,Drum kit,20.16,21.02
+mama,Drum kit,27.78,47.32
+mama,Drum kit,48.32,69.66
+mama,Drum kit,72.76,73.0
+mama,Drum kit,76.04,76.28
+mama,Drum kit,79.32,83.24
+mama,Drum kit,84.24,93.98
+mama,Drum kit,95.68,126.1
+mama,Drum kit,127.3,132.98
+mama,Drum kit,134.56,145.7
+mama,Drum kit,147.48,147.74
+mama,Drum kit,149.9,151.22
+mama,Drum kit,153.12,154.3
+mama,Drum kit,156.34,171.5
+mama,Drum kit,173.18,186.22
+mama,Drum kit,198.92,211.9
+mama,Keyboard,0.34,42.32
+mama,Keyboard,44.84,46.02
+mama,Keyboard,47.72,48.9
+mama,Keyboard,70.66,71.74
+mama,Keyboard,74.42,76.04
+mama,Keyboard,77.9,78.52
+mama,Keyboard,82.86,90.28
+mama,Keyboard,96.08,105.02
+mama,Keyboard,109.06,118.42
+mama,Keyboard,126.48,126.6
+mama,Keyboard,129.34,130.12
+mama,Keyboard,160.76,162.34
+mama,Keyboard,163.96,166.88
+mama,Keyboard,173.56,182.84
+mama,Keyboard,186.58,195.36
+mama,Keyboard,197.66,212.38
+mama,Female vocals,7.82,13.72
+mama,Female vocals,42.32,83.04
+mama,Female vocals,84.38,96.08
+mama,Female vocals,105.1,109.06
+mama,Female vocals,118.42,121.0
+mama,Female vocals,134.16,160.76
+mama,Female vocals,162.06,163.92
+mama,Female vocals,165.04,173.56
+mama,Female vocals,182.84,186.84
+mama,Female vocals,188.0,188.96
+mama,Female vocals,190.3,191.24
+mama,Female vocals,193.42,197.62
+mama,Male vocals,117.94,134.16
+mama,Male vocals,145.86,146.78
+mama,Backing vocals,70.16,70.58
+mama,Backing vocals,71.7,71.96
+mama,Backing vocals,147.32,149.48
+mama,Backing vocals,150.78,151.16
+mama,Backing vocals,152.22,152.56
+mama,Backing vocals,155.76,156.36
+mama,Backing vocals,160.36,160.5
+mama,Backing vocals,166.6,167.74
+mama,Bass guitar,7.12,14.82
+mama,Bass guitar,16.88,18.42
+mama,Bass guitar,20.02,22.96
+mama,Bass guitar,30.06,44.04
+mama,Bass guitar,46.54,47.34
+mama,Bass guitar,49.8,50.8
+mama,Bass guitar,53.06,71.82
+mama,Bass guitar,72.88,90.0
+mama,Bass guitar,95.7,122.5
+mama,Bass guitar,124.9,125.74
+mama,Bass guitar,128.14,128.98
+mama,Bass guitar,131.38,133.24
+mama,Bass guitar,134.58,135.44
+mama,Bass guitar,136.62,138.66
+mama,Bass guitar,139.88,141.9
+mama,Bass guitar,143.12,145.94
+mama,Bass guitar,160.5,167.56
+mama,Bass guitar,170.12,171.62
+mama,Bass guitar,173.22,186.04
+mama,Bass guitar,198.96,212.72
+mama,Guitar,104.98,108.96
+mama,Guitar,119.34,119.58
+mama,Guitar,120.64,121.62
+mama,Guitar,161.74,163.16
+mama,Guitar,182.86,185.86
+mama,Intro or outro,0.0,7.98
+mama,Intro or outro,210.96,214.4

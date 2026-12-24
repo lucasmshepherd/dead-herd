@@ -21,9 +21,12 @@ const handoffs: Record<
     samples: [22, 180],
   },
   mama: {
-    seven: [9, 15, 135, 196],
-    bassist: [14, 125, 146],
-    samples: [22, 203],
+    seven: [
+      9, 12, 42.6, 69.6, 95.8, 106, 118.62, 134.24, 145.6, 147, 173.4, 184,
+      188.5, 190.5, 194, 197.2,
+    ],
+    bassist: [118.08, 121.4, 125, 130.5, 134.08, 146.2],
+    samples: [1, 14.5, 22, 27, 42.12, 96.45, 112, 129.8, 174, 203],
   },
   broke: {
     seven: [11, 43, 119, 174],
@@ -126,6 +129,41 @@ test.each(tracks)(
     }
     if (id === "floor")
       expect(sample(frames, 104)).toMatchObject({ laugh: 1, vocal: 0 });
+    if (id === "mama") {
+      // The wide shot ends on the opening hit. Leave the space between hums.
+      expect(sample(frames, 7).bookend).toBeGreaterThan(0.5);
+      expect(sample(frames, 7.1).bookend).toBeLessThan(0.5);
+      for (const t of [6, 10.7, 187.3, 192, 197.9])
+        expect(sample(frames, t).vocal).toBe(0);
+      // The bassist calls over Seven before taking the rap.
+      for (const t of [118.98, 119.9, 120.6]) {
+        const cue = sample(frames, t);
+        expect(cue.seven).toBeGreaterThan(0);
+        expect(cue.bassist).toBeGreaterThan(0);
+      }
+      // Check raw cuts before the animation smooths adjacent frames.
+      for (const [time, next] of [
+        [134.16, "seven"],
+        [145.86, "bassist"],
+        [146.78, "seven"],
+      ] as const) {
+        const i = Math.round(time * fps);
+        const prev = next === "seven" ? "bassist" : "seven";
+        expect(frames[i - 1][prev]).toBeGreaterThan(0);
+        expect(frames[i - 1][next]).toBe(0);
+        expect(frames[i][prev]).toBe(0);
+        expect(frames[i][next]).toBeGreaterThan(0);
+      }
+      // No drum strikes under the dialogue. Let the final hit land before fading.
+      expect(
+        frames.slice(187 * fps, 198 * fps).some((f) => f.kit || f.pads),
+      ).toBe(false);
+      expect(sample(frames, 203).bookend).toBe(0);
+      const hit = frames[Math.round(211.88 * fps)];
+      expect(hit.kick).toBeGreaterThan(0);
+      expect(hit.blackout).toBe(0);
+      expect(sample(frames, 213).bookend).toBe(1);
+    }
     if (id === "move") {
       expect(frames.length).toBe(Math.round(seconds * fps));
       expect(sample(frames, 1).keys).toBeGreaterThan(0);

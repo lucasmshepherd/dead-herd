@@ -33,7 +33,7 @@ SHOW = {
     "break": ("seven", 18, 249, []),
     "cheese": ("seven", 12.4, 258.8, []),
     "ride": ("seven", 17.8, 232, []),
-    "mama": ("seven", 16.6, 197, []),
+    "mama": ("seven", 7.04, 211.88, []),
     "broke": ("seven", 15, 175, []),
 }
 
@@ -53,9 +53,11 @@ SEVEN = {
              (140.36, 144.86), (146.58, 148.36), (150.68, 168.72),
              (170.8, 172.14), (177.92, 179.24), (192.04, 195.1), (205.78, 208.1),
              (212.86, 215.2), (219.84, 222.36), (227, 228.1), (229.22, 231.18)],
-    "mama": [(8.56, 10.7), (14.56, 15.88), (27.48, 27.96), (41.48, 94.9),
-             (104.76, 107.6), (117.68, 120.6), (133.74, 145.46),
-             (146.24, 172.92), (182.84, 197.44)],
+    # Two hummed phrases, then chopped samples until the first verse.
+    "mama": [(7.78, 10.3), (11.1, 13.72), (42.32, 96.08),
+             (105.1, 109.06), (118.42, 121), (134.16, 145.86),
+             (146.78, 173.56), (182.84, 186.9), (187.96, 188.98),
+             (190.26, 191.26), (193.32, 195.26), (195.62, 197.62)],
     "broke": [(10.7, 11.38), (18.08, 19.1), (34.58, 60.92), (61.96, 89.96),
               (117.96, 133.88), (135.26, 161.68), (173.12, 174.62)],
 }
@@ -69,9 +71,11 @@ BASSIST = {
              (77.94, 79.96), (87.12, 89.94), (93.76, 95.7), (100.86, 102.4),
              (107.92, 109.5), (114.9, 140.36), (144.86, 146.58), (148.36, 150.68),
              (168.72, 170.8), (183.62, 187.4), (198.24, 200.12), (231.36, 232.08)],
-    # Two short interjections overlap the end of "mail come to my house".
-    "mama": [(13.54, 14.56), (118.92, 119.36), (119.78, 120.2),
-             (120.56, 133.74), (145.46, 146.24)],
+    # Four calls cross the sampled hook and the lead. The repeated
+    # "every beam" is an echo, so leave it on keys between rap phrases.
+    "mama": [(117.94, 118.34), (118.8, 119.18), (119.64, 120.02),
+             (120.42, 120.84), (121, 129.34), (130.12, 134.16),
+             (145.86, 146.78)],
     "broke": [(60.92, 61.96), (103.7, 117.96)],
 }
 
@@ -81,7 +85,7 @@ HARMONIES = {
     "break": [(97.28, 108.68), (172.06, 190.62)],
     "cheese": [(57.24, 69.94), (132, 145.3), (197.8, 210), (226, 232)],
     "ride": [(72, 87.12), (143, 158), (192.04, 195.1), (205.78, 215.2)],
-    "mama": [(68, 90), (146.5, 169.8)],
+    "mama": [(68.46, 90.94), (146.78, 169.4)],
     "broke": [(63, 84.86), (135.3, 156.92)],
 }
 
@@ -281,12 +285,14 @@ def bake(song, rows, export_stems=False):
         synth = synth + guitar * np.repeat(strings, HOP)
         keys[strings] = part(synth, .002)[strings]
     if song == "mama":
-        # Keep the two short strummed fills. The opening brass swells
-        # and the ticking under the closing exchange are keyboard sounds.
-        lead *= intervals(timeline, (117.74, 121.1), (182.5, 185.86))
-        intro = intervals(timeline, (0, 16.42))
-        synth = synth + guitar * np.repeat(intro, HOP)
-        bells = intro | intervals(timeline, (186.6, 199.26), (208.94, 210.6))
+        # Separate the strums from brass swells and the clock ticks
+        # during the opening and the spoken exchange.
+        lead *= intervals(timeline, (104.92, 109), (118.36, 121.64),
+                          (161.4, 163.6), (182.86, 185.92))
+        brass = intervals(timeline, (0, 14.26), (82.86, 87.58), (208.8, 210.1))
+        ticks = intervals(timeline, (0, 5.78), (186.58, 198.9))
+        synth = synth + guitar * np.repeat(brass, HOP) + drums * np.repeat(ticks, HOP)
+        bells = brass | ticks
         keys[bells] = part(synth, .001)[bells]
     if song == "broke":
         # Brass stabs behind the verse leak into guitar.
@@ -338,7 +344,7 @@ def bake(song, rows, export_stems=False):
     if song == "break":
         hits &= ~intervals(timeline, (18.94, 37.2), (150, 157.7), (251.6, 256.8))
     if song == "mama":
-        hits &= ~intervals(timeline, (186.6, 198.86))
+        hits &= ~ticks
     if song == "cheese":
         # Camera shutters between the counts and the title are one-shots.
         hits &= ~intervals(timeline, (69.92, 74.82), (109.52, 110.42),
@@ -401,6 +407,9 @@ def bake(song, rows, export_stems=False):
     brightness = norm(percussion[:, 300:].sum(axis=1), 1)
     bookend = np.clip(np.maximum(intro-timeline, timeline-outro)/2 + .5, 0, 1)
     blackout = np.clip(1-np.minimum(timeline, timeline[-1]-timeline)/3, 0, 1)
+    if song == "mama":
+        # Keep the final downbeat visible, then fade with its decay.
+        blackout = np.clip(1-np.minimum(timeline/3, (timeline[-1]-timeline)/1.6), 0, 1)
     if song in ("drop", "move"):
         # Let the screen finish laughing before the final fade.
         blackout = np.clip(1-np.minimum(timeline/1.4, (timeline[-1]-timeline)/.44), 0, 1)

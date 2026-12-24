@@ -2,7 +2,7 @@ import * as T from "three";
 import { align, group, vec, weld, type Forms } from "./forms";
 import { guestHead } from "./guest-head";
 import { expression } from "./expressions";
-import { backline, instrument, readiness } from "./backline";
+import { backline, instrument } from "./backline";
 import {
   guests,
   seat,
@@ -12,7 +12,8 @@ import {
   type BillOrder,
 } from "./cast";
 import { clamp, fps, type Motion, type Cue } from "./score";
-import { gripRotation, makeHand } from "./hands";
+import { approach, atTime, gripAt, reachFor, readiness } from "./pickup";
+import { emptyHand, gripRotation, makeHand } from "./hands";
 
 const ease = T.MathUtils.smoothstep;
 const mix = T.MathUtils.lerp;
@@ -80,7 +81,7 @@ function performer(scene: T.Scene, f: Forms, id: number, seed: number) {
     ? 0x262831
     : [0x121118, 0x272229, 0x22232e, 0x302830][id % 4];
   const face = guestHead(head, f, id, led);
-  const play = instrument(scene, body, f, id, led);
+  const { play, dock } = instrument(scene, body, f, id, led);
   const jacket = id % 4 === 1 || id === 8 || id === 12;
   const long = id === 9 || id === 5 || id === 11 || id === 15;
   shape(
@@ -155,8 +156,7 @@ function performer(scene: T.Scene, f: Forms, id: number, seed: number) {
       calf = group(root),
       boot = group(root);
     const upper = group(body),
-      lower = group(body),
-      hand = group(body);
+      lower = group(body);
     const upperMat = id === 0 || id === 10 ? g.skin : g.coat;
     oval(fixed, upperMat, s * w * 0.946, 1.383, 0, 0.087, 0.084, 0.092);
     shape(
@@ -190,30 +190,20 @@ function performer(scene: T.Scene, f: Forms, id: number, seed: number) {
     oval(boot, dark, 0, 0.074, 0.054, 0.091, 0.078, 0.158);
     block(boot, 0x101015, 0, 0.032, 0.048, 0.152, 0.055, 0.26);
     const skin = robot ? metal : g.skin;
-    oval(hand, skin, 0, 0, -0.015, 0.048, 0.05, 0.036);
-    for (let j = 0; j < 4; j++) {
-      const x = (j - 1.5) * 0.022;
-      oval(
-        hand,
-        skin,
-        x,
-        0.038,
-        0.004,
-        0.012,
-        0.046 - 0.003 * Math.abs(j - 1.5),
-        0.014,
-      );
-      if (robot) block(hand, led, x, 0.069, 0.012, 0.01, 0.017, 0.01);
-    }
-    oval(hand, skin, -s * 0.044, 0.008, 0.011, 0.02, 0.035, 0.017).rotation.z =
-      s * 0.6;
-    for (const part of [thigh, calf, boot, upper, lower, hand]) weld(part);
-    // Keep the knuckles wrapped around a real handle. The wrist, not
-    // the centre of the handle, is the endpoint for the forearm.
-    const button = id === 3 || id === 4;
-    const grip = (mic && s < 0) || button ? group(body) : null;
+    for (const part of [thigh, calf, boot, upper, lower]) weld(part);
+    const free = emptyHand(body, f, skin, s, g.name);
+    const neck = [3, 4, 5, 8, 10, 12].includes(id);
+    const grip = mic && s > 0 ? null : group(body);
+    if (grip) grip.name = g.name + " grip " + (s < 0 ? "R" : "L");
     const held =
-      grip && makeHand(grip, f, skin, s, mic ? "mic" : s < 0 ? "bass" : "fret");
+      grip &&
+      makeHand(
+        grip,
+        f,
+        skin,
+        s,
+        mic ? "mic" : neck ? (s < 0 ? "bass" : "fret") : "keys",
+      );
     const wrist = vec(0, 0, 0);
     const shoulder = vec(s * w, 1.383, 0),
       pole = vec(0, 0, 0),
@@ -250,30 +240,41 @@ function performer(scene: T.Scene, f: Forms, id: number, seed: number) {
     }
     function reach(
       target: T.Vector3,
-      holding: boolean,
+      u: number,
       q: T.Quaternion | undefined,
       strike: number,
+      time: number,
+      dance: number,
+      fist: number,
     ) {
-      wrist.copy(target);
-      hand.visible = !grip || !holding;
+      const closing = reachFor(u);
+      const holding = u > gripAt;
+      free.palm.visible = !holding;
       if (grip) grip.visible = holding;
-      if (grip && held && holding && q) {
+      if (grip && held && q && u > 0) {
         grip.position.copy(target);
         grip.quaternion.copy(
           mic ? gripRotation(vec(0, 1, 0).applyQuaternion(q), s, true) : q,
         );
         held.fingers.forEach((finger, j) => {
-          finger.rotation.x =
-            (s < 0 ? -0.27 : 0.22) *
-            (1 - strike * (0.75 + 0.25 * Math.cos(j * 1.9)));
+          finger.rotation.x = neck
+            ? (s < 0 ? -0.27 : 0.22) *
+              (1 - strike * (0.75 + 0.25 * Math.cos(j * 1.9)))
+            : -0.18 + 0.52 * strike;
         });
-        wrist.add(held.wrist.clone().applyQuaternion(grip.quaternion));
-      } else {
-        hand.position.copy(target);
-        hand.rotation.set(
-          holding ? 1.93 : Math.PI - ease(target.y, 0.97, 1.83) * 2.85,
-          -s * 0.3,
-          -s * 0.16,
+        wrist.copy(held.wrist).applyQuaternion(grip.quaternion).add(target);
+      }
+      if (!holding) {
+        wrist.copy(
+          free.pose(
+            target,
+            time,
+            dance,
+            fist,
+            closing,
+            grip?.quaternion,
+            held?.wrist,
+          ),
         );
       }
       axis.copy(wrist).sub(shoulder);
@@ -281,11 +282,12 @@ function performer(scene: T.Scene, f: Forms, id: number, seed: number) {
         Math.max(0.002, 0.339 ** 2 - 0.25 * axis.lengthSq()),
       );
       axis.normalize();
-      pole.set(s * 0.65, -1, -0.55);
+      pole.set(s * (0.31 + 0.34 * closing), -1, -0.55);
       pole.addScaledVector(axis, -pole.dot(axis)).normalize();
       joint.copy(shoulder).lerp(wrist, 0.5).addScaledVector(pole, bend);
       align(upper, shoulder, joint);
       align(lower, joint, wrist);
+      if (!holding) free.follow(joint, wrist, closing);
     }
     return { placeFoot, reach, shoulder };
   });
@@ -296,6 +298,7 @@ function performer(scene: T.Scene, f: Forms, id: number, seed: number) {
   let ready = new Float32Array(0);
   function prepare(frames: Cue[], bill: BillOrder) {
     home = seat(bill.places[id]);
+    dock.place(stageMark(bill, id), mic ? 0.12 : 0.18);
     if (!stageMark(bill, id)) {
       ready = new Float32Array(0);
       return;
@@ -321,7 +324,7 @@ function performer(scene: T.Scene, f: Forms, id: number, seed: number) {
     micLevel: number,
   ) {
     const progress = passage(t, duration, mark);
-    const on = ease(progress, 0.74, 1);
+    const on = clamp((progress - 0.68) / 0.32);
     const mount = ease(progress, 0.27, 0.66);
     const walk = ease(progress, 0, 0.17) * (1 - ease(progress, 0.84, 1));
     const bar = Math.floor(a.beat / 8);
@@ -392,7 +395,14 @@ function performer(scene: T.Scene, f: Forms, id: number, seed: number) {
           : g.source === "effects"
             ? a.tap
             : a[g.source];
-    const engaged = (ready[Math.round(t * fps)] ?? 0) * on;
+    const engaged = Math.min(atTime(ready, t), on);
+    const turn = approach(engaged);
+    root.position.lerp(dock.spot, turn);
+    root.rotation.y = mix(
+      root.rotation.y,
+      2 * Math.PI + dock.base.rotation.y,
+      turn,
+    );
     const snap = voice * 0.12 + 0.05 * playing;
     const rock =
       ((id % 3 === 2 ? 0.17 : 0.064) * hit + bang * (0.1 + 0.14 * roll)) *
@@ -403,6 +413,9 @@ function performer(scene: T.Scene, f: Forms, id: number, seed: number) {
       0.23 * sway + 0.08 * side + 0.19 * lock,
       -0.13 * sway,
     );
+    body.rotation.x = mix(body.rotation.x, 0.145, turn);
+    body.rotation.y *= 1 - turn;
+    body.rotation.z *= 1 - turn;
     body.position
       .copy(vec(0, -0.9, 0).applyQuaternion(body.quaternion))
       .add(
@@ -412,6 +425,8 @@ function performer(scene: T.Scene, f: Forms, id: number, seed: number) {
           0,
         ),
       );
+    body.position.y = mix(body.position.y, -0.028, turn);
+    body.position.x *= 1 - turn;
     body.updateMatrix();
     const step = walk > 0.01 ? progress * Math.PI * 14 : time;
     const anim = expression(5 + id, t, a, voice, playing, quiet);
@@ -426,28 +441,33 @@ function performer(scene: T.Scene, f: Forms, id: number, seed: number) {
       0.19 * anim.x + 0.18 * side * intensity,
       0.17 * groove - 0.15 * lock,
     );
+    head.rotation.x = mix(head.rotation.x, 0.4, turn);
+    head.rotation.y *= 1 - turn;
     face(anim, voice, a.round);
     led.color
       .copy(color)
       .multiplyScalar(0.58 + 0.39 * a.energy + 0.36 * playing + 0.22 * a.kick);
-    const targets = play(a, head, playing, engaged, voice, time, quiet);
+    const targets = play(a, head, playing, engaged, voice, time, quiet, mark);
     for (let i = 0; i < 2; i++) {
       const limb = limbs[i],
         s = i ? 1 : -1;
       limb.placeFoot(
-        step,
-        bounce,
-        Math.max(walk, intensity * (0.12 + 0.32 * choose) + shuffle * 0.43),
+        step + engaged * 4 * Math.PI,
+        bounce * (1 - turn),
+        Math.max(walk, intensity * (0.12 + 0.32 * choose) + shuffle * 0.43) *
+          (1 - turn) +
+          0.53 * Math.sin(Math.PI * turn),
         sway,
       );
       const target = i ? targets?.left : targets?.right;
-      const arm = clamp(
-        0.28 + 0.23 * s * groove + up + 0.33 * voice + 0.28 * side * intensity,
+      const lag = Math.sin(time * 0.82 + s * 0.7);
+      const accent = clamp(
+        0.31 * voice + 0.3 * up + 0.23 * side * intensity + 0.17 * s * groove,
       );
       const hand = vec(
-        s * (0.31 + 0.28 * arm + 0.11 * Math.sin(phase) * intensity),
-        0.85 + arm * 1.14 + 0.1 * hit,
-        0.17 + 0.21 * arm + 0.14 * side * intensity,
+        s * (0.285 + 0.054 * lag * dance + 0.18 * accent),
+        0.785 + 0.054 * dance * (1 + hit) + 0.67 * accent,
+        0.115 + 0.105 * lag * dance + 0.28 * accent,
       );
       const dominant = id % 2 === i;
       if (dominant) {
@@ -457,13 +477,25 @@ function performer(scene: T.Scene, f: Forms, id: number, seed: number) {
       hand.lerp(vec(-s * 0.124, 1.28 + s * 0.093, 0.25), cross);
       hand.lerp(vec(s * 0.52, 1.32 + s * 0.31 * lock, 0.31), pop);
       hand.lerp(vec(s * 0.305, 0.89, 0.11 + s * 0.26 * Math.sin(step)), walk);
+      // Give the off hand a job during a verse, or rest it at the hip.
+      if (mic && i)
+        hand.lerp(
+          vec(0.27 + 0.12 * lag, 1.29 + 0.17 * groove, 0.38 + 0.13 * hit),
+          voice * 0.78,
+        );
+      if (!dominant) hand.lerp(vec(s * 0.217, 1.025, 0.114), 0.65 * shuffle);
+      hand.lerp(vec(0.3 * s, 0.87, 0.17), turn * 0.7);
       hand.sub(limb.shoulder).clampLength(0, 0.67).add(limb.shoulder);
-      if (target) hand.lerp(target, ease(engaged, 0.5, 0.9));
+      const u = target ? engaged : 0;
+      if (target) hand.lerp(target, reachFor(u));
       limb.reach(
         hand,
-        !!target,
+        u,
         targets?.rotation,
-        id === 4 ? a.pluck : a.pick,
+        id === 4 ? a.pluck : id === 3 ? a.pick : playing,
+        time,
+        dance,
+        clamp(punch + 0.48 * bang),
       );
     }
     head.getWorldPosition(focus);

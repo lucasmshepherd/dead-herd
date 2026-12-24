@@ -160,6 +160,8 @@ export function legs(
       power: number,
       jump: number,
       kick: number,
+      turn: number,
+      equipped: number,
     ) => {
       // Opposite feet start a step on alternating beats. World-space contacts
       // stay planted during the support phase even when the pelvis turns.
@@ -177,6 +179,12 @@ export function legs(
       foot.z += extension * 0.56;
       foot.y += extension * 0.39;
       root.worldToLocal(foot);
+      if (turn > 0) {
+        // Keep the stance local during the step and weight shift at the stand.
+        const contact = Math.sin(equipped * Math.PI * 5) * s;
+        foot.lerp(vec(s * stance, 0, s * 0.09), turn);
+        foot.y += 0.09 * Math.sin(turn * Math.PI) * Math.max(0, contact);
+      }
       boot.position.copy(foot);
       boot.rotation.set(-0.65 * extension + 0.18 * swing, s * 0.194, 0);
       const ankle = foot.add(vec(0, 0.119, 0));
@@ -199,9 +207,11 @@ export function legs(
     power: number,
     jump: number,
     kick: number,
+    turn = 0,
+    equipped = 1,
   ) => {
     body.updateMatrix();
-    feet.forEach((fn) => fn(beat, travel, power, jump, kick));
+    feet.forEach((fn) => fn(beat, travel, power, jump, kick, turn, equipped));
   };
 }
 

@@ -1,7 +1,7 @@
 import * as T from "three";
 import { ensemble } from "./ensemble";
 import { lineup, splitVoices } from "./cast";
-import { readiness } from "./backline";
+import { approach, atTime, readiness } from "./pickup";
 import { band } from "./band";
 import { forms, vec } from "./forms";
 import { crowd } from "./crowd";
@@ -156,7 +156,8 @@ export function concert(
   let lastFrames: Cue[] | undefined;
   let bill = lineup(""),
     guitar: ReturnType<typeof readiness>,
-    bass: ReturnType<typeof readiness>;
+    bass: ReturnType<typeof readiness>,
+    microphone: ReturnType<typeof readiness>;
   function draw(now: number) {
     const dt = limit((now - last) * 0.001, 0, 0.2);
     last = now;
@@ -182,10 +183,18 @@ export function concert(
       bill = lineup(controls.song);
       guitar = readiness(lastFrames, (f) => f.lead);
       bass = readiness(lastFrames, (f) => f.bass);
+      microphone = readiness(lastFrames, (f, i) =>
+        bill.lines.some(
+          ([, lane, from, to]) =>
+            lane === "seven" && i / fps >= from && i / fps < to,
+        )
+          ? 0
+          : Math.max(f.seven, f.holdMic),
+      );
       lastVocalCut = -1;
       singer = 0;
     }
-    const idx = Math.round(t * fps);
+
     const cast = splitVoices(bill, t, a);
     const party = extras(
       t,
@@ -204,8 +213,9 @@ export function concert(
       cast.band,
       quiet,
       bill.players.length > 0,
-      guitar[idx] ?? 0,
-      bass[idx] ?? 0,
+      atTime(guitar, t),
+      atTime(bass, t),
+      atTime(microphone, t),
     );
     if (t < lastVocalCut || t - lastVocalCut > 0.95) {
       const next =
@@ -278,7 +288,14 @@ export function concert(
       const dist = floor ? 1.01 : (singing ? 1.43 : 2.54) * (narrow ? 1.23 : 1);
       target.copy(focus);
       target.y -= floor ? 0.19 : singing ? 0.177 : 0.449;
-      const yaw = root.rotation.y + 0.15 + drift * 0.13;
+      const yaw =
+        T.MathUtils.lerp(
+          root.rotation.y,
+          Math.PI * 2,
+          approach(party[guest].engaged) * 0.84,
+        ) +
+        0.15 +
+        drift * 0.13;
       eye
         .copy(target)
         .add(vec(Math.sin(yaw) * dist, 0.157, Math.cos(yaw) * dist));

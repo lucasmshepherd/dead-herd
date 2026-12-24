@@ -15,6 +15,7 @@ import { forms } from "../components/rave/forms";
 import { recording } from "../components/rave/recording";
 import { sample, fps } from "../components/rave/score";
 import { venue } from "../components/rave/venue";
+import { atTime, readiness } from "../components/rave/pickup";
 import { band } from "../components/rave/band";
 
 function read(id: string) {
@@ -92,7 +93,7 @@ function canvas() {
     .mockReturnValue(ctx as unknown as CanvasRenderingContext2D);
 }
 
-test("Hush Money keeps both guests on stage through rests and returns their gear on seeks", () => {
+test("Hush Money keeps featured guests on stage through rests and returns their gear on seeks", () => {
   const mock = canvas();
   try {
     const scene = new T.Scene(),
@@ -116,7 +117,7 @@ test("Hush Money keeps both guests on stage through rests and returns their gear
     }
     expect(at(0).every((p) => p.root.position.y < 0)).toBe(true);
     expect(guests.every((_, i) => parked(i))).toBe(true);
-    expect(at(46).filter((p) => p.root.position.y === 0)).toHaveLength(4);
+    expect(at(46).filter((p) => p.root.position.y === 0)).toHaveLength(3);
     expect(parked(0)).toBe(false);
     expect(parked(1)).toBe(true);
     expect(angle()).toBe(0);
@@ -125,9 +126,40 @@ test("Hush Money keeps both guests on stage through rests and returns their gear
     expect(parked(0)).toBe(true);
     expect(parked(3) || parked(4)).toBe(false);
     expect(scene.getObjectByName("RIP / WAYNE")).toBeDefined();
+    expect(at(85)[2].root.position.y).toBeLessThan(0);
+    expect(angle()).toBe(0);
+    expect(parked(2)).toBe(true);
+    const open = scene.getObjectByName("Zia open R")!;
+    const grip = scene.getObjectByName("Zia grip R")!;
+    const mic = scene.getObjectByName("Loop microphone")!;
+    at(35);
+    expect(open.visible && !grip.visible).toBe(true);
+    const rest = mic.getWorldPosition(new T.Vector3());
+    const initial = open.position.clone();
+    at(36.03);
+    expect(open.position.distanceTo(initial)).toBeGreaterThan(0.1);
+    expect(mic.getWorldPosition(new T.Vector3()).distanceTo(rest)).toBeLessThan(
+      0.0001,
+    );
+    for (const t of [36.13, 36.32, 36.49, 46, 55.18]) {
+      at(t);
+      expect(grip.visible && !open.visible).toBe(true);
+      const local = mic.worldToLocal(grip.getWorldPosition(new T.Vector3()));
+      expect(local.distanceTo(new T.Vector3(0, -0.144, 0))).toBeLessThan(
+        0.0001,
+      );
+      expect(mic.scale.x).toBe(1);
+    }
+    at(36.32);
+    expect(mic.getWorldPosition(new T.Vector3()).y).toBeGreaterThan(
+      rest.y + 0.05,
+    );
+    at(57);
+    expect(open.visible && !grip.visible).toBe(true);
+    expect(mic.getWorldPosition(new T.Vector3()).distanceTo(rest)).toBeLessThan(
+      0.0001,
+    );
     at(85);
-    expect(angle()).toBeGreaterThan(0);
-    expect(parked(2)).toBe(false);
     expect(
       (scene.getObjectByName("Zia face") as T.Mesh).morphTargetInfluences![0],
     ).toBe(0);
@@ -139,10 +171,92 @@ test("Hush Money keeps both guests on stage through rests and returns their gear
         throw Error(obj.name + " invalid pose");
     });
     expect(parked(3)).toBe(false);
+    const growls = read("break"),
+      role = lineup("break");
+    const t =
+      growls.findIndex((f, i) => i / fps > 128 && f.bassist > 0.25) / fps;
+    const a = sample(growls, t),
+      cast = splitVoices(role, t, a);
+    draw(t, a, false, role, growls, cast.voices, cast.mics);
+    expect(angle()).toBeGreaterThan(0);
+    expect(parked(2)).toBe(false);
   } finally {
     mock.mockRestore();
   }
 }, 20000);
+
+test("Rivet never takes female leads or clean male singing", () => {
+  const a = {
+    ...sample([], 0),
+    seven: 0.91,
+    sevenMic: 1,
+    bassist: 0.77,
+    bassMic: 1,
+  };
+  const femaleLeads = {
+    bite: [67, 76, 81, 261, 275, 285],
+    drop: [97, 100.3, 291, 295],
+    hush: [66, 85, 115, 124, 163],
+  };
+  for (const [song, times] of Object.entries(femaleLeads)) {
+    const bill = lineup(song);
+    expect(stageMark(bill, 2)).toBe(0);
+    for (const t of times) {
+      const cast = splitVoices(bill, t, a);
+      expect(cast.voices[2]).toBe(0);
+      expect(cast.band.seven).toBe(0.91);
+    }
+  }
+  expect(splitVoices(lineup("hush"), 100, a).voices[0]).toBe(0.91);
+  const bill = lineup("louder");
+  for (const t of [120, 145, 186, 194, 251]) {
+    expect(splitVoices(bill, t, a).band.bassist).toBe(0.77);
+  }
+  expect(splitVoices(bill, 160, a).voices[2]).toBe(0.77);
+});
+
+test("resident instruments stay full size, meet the hand and return to the same stand", () => {
+  const mock = canvas();
+  try {
+    const scene = new T.Scene(),
+      perform = band(scene, forms()),
+      a = sample([], 0);
+    const guitar = scene.getObjectByName("Resident guitar")!;
+    const finger = scene.getObjectByName("Guitarist fret L")!;
+    const empty = scene.getObjectByName("Guitarist open L")!;
+    const pose = (v: number) => {
+      perform(0, a, false, true, v, v, v);
+      scene.updateMatrixWorld(true);
+      expect(guitar.scale.x).toBe(1);
+      expect(empty.visible).toBe(!finger.visible);
+      return guitar.getWorldPosition(new T.Vector3());
+    };
+    const rest = pose(0);
+    expect(empty.visible).toBe(true);
+    let previous = rest;
+    for (let j = 1; j <= 100; j++) {
+      const pos = pose(j / 100);
+      expect(pos.distanceTo(previous)).toBeLessThan(0.12);
+      previous = pos;
+    }
+    expect(finger.visible).toBe(true);
+    expect(pose(0.61).y).toBeGreaterThan(rest.y + 0.055);
+    expect(pose(0.45).distanceTo(rest)).toBeLessThan(0.0001);
+    expect(pose(0).distanceTo(rest)).toBeLessThan(0.0001);
+  } finally {
+    mock.mockRestore();
+  }
+}, 15000);
+
+test("short rests do not cause partial pickup loops", () => {
+  const frames = Array(15 * fps).fill(null);
+  const levels = readiness(frames, (_, i) =>
+    [1, 5, 14].includes(i / fps) ? 1 : 0,
+  );
+  expect(atTime(levels, 3)).toBe(1);
+  expect(atTime(levels, 9)).toBe(0);
+  expect(atTime(levels, 13)).toBeGreaterThan(0.5);
+});
 
 test("drum logo, resting stick movement and midrange response", () => {
   const mock = canvas();

@@ -284,28 +284,38 @@ export const guests = [
   ),
 ];
 
-type Line = [
-  artist: number,
-  lane: "seven" | "bassist",
-  start: number,
-  end: number,
-];
+// Rivet only covers reviewed low male growls. A distorted or shouted
+// female lead still belongs to Seven.
+type Line =
+  | [artist: 0, lane: "seven", start: number, end: number]
+  | [artist: 1 | 2, lane: "bassist", start: number, end: number];
 type Bill = { lines: Line[]; players: number[] };
 const bills: Record<string, Bill> = {
   bite: {
-    lines: [
-      [2, "seven", 66, 83],
-      [2, "seven", 258, 289],
-    ],
+    lines: [],
     players: [3, 18],
   },
   floor: { lines: [], players: [10, 13] },
-  louder: { lines: [[2, "bassist", 119.24, 294]], players: [12, 16] },
-  drop: {
+  louder: {
     lines: [
-      [2, "seven", 96.94, 104],
-      [2, "seven", 290, 299],
+      [2, "bassist", 90.46, 92.86],
+      [2, "bassist", 103.48, 105.38],
+      [2, "bassist", 133.36, 135.1],
+      [2, "bassist", 136.18, 137.62],
+      [2, "bassist", 139, 140.5],
+      [2, "bassist", 141.82, 143.74],
+      [2, "bassist", 159.52, 160.92],
+      [2, "bassist", 162.44, 165.32],
+      [2, "bassist", 201.78, 205.72],
+      [2, "bassist", 207.72, 211.2],
+      [2, "bassist", 230.54, 235.08],
+      [2, "bassist", 278.05, 279.74],
+      [2, "bassist", 286.9, 291.12],
     ],
+    players: [12, 16],
+  },
+  drop: {
+    lines: [],
     players: [17, 7],
   },
   move: {
@@ -317,7 +327,20 @@ const bills: Record<string, Bill> = {
   },
   break: {
     lines: [
-      [2, "bassist", 51, 238],
+      [2, "bassist", 51.74, 52.8],
+      [2, "bassist", 79.36, 80.66],
+      [2, "bassist", 108.68, 112.84],
+      [2, "bassist", 115.44, 116.7],
+      [2, "bassist", 119.32, 120.64],
+      [2, "bassist", 122.98, 124.18],
+      [2, "bassist", 127.42, 141.4],
+      [2, "bassist", 170.64, 172.06],
+      [2, "bassist", 190.62, 191.82],
+      [2, "bassist", 194.26, 195.64],
+      [2, "bassist", 198.02, 199.12],
+      [2, "bassist", 201.72, 202.78],
+      [2, "bassist", 227.98, 228.6],
+      [2, "bassist", 235.54, 236.52],
       [0, "seven", 29.8, 38.18],
     ],
     players: [8, 15],
@@ -349,11 +372,6 @@ const bills: Record<string, Bill> = {
     lines: [
       [0, "seven", 37.5, 53.38],
       [0, "seven", 92.38, 106.38],
-      [2, "seven", 65.48, 68.12],
-      [2, "seven", 84.32, 87.36],
-      [2, "seven", 113.82, 118.36],
-      [2, "seven", 123.02, 126.04],
-      [2, "seven", 161.98, 164.86],
     ],
     players: [3, 4],
   },
@@ -361,7 +379,7 @@ const bills: Record<string, Bill> = {
 const noGuests: Bill = { lines: [], players: [] };
 export function lineup(track: string) {
   const { lines, players } = bills[track] ?? noGuests;
-  const vocalists = [...new Set(lines.map(([id]) => id))];
+  const vocalists: number[] = [...new Set(lines.map(([id]) => id))];
   // Leave the front of each staircase to its performer for the entire song.
   const places = Array.from(guests.keys());
   function swap(id: number, destination: number) {

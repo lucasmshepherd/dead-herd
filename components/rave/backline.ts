@@ -1,29 +1,8 @@
 import * as T from "three";
 import { group, vec, weld, type Forms } from "./forms";
-import type { Motion, Cue } from "./score";
-import { fps, clamp } from "./score";
+import type { Motion } from "./score";
 import { guests } from "./cast";
-
-// Build an envelope once, not a search through the audio on each draw.
-// Keep short rests inside the phrase, rack the instrument over longer breaks.
-export function readiness(
-  frames: Cue[],
-  active: (f: Cue, i: number) => number,
-) {
-  const n = frames.length,
-    out = new Float32Array(n);
-  let gap = Infinity;
-  for (let i = 0; i < n; i++) {
-    gap = active(frames[i], i) > 0.025 ? 0 : gap + 1;
-    out[i] = clamp((3.2 - gap / fps) / 0.65);
-  }
-  gap = Infinity;
-  for (let i = n - 1; i >= 0; i--) {
-    gap = out[i] === 1 ? 0 : gap + 1;
-    out[i] = Math.max(out[i], clamp((2.1 - gap / fps) / 0.65));
-  }
-  return out;
-}
+import { stand, lifting } from "./pickup";
 
 export function backline(scene: T.Scene, f: Forms) {
   const steel = group(scene);
@@ -311,8 +290,15 @@ export function instrument(
   const docking = new T.Quaternion().setFromEuler(
     new T.Euler(neck ? 0 : mic ? 0 : 1.23, 0, neck ? Math.PI / 2 : 0),
   );
-  const rackScale = mic ? 1.32 : 1;
-  return (
+  const dock = stand(
+    scene,
+    f,
+    spec.name,
+    mic ? "mic" : neck ? "strings" : "deck",
+    spec.height,
+  );
+
+  function play(
     a: Motion,
     head: T.Group,
     playing: number,
@@ -320,19 +306,14 @@ export function instrument(
     voice: number,
     pulse: number,
     quiet: boolean,
-  ) => {
-    // One object per instrument. Retract into its illuminated rack slot
-    // rather than leave duplicate gear hovering over the dance floor.
-    const equipped = ready > 0.5;
-    const parent = equipped ? body : side;
-    if (gear.parent !== parent) parent.add(gear);
-    if (!equipped) {
+    mark: number,
+  ) {
+    if (!mark) {
+      if (gear.parent !== side) side.add(gear);
       gear.quaternion.copy(docking);
       gear.position.set(0, neck ? -0.22 : 0, 0);
-      gear.scale.setScalar(rackScale * (1 - 2 * ready));
       return null;
     }
-    gear.scale.setScalar(ready * 2 - 1);
     const p =
       spec.source === "bass"
         ? a.lowNote
@@ -392,8 +373,19 @@ export function instrument(
       cursor.position.copy(p < 0.5 ? right : left);
       cursor.position.y -= 0.031;
     }
-    right.applyQuaternion(gear.quaternion).add(gear.position);
-    if (!mic) left.applyQuaternion(gear.quaternion).add(gear.position);
-    return { right, left: mic ? null : left, rotation: gear.quaternion };
-  };
+    const pose = dock.transfer(body, gear, ready);
+    if (ready <= 0.2) return null;
+    const settle = 1 - lifting(ready);
+    if (neck) {
+      right.lerp(vec(-0.065, 0.064, 0.08), settle);
+      left.lerp(vec(0.298, -0.061, 0.02), settle);
+    } else if (!mic) {
+      right.lerp(vec(-0.272, -0.01, 0.04), settle);
+      left.lerp(vec(0.272, -0.01, 0.04), settle);
+    }
+    right.applyQuaternion(pose.quaternion).add(pose.position);
+    if (!mic) left.applyQuaternion(pose.quaternion).add(pose.position);
+    return { right, left: mic ? null : left, rotation: pose.quaternion };
+  }
+  return { dock, play };
 }

@@ -23,7 +23,8 @@ export function makeHand(
 ) {
   const { oval, cable } = f;
   const fingers: T.Group[] = [];
-  let gesture: ((horns: number, open: number) => void) | undefined;
+  let gesture:
+    ((horns: number, open: number, fist?: number) => void) | undefined;
   const palm = group(hand);
   const wrist = vec(0, 0, 0);
   function digit(parent: T.Group, r: number, ...path: Point[]) {
@@ -200,7 +201,8 @@ export function makeHand(
       weld(tip);
       return { base, tip };
     });
-    const thumb = group(hand, -0.028, -0.017, 0);
+    const thumb = group(hand, -side * 0.028, -0.017, 0);
+    thumb.scale.x = side;
     digit(
       thumb,
       0.012,
@@ -209,24 +211,94 @@ export function makeHand(
       [-0.032, 0.054, 0.021],
     );
     weld(thumb);
-    gesture = (horns: number, open: number) => {
+    gesture = (horns: number, open: number, fist = 0) => {
       joints.forEach(({ base, tip }, j) => {
         const tucked = j === 1 || j === 2;
-        const curl = (1 - horns) * (1 - open) * (0.24 + j * 0.07);
+        const curl = T.MathUtils.lerp(
+          (1 - horns) * (1 - open) * (0.24 + j * 0.07),
+          1.28 + j * 0.03,
+          fist,
+        );
         base.rotation.x = curl + (tucked ? 1.18 : 0.04) * horns;
         tip.rotation.x = curl * 1.2 + (tucked ? 1.52 : 0) * horns;
         base.rotation.z =
-          (1.5 - j) * (0.045 + open * 0.094 + (tucked ? 0 : 0.14) * horns);
+          (1 - fist) *
+          (1.5 - j) *
+          (0.045 + open * 0.094 + (tucked ? 0 : 0.14) * horns);
       });
       thumb.rotation.set(
-        0.21 + 0.28 * horns,
-        0.52 * horns,
-        -0.26 - 1.19 * horns,
+        0.21 + 0.28 * horns + 0.56 * fist,
+        side * (0.52 * horns + 0.77 * fist),
+        side * (-0.26 - 1.19 * horns - 1.13 * fist),
       );
     };
   }
   weld(palm);
   return { wrist, fingers, gesture };
+}
+
+// The palm hangs from the wrist with the thumb forward. At chest level
+// it rolls open, then the fingers fan or curl as the arm lifts.
+export function emptyHand(
+  body: T.Group,
+  f: Forms,
+  skin: Paint,
+  side: number,
+  label: string,
+) {
+  const palm = group(body);
+  palm.name = label + " open " + (side < 0 ? "R" : "L");
+  const rig = makeHand(palm, f, skin, side, "free");
+
+  const wrist = vec(0, 0, 0);
+  const pose = (
+    target: T.Vector3,
+    beat: number,
+    energy: number,
+    fist: number,
+    reach: number,
+    rotation?: T.Quaternion,
+    heel?: T.Vector3,
+  ) => {
+    const rise = T.MathUtils.smoothstep(target.y, 0.86, 1.76);
+    const wave = Math.sin(beat * 0.71 + side) * energy;
+    const ahead = T.MathUtils.smoothstep(target.z, 0.14, 0.51);
+    const spread = T.MathUtils.clamp(
+      0.13 + rise * 0.65 + 0.16 * wave + reach * 0.5,
+      0,
+      1,
+    );
+    const wrap = T.MathUtils.smoothstep(reach, 0.66, 1);
+    rig.gesture!(0, spread, fist * (1 - reach) + 0.71 * wrap);
+    palm.rotation.set(
+      3.01 - 2.87 * rise - 0.48 * ahead + 0.1 * wave,
+      side * (1.29 - 0.95 * rise - 0.44 * ahead),
+      side * (0.09 + 0.19 * wave + 0.12 * rise),
+      "YXZ",
+    );
+    if (rotation) palm.quaternion.slerp(rotation, reach);
+    wrist.copy(rig.wrist).applyQuaternion(palm.quaternion);
+    if (rotation && heel)
+      wrist.lerp(offset.copy(heel).applyQuaternion(rotation), reach);
+    return wrist.add(target);
+  };
+  const offset = vec(0, 0, 0),
+    direction = vec(0, 0, 0),
+    bend = new T.Quaternion();
+  function follow(elbow: T.Vector3, end: T.Vector3, reach: number) {
+    // Soften the wrist angle when a hand floats up from the thigh.
+    // Rotate around the wrist joint to preserve the forearm contact.
+    direction.copy(end).sub(elbow).normalize();
+    offset.set(0, 1, 0).applyQuaternion(palm.quaternion);
+    bend.setFromUnitVectors(offset, direction);
+    bend.slerp(neutral, 0.32 + 0.68 * reach);
+    palm.quaternion.premultiply(bend);
+    palm.position
+      .copy(end)
+      .sub(offset.copy(rig.wrist).applyQuaternion(palm.quaternion));
+  }
+  const neutral = new T.Quaternion();
+  return { palm, pose, follow };
 }
 
 // Low-poly closed hand for the instanced audience and the runner.

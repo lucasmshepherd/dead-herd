@@ -2,7 +2,8 @@
 import { align, group, vec, weld, type Forms } from "./forms";
 import { portrait } from "./portrait";
 import { expression } from "./expressions";
-import { gripRotation, makeHand } from "./hands";
+import { approach, stand, gripAt, reachFor } from "./pickup";
+import { emptyHand, gripRotation, makeHand } from "./hands";
 import { laserShow } from "./lasers";
 import { fireBreath } from "./fire";
 import { percussion, strings } from "./instruments";
@@ -217,6 +218,10 @@ export function band(scene: T.Scene, f: Forms) {
           ? f.panel(name, 204, 166, 15, 60)
           : skin;
     const instrument = guitar || bass ? strings(body, f, bass) : null;
+    const micDock = lead ? stand(scene, f, name, "mic") : null;
+    micDock?.place(-0.51, 0.04);
+    const dock = micDock ?? instrument?.dock;
+    const micRotation = new T.Quaternion();
     const playDrum = pads || robot ? percussion(station, f, robot) : null;
     const lasers = robot ? laserShow(body, station) : null;
     const stationRotation = new T.Quaternion();
@@ -309,6 +314,10 @@ export function band(scene: T.Scene, f: Forms) {
       hand.name = name + " " + pose + (sign < 0 ? " R" : " L");
       // Bend the keyboard arms above the sticks and wrap the picking arm
       // forward over the upper edge of the guitar.
+      const free =
+        instrument || (lead && sign < 0)
+          ? emptyHand(body, f, skin, sign, name)
+          : null;
       const bend = playingKeys
         ? vec(sign, 0.76, 0.62)
         : fretting
@@ -325,6 +334,8 @@ export function band(scene: T.Scene, f: Forms) {
         horns = 0,
         open = 0,
         raise = 0,
+        equipped = 1,
+        quiet = false,
       ) => {
         const stroke = bass ? a.pluck : a.pick;
         hand.position.copy(target);
@@ -355,11 +366,7 @@ export function band(scene: T.Scene, f: Forms) {
             );
         } else if (sign < 0) {
           hand.quaternion.copy(
-            gripRotation(
-              vec(0, 1, 0).applyQuaternion(mic.quaternion),
-              sign,
-              true,
-            ),
+            gripRotation(vec(0, 1, 0).applyQuaternion(micRotation), sign, true),
           );
         } else {
           gesture?.(horns, open);
@@ -371,6 +378,36 @@ export function band(scene: T.Scene, f: Forms) {
         }
 
         const wrist = heel.clone().applyQuaternion(hand.quaternion).add(target);
+        const empty = free && equipped <= gripAt;
+        hand.visible = !empty;
+        if (free) free.palm.visible = !!empty;
+        if (empty && free) {
+          const phase = a.beat * Math.PI + id * 1.7 + sign;
+          const drive = (quiet ? 0.12 : 1) * (0.23 + 0.73 * a.energy);
+          const roll = Math.sin(phase * 0.5);
+          const wave =
+            drive * T.MathUtils.smoothstep(Math.cos(phase * 0.21), 0.1, 0.94);
+          const raiseHand = Math.max(wave, quiet ? 0 : a.handsUp);
+          const idle = vec(
+            sign * (width + 0.105 + 0.052 * roll * drive + 0.094 * raiseHand),
+            0.806 +
+              0.065 * drive * (1 + Math.sin(phase)) +
+              raiseHand * (0.77 + 0.24 * Math.sin(phase * 0.81)),
+            0.113 + 0.105 * drive * roll + 0.22 * raiseHand,
+          );
+          const reaching = reachFor(equipped);
+          idle.lerp(target, reaching);
+          const loose = free.pose(
+            idle,
+            phase,
+            drive,
+            wave * 0.58,
+            reaching,
+            hand.quaternion,
+            heel,
+          );
+          wrist.copy(loose);
+        }
         // Project the preferred elbow direction perpendicular to the reach.
         const axis = wrist.clone().sub(shoulder),
           length = axis.length();
@@ -383,6 +420,11 @@ export function band(scene: T.Scene, f: Forms) {
           pole.applyQuaternion(stationRotation);
         }
         if (fretting) pole.applyQuaternion(instrument.rotation);
+        if (free)
+          pole.lerp(
+            vec(sign * 0.31, -1, -0.55),
+            1 - T.MathUtils.smoothstep(equipped, 0.51, 0.89),
+          );
         pole.addScaledVector(axis, -axis.dot(pole)).normalize();
         const elbow = shoulder
           .clone()
@@ -398,6 +440,7 @@ export function band(scene: T.Scene, f: Forms) {
           );
         align(upper, shoulder, elbow);
         align(lower, elbow, wrist);
+        if (empty && free) free.follow(elbow, wrist, reachFor(equipped));
         fingers.forEach((finger, j) => {
           if (playingKeys) {
             // The inside middle finger follows the selected white key.
@@ -511,13 +554,21 @@ export function band(scene: T.Scene, f: Forms) {
           : 0;
       const stride =
         travel * (compact ? (lead ? 0.52 : instrument ? 0.59 : 1) : 1);
+      const turn = dock ? approach(equipped) : 0;
       const pos = path(id, a.beat, stride);
+      if (dock) pos.lerp(dock.spot, turn);
       root.position.copy(pos);
       positions[id].copy(pos);
       root.rotation.y =
         -x * 0.076 +
         dance * 0.34 * Math.sin(pulse * 0.5) +
         power * (0.26 * Math.sin(pulse * 0.25 + id) + 0.096 * groove);
+      if (dock)
+        root.rotation.y = T.MathUtils.lerp(
+          root.rotation.y,
+          dock.base.rotation.y,
+          turn,
+        );
       const height =
         0.9 +
         jump -
@@ -549,7 +600,21 @@ export function band(scene: T.Scene, f: Forms) {
             0,
           ),
         );
-      step(a.beat, stride, power, jump, guitar ? flourish * a.guitarReach : 0);
+      if (turn) {
+        body.rotation.x = T.MathUtils.lerp(body.rotation.x, 0.144, turn);
+        body.rotation.y *= 1 - turn;
+        body.rotation.z *= 1 - turn;
+        body.position.lerp(vec(0, -0.028, -0.128), turn);
+      }
+      step(
+        a.beat,
+        stride,
+        power,
+        jump,
+        guitar ? flourish * a.guitarReach : 0,
+        turn,
+        equipped,
+      );
       head.rotation.x =
         -0.67 * lean +
         power *
@@ -574,6 +639,8 @@ export function band(scene: T.Scene, f: Forms) {
       const pose = expression(id, t, a, voice, accent, quiet);
       head.rotation.x += 0.12 * pose.y;
       head.rotation.y += 0.11 * pose.x;
+      head.rotation.x = T.MathUtils.lerp(head.rotation.x, 0.41, turn);
+      head.rotation.y *= 1 - turn;
       face(pose, Math.max(voice, 0.85 * breath), a.round);
       for (const swing of swings) swing(t);
       if (lead) {
@@ -595,9 +662,17 @@ export function band(scene: T.Scene, f: Forms) {
             0.13 - 0.68 * micLevel,
           ).normalize(),
         );
+        const held = micDock!.transfer(body, mic, equipped);
+        micRotation.copy(held.quaternion);
         arms[0](
-          vec(0, -0.132, 0).applyQuaternion(mic.quaternion).add(mic.position),
+          vec(0, -0.132, 0).applyQuaternion(micRotation).add(held.position),
           a,
+          0,
+          0,
+          0,
+          0,
+          equipped,
+          quiet,
         );
         const pump = 0.5 + 0.5 * Math.sin(pulse * 0.5);
         const raise = quiet ? 0 : a.handsUp;
@@ -633,7 +708,7 @@ export function band(scene: T.Scene, f: Forms) {
           hands.forEach((h) => body.worldToLocal(station.localToWorld(h)));
         }
         lasers?.(hands, a, dance);
-        hands.forEach((h, i) => arms[i](h, a, dance));
+        hands.forEach((h, i) => arms[i](h, a, dance, 0, 0, 0, equipped, quiet));
       }
     };
   });
@@ -644,9 +719,16 @@ export function band(scene: T.Scene, f: Forms) {
     compact = false,
     guitar = 1,
     bass = 1,
+    microphone = 1,
   ) => {
     players.forEach((fn, i) =>
-      fn(t, a, quiet, compact, i === 1 ? guitar : i === 2 ? bass : 1),
+      fn(
+        t,
+        a,
+        quiet,
+        compact,
+        i === 1 ? guitar : i === 2 ? bass : i === 0 ? microphone : 1,
+      ),
     );
     return positions;
   };

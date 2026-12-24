@@ -1,6 +1,7 @@
 import * as T from "three";
 import { type Forms, group, weld, vec, type Point } from "./forms";
 import { type Motion } from "./score";
+import { lifting, stand } from "./pickup";
 import { phrase } from "./cast";
 import { pendulum } from "./movement";
 
@@ -122,13 +123,15 @@ export function strings(body: T.Group, f: Forms, bass: boolean) {
     );
   weld(strap);
   const seed = Math.random() * 99;
-  const rack = group(body.parent!.parent!, bass ? -5.99 : 5.99, 1.16, 0.17);
-  rack.rotation.set(0, bass ? 0.5 : -0.5, 1.35);
-  const stand = group(body.parent!.parent!, bass ? -5.99 : 5.99, 0, 0.17);
-  block(stand, metal, 0, 0.5, -0.075, 0.041, 1, 0.041);
-  block(stand, dark, 0, 0.038, 0, 0.44, 0.072, 0.42);
-  block(stand, orange, 0, 0.936, 0, 0.3, 0.025, 0.17);
-  weld(stand);
+  const dock = stand(
+    body.parent!.parent!,
+    f,
+    bass ? "Bassist" : "Guitarist",
+    "strings",
+  );
+  dock.place(bass ? -3.17 : 3.17, -0.68);
+  instrument.name = bass ? "Resident bass" : "Resident guitar";
+  const rotation = new T.Quaternion();
   function play(t: number, a: Motion, quiet = false, equipped = 1) {
     const level = bass ? a.bass : a.lead;
     const ready = bass ? a.bassReach : a.guitarReach;
@@ -141,11 +144,7 @@ export function strings(body: T.Group, f: Forms, bass: boolean) {
     );
     const amount = ready * (quiet ? 0.12 : 1) * (0.37 + 0.63 * a.energy);
     const lift = amount * (0.5 + 0.5 * Math.cos(0.5 * b)) * choice;
-    const active = equipped > 0.5;
-    const parent = active ? body : rack;
-    if (instrument.parent !== parent) parent.add(instrument);
-    strap.visible = active;
-    instrument.scale.setScalar(Math.abs(equipped * 2 - 1));
+    strap.visible = equipped > 0.72;
     instrument.position.set(
       bass ? -0.116 : -0.094,
       (bass ? 0.929 : 1.018) + lift * 0.068,
@@ -160,10 +159,8 @@ export function strings(body: T.Group, f: Forms, bass: boolean) {
         amount * (bass ? 0.061 : 0.11) * Math.sin(0.5 * b) +
         level * 0.034,
     );
-    if (!active) {
-      instrument.position.set(0, 0, 0);
-      instrument.rotation.set(0, 0, 0);
-    }
+    const pose = dock.transfer(body, instrument, equipped);
+    rotation.copy(pose.quaternion);
     if (bass) sway(t);
     const pitch = T.MathUtils.lerp(0.42, bass ? a.lowNote : a.note, ready);
     // Keep the wrist beyond the lower horn even on the highest notes.
@@ -176,26 +173,16 @@ export function strings(body: T.Group, f: Forms, bass: boolean) {
     );
     const pluck = bass ? a.pluck : a.pick;
     const strum = 0.088 - ready * 0.022 - pluck * (bass ? 0.056 : 0.104);
-    const grips = [
-      vec(-0.045, strum, 0.096 + 0.022 * (1 - ready)),
-      vec(x, -0.079, stringZ - 0.023),
-    ].map((v) =>
-      v.applyQuaternion(instrument.quaternion).add(instrument.position),
-    );
-    const release = 1 - T.MathUtils.smoothstep(equipped, 0.5, 0.94);
-    grips.forEach((grip, i) =>
-      grip.lerp(
-        vec(
-          (i ? 1 : -1) * (0.32 + 0.08 * choice),
-          0.92 + 0.09 * Math.sin(b + i),
-          0.16,
-        ),
-        release,
+    const liftOff = lifting(equipped);
+    return [
+      vec(-0.058, 0.069, 0.084).lerp(
+        vec(-0.045, strum, 0.096 + 0.022 * (1 - ready)),
+        liftOff,
       ),
-    );
-    return grips;
+      vec(0.312, -0.063, 0.012).lerp(vec(x, -0.079, stringZ - 0.023), liftOff),
+    ].map((v) => v.applyQuaternion(rotation).add(pose.position));
   }
-  return { play, rotation: instrument.quaternion };
+  return { play, rotation, dock };
 }
 
 export function percussion(root: T.Group, f: Forms, robot: boolean) {

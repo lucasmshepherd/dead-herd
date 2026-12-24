@@ -4,6 +4,24 @@ import { fps, type Cue } from "./score";
 
 const ease = T.MathUtils.smoothstep;
 
+// Resident strings only change hands at song boundaries. Start already
+// equipped when the first note comes immediately. A ringing final note
+// keeps the instrument in hand until playback has actually ended.
+export function guitarTiming(frames: Cue[], channel: "lead" | "bass") {
+  const duration = frames.length / fps;
+  const ramp = 1.85;
+  const edge = Math.ceil((ramp + 0.12) * fps);
+  const played = (f: Cue) => f[channel] > 0.025;
+  const early = frames.slice(0, edge).some(played);
+  const late = frames.slice(-edge).some(played);
+  return (time: number, afterEnd = 0) => {
+    if (!duration) return 0;
+    const fadeIn = early ? 1 : time / ramp;
+    const fadeOut = late ? 1 - afterEnd / ramp : (duration - time) / ramp;
+    return T.MathUtils.clamp(Math.min(fadeIn, fadeOut), 0, 1);
+  };
+}
+
 // Merge short gaps before easing either edge. A partial release followed
 // immediately by another pickup would leave the instrument halfway up.
 export function readiness(

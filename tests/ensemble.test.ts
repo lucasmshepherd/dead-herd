@@ -15,7 +15,7 @@ import { forms } from "../components/rave/forms";
 import { recording } from "../components/rave/recording";
 import { sample, fps } from "../components/rave/score";
 import { venue } from "../components/rave/venue";
-import { atTime, readiness } from "../components/rave/pickup";
+import { atTime, guitarTiming, readiness } from "../components/rave/pickup";
 import { band } from "../components/rave/band";
 
 function read(id: string) {
@@ -45,6 +45,15 @@ test("each artist has a distinct instrument and a real part somewhere in the set
           .some((f) => f[lane] > 0.035),
         id + " at " + start,
       ).toBe(true);
+    const calls = bill.walks.filter((w) => w !== undefined);
+    const arrivals = calls.map((w) => w.delay).sort((a, b) => a - b);
+    const departures = calls.map((w) => w.leave + w.tail).sort((a, b) => a - b);
+    for (let i = 1; i < calls.length; i++) {
+      expect(arrivals[i] - arrivals[i - 1]).toBeGreaterThan(0.32);
+      expect(departures[i] - departures[i - 1]).toBeGreaterThan(0.1);
+    }
+    expect(bill.opening).toBeLessThan(6);
+    expect(bill.closing).toBeLessThan(6);
     for (const who of bill.order) {
       const mark = stageMark(bill, who),
         duration = frames.length / fps;
@@ -52,8 +61,8 @@ test("each artist has a distinct instrument and a real part somewhere in the set
         seen.add(who);
         expect(seat(bill.places[who])).toEqual({ x: mark, z: 3.8 });
       }
-      for (const time of [0, 5, 60, duration / 2, duration - 4, duration]) {
-        expect(passage(time, duration, mark)).toBe(
+      for (const time of [0, 6, 60, duration / 2, duration - 6, duration]) {
+        expect(passage(time, duration, bill.walks[who])).toBe(
           mark && time > 0 && time < duration ? 1 : 0,
         );
       }
@@ -119,6 +128,14 @@ test("Hush Money keeps featured guests on stage through rests and returns their 
     expect(guests.every((_, i) => parked(i))).toBe(true);
     expect(at(46).filter((p) => p.root.position.y === 0)).toHaveLength(3);
     expect(parked(0)).toBe(false);
+    // At 54s neither of the strings has played recently. Both used to dock.
+    for (const t of [54, 10, 98, 46]) {
+      const group = at(t);
+      for (const i of [3, 4]) {
+        expect(group[i].engaged).toBe(1);
+        expect(parked(i)).toBe(false);
+      }
+    }
     expect(parked(1)).toBe(true);
     expect(angle()).toBe(0);
     const opening = at(75);
@@ -247,6 +264,38 @@ test("resident instruments stay full size, meet the hand and return to the same 
     mock.mockRestore();
   }
 }, 15000);
+
+test("guitars stay in hand through late first entries, long breaks, and final notes", () => {
+  const frames = read("hush");
+  const guitar = guitarTiming(frames, "lead"),
+    bass = guitarTiming(frames, "bass");
+  expect(guitar(0)).toBe(1);
+  expect(bass(0)).toBe(0);
+  for (let t = 2; t < 191.6; t += 0.25) {
+    expect(guitar(t)).toBe(1);
+    expect(bass(t)).toBe(1);
+  }
+  expect(guitar(193.6)).toBe(0);
+  expect(bass(193.6)).toBe(1);
+  expect(bass(193.6, 2)).toBe(0);
+  expect(guitarTiming(read("drop"), "lead")(70)).toBe(1);
+});
+
+test("staggered calls are repeatable on seek and change order on exit", () => {
+  const bill = lineup("mama"),
+    duration = 214.4;
+  const cast = [...bill.vocalists, ...bill.players];
+  const order = (time: number) =>
+    cast.filter((id) => passage(time, duration, bill.walks[id]) > 0);
+  expect(order(0.32)).toHaveLength(1);
+  expect(order(duration - 0.32)).toHaveLength(1);
+  expect(order(2)).toHaveLength(4);
+  expect(lineup("mama").walks).toEqual(bill.walks);
+  const first = cast.find(
+    (id) => bill.walks[id]!.tail + bill.walks[id]!.leave === bill.closing,
+  );
+  expect(first).not.toBe(order(0.32)[0]);
+});
 
 test("short rests do not cause partial pickup loops", () => {
   const frames = Array(15 * fps).fill(null);

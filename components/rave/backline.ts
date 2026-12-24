@@ -1,7 +1,7 @@
 import * as T from "three";
 import { group, vec, weld, type Forms } from "./forms";
 import type { Motion } from "./score";
-import { guests } from "./cast";
+import { guests, wearsGuitar } from "./cast";
 import { stand, lifting } from "./pickup";
 
 export function backline(scene: T.Scene, f: Forms) {
@@ -60,7 +60,7 @@ export function instrument(
   const paint = f.fabric(spec.coat);
   paint.shininess = 38;
   const mic = id < 3,
-    neck = [3, 4, 5, 8, 10, 12].includes(id);
+    neck = wearsGuitar(id) || id === 5;
   const bass = id === 4 || id === 10;
   const length = bass ? 0.82 : 0.69;
   const cursor = group(gear);

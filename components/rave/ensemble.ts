@@ -9,6 +9,8 @@ import {
   stageMark,
   passage,
   phrase,
+  wearsGuitar,
+  type Walk,
   type BillOrder,
 } from "./cast";
 import { clamp, fps, type Motion, type Cue } from "./score";
@@ -52,7 +54,8 @@ function performer(scene: T.Scene, f: Forms, id: number, seed: number) {
   const { shape, block, oval, ring, cylinder, metal, dark } = f;
   const g = guests[id],
     robot = id >= 16,
-    mic = id < 3;
+    mic = id < 3,
+    guitar = wearsGuitar(id);
   const root = group(scene),
     body = group(root),
     fixed = group(body);
@@ -192,7 +195,7 @@ function performer(scene: T.Scene, f: Forms, id: number, seed: number) {
     const skin = robot ? metal : g.skin;
     for (const part of [thigh, calf, boot, upper, lower]) weld(part);
     const free = emptyHand(body, f, skin, s, g.name);
-    const neck = [3, 4, 5, 8, 10, 12].includes(id);
+    const neck = guitar || id === 5;
     const grip = mic && s > 0 ? null : group(body);
     if (grip) grip.name = g.name + " grip " + (s < 0 ? "R" : "L");
     const held =
@@ -210,22 +213,49 @@ function performer(scene: T.Scene, f: Forms, id: number, seed: number) {
       axis = vec(0, 0, 0),
       joint = vec(0, 0, 0);
     function placeFoot(
-      step: number,
+      stride: number,
+      swing: number,
       bounce: number,
       walk: number,
       sway: number,
+      stair: number,
+      away: boolean,
+      leadFoot: number,
     ) {
       const span = 0.167 + 0.012 * (id % 6);
-      const stride = Math.sin(step) * s;
-      const lift = Math.max(0, s * Math.cos(step));
+      const lift = Math.max(0, s * swing);
       const ankle = vec(
         s * span + sway * 0.05,
         0.112 + bounce + lift * walk * 0.156,
-        stride * walk * 0.23 + s * 0.04,
+        s * stride * walk * 0.23 + s * 0.04,
       );
+      // The six 29 cm treads lie between landing 0 and landing 7.
+      // Keep the supporting boot on its tread as the hips pass over it.
+      // The opposite boot clears the riser, then plants on the next step.
+      const contact = ease(stair, -0.55, 0) * (1 - ease(stair, 7, 7.55));
+      if (contact > 0) {
+        const parity = (s < 0 ? 0 : 1) ^ leadFoot;
+        const from = 2 * Math.floor((stair - parity - 0.5) / 2) + parity;
+        const phase = clamp(stair - from - 0.5);
+        const tread = from + 2 * ease(phase, 0, 1);
+        const height = (i: number) => T.MathUtils.clamp(i * 0.156, 0, 1.09);
+        const rise =
+          mix(height(from), height(from + 2), ease(phase, 0, 1)) +
+          0.156 * Math.sin(Math.PI * phase);
+        ankle.y = mix(
+          ankle.y,
+          0.112 + (rise - 1.09 * clamp(stair / 7)) / g.height,
+          contact,
+        );
+        ankle.z = mix(
+          ankle.z,
+          ((away ? -1 : 1) * (tread - stair) * 0.29) / g.height,
+          contact,
+        );
+      }
       boot.position.copy(ankle);
       boot.position.y -= 0.112;
-      boot.rotation.set(lift * walk * 0.28, -0.24 * s, 0);
+      boot.rotation.set(lift * walk * 0.28 * (1 - contact), -0.24 * s, 0);
       const hip = vec(s * 0.103, 0.887, 0).applyMatrix4(body.matrix);
       axis.copy(ankle).sub(hip);
       const bend = Math.sqrt(
@@ -299,7 +329,7 @@ function performer(scene: T.Scene, f: Forms, id: number, seed: number) {
   function prepare(frames: Cue[], bill: BillOrder) {
     home = seat(bill.places[id]);
     dock.place(stageMark(bill, id), mic ? 0.12 : 0.18);
-    if (!stageMark(bill, id)) {
+    if (guitar || !stageMark(bill, id)) {
       ready = new Float32Array(0);
       return;
     }
@@ -319,14 +349,23 @@ function performer(scene: T.Scene, f: Forms, id: number, seed: number) {
     a: Motion,
     quiet: boolean,
     mark: number,
+    route: Walk | undefined,
     duration: number,
     voice: number,
     micLevel: number,
   ) {
-    const progress = passage(t, duration, mark);
-    const on = clamp((progress - 0.68) / 0.32);
-    const mount = ease(progress, 0.27, 0.66);
-    const walk = ease(progress, 0, 0.17) * (1 - ease(progress, 0.84, 1));
+    const progress = passage(t, duration, route);
+    const away = t > duration / 2;
+    const on = clamp((progress - 0.71) / 0.29);
+    const walk = ease(progress, 0, 0.14) * (1 - ease(progress, 0.68, 0.86));
+    // The landings are flat. Keep the body moving forward through all
+    // six stairs and let the feet and shoulders take the individual steps.
+    const stair = ((progress - 0.15) * 7) / 0.46;
+    const leadFoot = route?.leadFoot ?? 0;
+    const stridePhase = ((away ? -1 : 1) * stair + leadFoot) * Math.PI;
+    const stride = Math.sin(stridePhase),
+      support = Math.cos(stridePhase);
+    const mount = clamp(stair / 7);
     const bar = Math.floor(a.beat / 8);
     const variant = (offset: number) => phrase(seed + phase, bar + offset);
     const choose = mix(variant(-1), variant(0), ease(a.beat % 8, 0, 1.55));
@@ -364,26 +403,37 @@ function performer(scene: T.Scene, f: Forms, id: number, seed: number) {
     const bounce = quiet
       ? 0
       : Math.max(0, hit - 0.51) * (0.095 + 0.19 * choose) * (1 - walk);
-    const x = home.x + 0.066 * sway;
-    const z = mix(mix(home.z, 3.11, ease(progress, 0, 0.27)), 1.39, mount);
+    const lateral = quiet
+      ? 0
+      : walk *
+        (0.033 * stride +
+          0.041 * Math.sin(phase) * Math.sin(progress * Math.PI));
+    const z =
+      stair < 0
+        ? mix(home.z, 3.275, progress / 0.15)
+        : stair < 7
+          ? 3.275 - 0.29 * stair
+          : mix(1.245, mic ? -0.39 : 0.18, ease(progress, 0.61, 0.9));
     root.position.set(
-      x,
+      home.x + 0.066 * sway + lateral,
       -1.09 + 1.09 * mount,
-      mix(z, Math.abs(mark) > 3 ? 0.18 : -0.39, ease(progress, 0.66, 1)) +
-        0.047 * groove,
+      z + 0.047 * groove * (1 - walk),
     );
-    shadow.visible = progress < 0.27 || progress > 0.66;
-    const away = t > duration / 2;
-    root.rotation.y = mix(
-      Math.PI + home.x * 0.082 + 0.25 * side * intensity,
-      away ? Math.PI * 2 : Math.PI,
-      ease(progress, 0, 0.19),
-    );
+    shadow.visible = stair < 0 || stair > 7;
+    const facing = Math.PI * 2 - mark * 0.087;
+    // Approach the outside stand from the nearer shoulder, avoiding a
+    // full spin as the performer turns from the stairs toward the crowd.
+    const entryYaw = (guitar ? mark > 0 : mark < 0) ? 3 * Math.PI : Math.PI;
+    const floorYaw =
+      (away ? Math.PI : entryYaw) + home.x * 0.082 + 0.25 * side * intensity;
+    // Face the stairs before descending, then turn back toward the band.
+    // On the way up finish the turn on the landing, clear of the risers.
+    const heading = away ? 2 * Math.PI : entryYaw;
     root.rotation.y =
       mix(
-        root.rotation.y,
-        Math.PI * 2 - mark * 0.087,
-        ease(progress, 0.83, 1),
+        mix(floorYaw, heading, ease(progress, 0, 0.15)),
+        facing,
+        ease(progress, 0.61, 0.88),
       ) +
       0.27 * sway;
     const playing = mic
@@ -395,7 +445,7 @@ function performer(scene: T.Scene, f: Forms, id: number, seed: number) {
           : g.source === "effects"
             ? a.tap
             : a[g.source];
-    const engaged = Math.min(atTime(ready, t), on);
+    const engaged = guitar ? on : Math.min(atTime(ready, t), on);
     const turn = approach(engaged);
     root.position.lerp(dock.spot, turn);
     root.rotation.y = mix(
@@ -427,8 +477,13 @@ function performer(scene: T.Scene, f: Forms, id: number, seed: number) {
       );
     body.position.y = mix(body.position.y, -0.028, turn);
     body.position.x *= 1 - turn;
+    const walking = walk * (1 - turn);
+    if (walking) {
+      body.rotation.y += 0.092 * stride * walking;
+      body.position.y += walking * (0.028 * Math.abs(support) - 0.049);
+    }
     body.updateMatrix();
-    const step = walk > 0.01 ? progress * Math.PI * 14 : time;
+    const step = time + engaged * 4 * Math.PI;
     const anim = expression(5 + id, t, a, voice, playing, quiet);
     anim.smile += 0.17 * Math.sin(time * 0.25) * intensity;
     head.rotation.set(
@@ -443,6 +498,7 @@ function performer(scene: T.Scene, f: Forms, id: number, seed: number) {
     );
     head.rotation.x = mix(head.rotation.x, 0.4, turn);
     head.rotation.y *= 1 - turn;
+    head.rotation.x = mix(head.rotation.x, away ? 0.26 : 0.065, walking);
     face(anim, voice, a.round);
     led.color
       .copy(color)
@@ -452,12 +508,16 @@ function performer(scene: T.Scene, f: Forms, id: number, seed: number) {
       const limb = limbs[i],
         s = i ? 1 : -1;
       limb.placeFoot(
-        step + engaged * 4 * Math.PI,
+        mix(Math.sin(step), stride, walking),
+        mix(Math.cos(step), support, walking),
         bounce * (1 - turn),
         Math.max(walk, intensity * (0.12 + 0.32 * choose) + shuffle * 0.43) *
           (1 - turn) +
           0.53 * Math.sin(Math.PI * turn),
         sway,
+        stair,
+        away,
+        leadFoot,
       );
       const target = i ? targets?.left : targets?.right;
       const lag = Math.sin(time * 0.82 + s * 0.7);
@@ -476,7 +536,7 @@ function performer(scene: T.Scene, f: Forms, id: number, seed: number) {
       }
       hand.lerp(vec(-s * 0.124, 1.28 + s * 0.093, 0.25), cross);
       hand.lerp(vec(s * 0.52, 1.32 + s * 0.31 * lock, 0.31), pop);
-      hand.lerp(vec(s * 0.305, 0.89, 0.11 + s * 0.26 * Math.sin(step)), walk);
+      hand.lerp(vec(s * 0.305, 0.89, 0.11 - s * 0.24 * stride), walk);
       // Give the off hand a job during a verse, or rest it at the hip.
       if (mic && i)
         hand.lerp(
@@ -528,6 +588,7 @@ export function ensemble(scene: T.Scene, f: Forms) {
         a,
         quiet,
         stageMark(bill, i),
+        bill.walks[i],
         frames.length / fps,
         voices[i] ?? 0,
         mics[i] ?? 0,

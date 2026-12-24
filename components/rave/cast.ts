@@ -376,6 +376,53 @@ const bills: Record<string, Bill> = {
     players: [3, 4],
   },
 };
+// Only the actual guitars and basses stay strapped on. The keytar and
+// sub oscillator share some of their cues but have separate stage routines.
+export function wearsGuitar(id: number) {
+  return [3, 4, 8, 10, 12].includes(id);
+}
+export type Walk = {
+  delay: number;
+  enter: number;
+  leave: number;
+  tail: number;
+  leadFoot: number;
+};
+function blocking(track: string, cast: number[]) {
+  // A repeatable shuffle keeps a direct seek in sync with uninterrupted play.
+  const seed = Array.from(track).reduce(
+    (sum, c) => sum * 31 + c.charCodeAt(0),
+    0,
+  );
+  const byCall = (salt: number) =>
+    [...cast].sort((a, b) => phrase(seed + salt, a) - phrase(seed + salt, b));
+  const incoming = byCall(1),
+    outgoing = byCall(2);
+  if (outgoing.length > 1 && outgoing[0] === incoming[0])
+    outgoing.push(outgoing.shift()!);
+  const walks: Array<Walk | undefined> = [];
+  let opening = 0,
+    closing = 0;
+  for (const id of cast) {
+    const rank = incoming.indexOf(id);
+    // Exit offsets are measured backwards from the end of the track.
+    const reverse = cast.length - 1 - outgoing.indexOf(id);
+    const delay = rank * 0.49 + 0.11 * phrase(seed + 3, id);
+    const tail = reverse * 0.48 + 0.11 * phrase(seed + 4, id);
+    const enter = 3.86 + 0.24 * phrase(seed + 5, id);
+    const leave = 3.62 + 0.23 * phrase(seed + 6, id);
+    walks[id] = {
+      delay,
+      enter,
+      leave,
+      tail,
+      leadFoot: phrase(seed + 7, id) < 0.5 ? 0 : 1,
+    };
+    opening = Math.max(opening, delay + enter);
+    closing = Math.max(closing, tail + leave);
+  }
+  return { walks, opening, closing };
+}
 const noGuests: Bill = { lines: [], players: [] };
 export function lineup(track: string) {
   const { lines, players } = bills[track] ?? noGuests;
@@ -389,6 +436,7 @@ export function lineup(track: string) {
   vocalists.forEach((id, i) => swap(id, i));
   players.forEach((id, i) => swap(id, 4 + i));
   return {
+    ...blocking(track, [...vocalists, ...players]),
     places,
     lines,
     players,
@@ -436,9 +484,14 @@ export function stageMark(b: BillOrder, id: number) {
   return v >= 0 ? (v ? 1 : -1) * 1.79 : p >= 0 ? (p ? 1 : -1) * 5.08 : 0;
 }
 // One trip each way, evaluated from media time even after a seek.
-export function passage(t: number, duration: number, mark: number) {
-  if (!mark || !duration) return 0;
-  return clamp(Math.min(t / 4.2, (duration - t) / 3.7));
+export function passage(t: number, duration: number, walk: Walk | undefined) {
+  if (!walk || !duration) return 0;
+  return clamp(
+    Math.min(
+      (t - walk.delay) / walk.enter,
+      (duration - t - walk.tail) / walk.leave,
+    ),
+  );
 }
 export function phrase(seed: number, bar: number) {
   const x = Math.sin(seed * 127.1 + bar * 311.7) * 43758.5453;

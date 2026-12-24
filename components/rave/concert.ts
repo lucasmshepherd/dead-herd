@@ -1,7 +1,7 @@
 import * as T from "three";
 import { ensemble } from "./ensemble";
 import { lineup, splitVoices } from "./cast";
-import { approach, atTime, readiness } from "./pickup";
+import { approach, atTime, guitarTiming, readiness } from "./pickup";
 import { band } from "./band";
 import { forms, vec } from "./forms";
 import { crowd } from "./crowd";
@@ -155,8 +155,9 @@ export function concert(
     rotation = new T.Euler(0, 0, 0, "YXZ");
   let lastFrames: Cue[] | undefined;
   let bill = lineup(""),
-    guitar: ReturnType<typeof readiness>,
-    bass: ReturnType<typeof readiness>,
+    endedAt: number | undefined,
+    guitar: ReturnType<typeof guitarTiming>,
+    bass: ReturnType<typeof guitarTiming>,
     microphone: ReturnType<typeof readiness>;
   function draw(now: number) {
     const dt = limit((now - last) * 0.001, 0, 0.2);
@@ -181,8 +182,9 @@ export function concert(
       if (!view && shot >= 10) shot = 1;
       lastFrames = controls.frames;
       bill = lineup(controls.song);
-      guitar = readiness(lastFrames, (f) => f.lead);
-      bass = readiness(lastFrames, (f) => f.bass);
+      endedAt = undefined;
+      guitar = guitarTiming(lastFrames, "lead");
+      bass = guitarTiming(lastFrames, "bass");
       microphone = readiness(lastFrames, (f, i) =>
         bill.lines.some(
           ([, lane, from, to]) =>
@@ -195,6 +197,9 @@ export function concert(
       singer = 0;
     }
 
+    if (!audio.ended) endedAt = undefined;
+    else endedAt ??= now;
+    const afterEnd = endedAt === undefined ? 0 : (now - endedAt) / 1000;
     const cast = splitVoices(bill, t, a);
     const party = extras(
       t,
@@ -213,8 +218,8 @@ export function concert(
       cast.band,
       quiet,
       bill.players.length > 0,
-      atTime(guitar, t),
-      atTime(bass, t),
+      guitar(t, afterEnd),
+      bass(t, afterEnd),
       atTime(microphone, t),
     );
     if (t < lastVocalCut || t - lastVocalCut > 0.95) {
@@ -267,7 +272,7 @@ export function concert(
     const stairs =
       director &&
       bill.players.length > 0 &&
-      (t < 4.2 || t > controls.frames.length / fps - 3.7);
+      (t < bill.opening || t > controls.frames.length / fps - bill.closing);
     const guest = stairs
       ? -1
       : shot === 8

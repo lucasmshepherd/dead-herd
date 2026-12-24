@@ -33,6 +33,14 @@ const handoffs: Record<
     bassist: [61.4, 107],
     samples: [9, 19.5, 25, 170],
   },
+  hush: {
+    seven: [
+      14.12, 16.6, 19, 24.44, 37.8, 41, 58, 70.3, 72.7, 75.1, 77.3, 81.9, 85,
+      91.7, 95, 111, 124, 135.2, 144.8, 152.3, 163.64,
+    ],
+    bassist: [],
+    samples: [4.4, 15.3, 17.6, 32.28, 55, 79, 108.6, 119.6, 129.4, 138, 167.2],
+  },
 };
 
 test.each(tracks)(
@@ -129,6 +137,23 @@ test.each(tracks)(
     }
     if (id === "floor")
       expect(sample(frames, 104)).toMatchObject({ laugh: 1, vocal: 0 });
+    if (id === "hush") {
+      expect(sample(frames, 1).lead).toBeGreaterThan(0);
+      expect(sample(frames, 21).lead).toBeGreaterThan(0);
+      expect(sample(frames, 83)).toMatchObject({
+        laugh: 1,
+        vocal: 0,
+        backing: 0,
+      });
+      expect(sample(frames, 85).laugh).toBe(0);
+      for (const t of [89, 185]) {
+        const cue = sample(frames, t);
+        expect(cue.lead).toBeGreaterThan(0);
+        expect(cue).toMatchObject({ kit: 0, pads: 0, vocal: 0 });
+      }
+      expect(sample(frames, 192).bookend).toBe(1);
+      expect(frames.slice(189 * fps).some((f) => f.kick)).toBe(true);
+    }
     if (id === "mama") {
       // The wide shot ends on the opening hit. Leave the space between hums.
       expect(sample(frames, 7).bookend).toBeGreaterThan(0.5);

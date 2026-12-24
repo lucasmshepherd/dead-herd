@@ -35,6 +35,7 @@ SHOW = {
     "ride": ("seven", 17.8, 232, []),
     "mama": ("seven", 7.04, 211.88, []),
     "broke": ("seven", 15, 175, []),
+    "hush": ("seven", 8.72, 183.66, [(82.56, 84.32)]),
 }
 
 # Live mic windows in seconds, reviewed against the isolated voices. The
@@ -60,6 +61,17 @@ SEVEN = {
              (190.26, 191.26), (193.32, 195.26), (195.62, 197.62)],
     "broke": [(10.7, 11.38), (18.08, 19.1), (34.58, 60.92), (61.96, 89.96),
               (117.96, 133.88), (135.26, 161.68), (173.12, 174.62)],
+    # Leave the scratched intro, repeated syllables and looped bridge on keys.
+    # The laugh ends in a sustained scream before the clean guitar break.
+    "hush": [(13.78, 14.68), (16.22, 17.1), (18.68, 19.76),
+             (24.18, 24.74), (29.02, 29.52), (31.46, 31.96), (33.86, 34.36),
+             (36.26, 36.82), (37.5, 53.38), (57.7, 68.12),
+             (70.06, 70.54), (72.48, 72.96), (74.9, 75.36), (76.72, 77.7),
+             (81.56, 82.56), (84.32, 87.36), (91.16, 107.04),
+             (109.26, 118.36), (123.02, 126.04), (134.72, 135.7),
+             (144.36, 145.38), (145.86, 146.28), (146.82, 148.26),
+             (148.26, 148.74), (149.22, 150.62), (150.68, 151.14),
+             (151.64, 161.68), (161.98, 164.86)],
 }
 BASSIST = {
     "break": [(51.74, 52.8), (79.36, 80.66), (108.68, 112.84),
@@ -87,6 +99,8 @@ HARMONIES = {
     "ride": [(72, 87.12), (143, 158), (192.04, 195.1), (205.78, 215.2)],
     "mama": [(68.46, 90.94), (146.78, 169.4)],
     "broke": [(63, 84.86), (135.3, 156.92)],
+    "hush": [(43.64, 44.28), (45.14, 45.68), (48.6, 53.38),
+             (64.3, 65.36), (102.12, 107.04), (110.5, 113.8), (158.4, 161.66)],
 }
 
 
@@ -294,6 +308,13 @@ def bake(song, rows, export_stems=False):
         synth = synth + guitar * np.repeat(brass, HOP) + drums * np.repeat(ticks, HOP)
         bells = brass | ticks
         keys[bells] = part(synth, .001)[bells]
+    if song == "hush":
+        # The distorted riff drops below the guitar tag threshold on the
+        # first downbeat. Follow the isolated guitar through the full riff.
+        riff = intervals(timeline, (19.64, 36.18), (58.4, 91.32),
+                         (116.32, 136.2), (145.36, 151.86), (164.58, 188.8))
+        lead[riff] = part(guitar, .006)[riff]
+        lead[intervals(timeline, (2.62, 4.28), (7.44, 8.68), (136.26, 145.32))] = 0
     if song == "broke":
         # Brass stabs behind the verse leak into guitar.
         lead *= intervals(timeline, (0, 6.18), (154.7, 161.64))
@@ -343,6 +364,12 @@ def bake(song, rows, export_stems=False):
     hits = kick + snare + hat > 0
     if song == "break":
         hits &= ~intervals(timeline, (18.94, 37.2), (150, 157.7), (251.6, 256.8))
+    if song == "hush":
+        # Turntable scratches before the drum entrance and the exposed
+        # clean guitar breaks should not move the kit.
+        hits &= ~intervals(timeline, (0, 9.86), (87.34, 92.12), (183.8, 188.74))
+        for t in (2.62, 7.46, 13.26, 36.86):
+            fx[round(t * FPS)] = 1
     if song == "mama":
         hits &= ~ticks
     if song == "cheese":

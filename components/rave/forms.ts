@@ -17,6 +17,34 @@ export function group(p: T.Object3D, x = 0, y = 0, z = 0) {
   p.add(g);
   return g;
 }
+
+// Stage light fades across the audience, independent of the camera. Interpolate
+// depth before shading so even the long, unsegmented grid lines fade smoothly.
+export function shadeDanceFloor(material: T.Material) {
+  material.onBeforeCompile = (shader) => {
+    const depth = "varying float vFloorZ;\n";
+    shader.vertexShader =
+      depth +
+      shader.vertexShader.replace(
+        "#include <project_vertex>",
+        `#include <project_vertex>
+       vec4 floorPosition = vec4(transformed, 1.0);
+       #ifdef USE_INSTANCING
+         floorPosition = instanceMatrix * floorPosition;
+       #endif
+       vFloorZ = (modelMatrix * floorPosition).z;`,
+      );
+    shader.fragmentShader =
+      depth +
+      shader.fragmentShader.replace(
+        "#include <opaque_fragment>",
+        `float spill = 1.0 - clamp((vFloorZ - 1.5) / 14.5, 0.0, 1.0);
+       outgoingLight *= mix(0.035, 1.0, spill * spill);
+       #include <opaque_fragment>`,
+      );
+  };
+}
+
 // Batch rigid decorations within one moving part.
 export function weld(g: T.Group) {
   const buckets = new Map<T.Material, T.BufferGeometry[]>();

@@ -1,5 +1,5 @@
 import * as T from "three";
-import { group, vec, weld, type Forms } from "./forms";
+import { group, shadeDanceFloor, vec, weld, type Forms } from "./forms";
 import { marks } from "./movement";
 import type { Motion } from "./score";
 
@@ -126,7 +126,10 @@ export function venue(scene: T.Scene, f: Forms) {
   block(steel, dark, 0, -0.579, -2.11, 14, 1.14, 7);
   block(steel, neon, 0, -0.067, 1.406, 13.96, 0.045, 0.012);
   block(steel, neon, 0, -0.87, 1.405, 13.96, 0.016, 0.016);
-  block(steel, 0x17151c, 0, -1.15, 6, 35, 0.117, 30);
+  const danceFloor = f.fabric(0x17151c);
+  shadeDanceFloor(danceFloor);
+  shadeDanceFloor(neon);
+  block(steel, danceFloor, 0, -1.15, 6, 35, 0.117, 30);
   for (let i = -8; i <= 8; i++)
     block(steel, neon, i * 1.36, -1.083, 10, 0.014, 0.01, 17);
   for (let i = 0; i < 9; i++)

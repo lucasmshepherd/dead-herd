@@ -513,6 +513,9 @@ body:has(dialog[open]) {
   line-height: 1.65;
   color: #d7d6d3;
 }
+#message p + p {
+  margin-top: 1lh;
+}
 #message input {
   width: 100%;
   background: #222;

@@ -1,6 +1,6 @@
 import * as T from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import { type Forms } from "./forms";
+import { shadeDanceFloor, type Forms } from "./forms";
 import type { Motion } from "./score";
 import { danceFloor } from "./dance-floor";
 import { horse } from "./horse";
@@ -51,6 +51,7 @@ export function crowd(scene: T.Scene, f: Forms) {
     });
     const surface = f.fabric(0xffffff);
     surface.vertexColors = true;
+    shadeDanceFloor(surface);
     const inst = new T.InstancedMesh(
       mergeGeometries(parts),
       surface,

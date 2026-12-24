@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { tracks, type Track } from "../data/tracks";
 import { formatTime, usePlayer } from "../hooks/usePlayer";
 import { Icon } from "./Icon";
@@ -8,11 +8,29 @@ import Featured from "./Featured";
 import Player from "./Player";
 import Rave from "./rave/Rave";
 
-type Panel = { kind: string; title: string; body: string; url?: string };
+type Panel = { kind: string; title: string; body: ReactNode; url?: string };
 const about: Panel = {
   kind: "About",
   title: "Dead Herd",
-  body: "Dead Herd makes industrial dance music for the moment the crowd stops following orders.\n\nOn “Who Taught the Sheep to Bite?”, a livestock bell becomes a dance cue. “The Floor Hits Back” turns the factory shift into a warehouse rave. In “I Thought the End Would Be Louder”, the last sound left is a heartbeat. On “Dead Till The Drop”, the guest of honor at a funeral hears her song and kicks off the lid.\n\n“Nobody Move” starts with an order to stand still. A million nobodies take it as an invitation.\n\nMusic created with Suno.",
+  body: (
+    <>
+      <p>
+        Dead Herd is the sound of a civilization eating itself alive. A collision
+        of industrial metal, filthy electronic bass, underground hip-hop, and the
+        collective rage of a generation raised on propaganda and prescription
+        happiness.
+      </p>
+      <p>
+        We make music for the overworked, the overlooked, the overdosed, and the
+        overexposed. For everyone who was told to keep their head down, stay in
+        line, and be grateful for the fence.
+      </p>
+      <p>Part protest. Part party. Part psychological experiment.</p>
+      <p>
+        <strong>Turn it up. Scare the shepherd.</strong>
+      </p>
+    </>
+  ),
 };
 
 export default function MusicPage() {

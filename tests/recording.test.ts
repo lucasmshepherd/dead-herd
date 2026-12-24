@@ -1,0 +1,195 @@
+import { readFileSync } from "node:fs";
+import { expect, test } from "vitest";
+import { tracks } from "../data/tracks";
+import { recording } from "../components/rave/recording";
+import { finish, fps, sample, silent } from "../components/rave/score";
+
+test.each(tracks)(
+  "the $id cue file covers the master and routes its parts",
+  ({ id, seconds }) => {
+    const bytes = readFileSync(`public/audio/${id}.cues`);
+    const frames = recording(Uint8Array.from(bytes).buffer, seconds, id);
+    expect(frames[0].blackout).toBe(1);
+    expect(frames.at(-1)?.blackout).toBe(1);
+    expect(frames.some((f) => f.seven > 0)).toBe(id !== "louder");
+    expect(frames.some((f) => f.bassist > 0)).toBe(
+      id === "louder" || id === "move",
+    );
+    expect(frames.some((f) => f.laugh && f.vocal)).toBe(false);
+    expect(
+      frames.some((f) => (f.pick && !f.lead) || (f.pluck && !f.bass)),
+    ).toBe(false);
+    expect(frames.some((f, i) => i > 0 && f.beat <= frames[i - 1].beat)).toBe(
+      false,
+    );
+    for (const part of [
+      "kit",
+      "pads",
+      "button",
+      "keys",
+      "pick",
+      "pluck",
+    ] as const)
+      expect(
+        frames.some((f) => f[part] !== 0),
+        part,
+      ).toBe(true);
+    const rest = frames.findIndex(
+      (f, i) => i > 30 && !f.keys && sample(frames, i / fps).keyReach === 0,
+    );
+    expect(rest).toBeGreaterThan(0);
+    let danceTime = 0;
+    for (let i = 0; i < frames.length; i += 10) {
+      const cue = sample(frames, i / fps);
+      if (cue.laser > 0) {
+        if (cue.kitReady || cue.keyReach || cue.bookend || cue.laugh)
+          throw new Error(`Laser overlap at ${i / fps}s`);
+        if (cue.laser > 0.9) danceTime += 10 / fps;
+      }
+    }
+    // The busier acoustic arrangements can leave only a brief laser break.
+    expect(danceTime).toBeGreaterThan(id === "drop" || id === "move" ? 5 : 0);
+    expect(frames.filter((f) => f.kit).length).toBeGreaterThan(
+      frames.filter((f) => f.pads).length,
+    );
+    expect(frames.some((f) => f.backing > 0.5)).toBe(true);
+    expect(frames.some((f) => f.backing && (!f.vocal || f.laugh))).toBe(false);
+    for (const stick of ["leftStick", "rightStick"] as const) {
+      expect(frames.some((f) => f[stick] === 2)).toBe(true);
+      expect(frames.some((f) => f[stick] === 3 && !f.hat)).toBe(false);
+    }
+    const flames = frames.filter((f) => f.fire);
+    expect(flames.length).toBeGreaterThan(0);
+    expect(
+      flames.some((f) => f.seven || f.laugh || f.bookend || f.blackout),
+    ).toBe(false);
+    const starts = frames.flatMap((f, i) => (f.fire === 1 / fps ? [i] : []));
+    starts.forEach((index, i) => {
+      if (i) expect(index - starts[i - 1]).toBeGreaterThanOrEqual(45 * fps);
+      expect(sample(frames, index / fps + 1)).toMatchObject({
+        sevenMic: 0,
+        seven: 0,
+      });
+    });
+    expect(frames.some((f) => f.horns > 0.85)).toBe(true);
+    if (id === "bite") {
+      expect(sample(frames, 13).bookend).toBe(1);
+      expect(sample(frames, 306).bookend).toBe(1);
+      expect(sample(frames, 40)).toMatchObject({
+        laugh: 1,
+        vocal: 0,
+        seven: 0,
+        bassist: 0,
+      });
+    }
+    if (id === "floor")
+      expect(sample(frames, 104)).toMatchObject({ laugh: 1, vocal: 0 });
+    if (id === "move") {
+      expect(frames.length).toBe(Math.round(seconds * fps));
+      expect(sample(frames, 1).keys).toBeGreaterThan(0);
+      expect(sample(frames, 208.8).keys).toBeGreaterThan(0);
+      expect(frames.slice(5 * fps, 7 * fps).some((f) => f.kit)).toBe(true);
+      for (const t of [9.62, 179, 331.95]) {
+        expect(sample(frames, t).seven).toBeGreaterThan(0);
+        expect(sample(frames, t).bassist).toBe(0);
+      }
+      expect(sample(frames, 97.1)).toMatchObject({
+        bassist: 0,
+        seven: 0,
+        backing: 0,
+      });
+      expect(sample(frames, 97.1).keys).toBeGreaterThan(0);
+      expect(sample(frames, 177.5).bassist).toBeGreaterThan(0);
+      expect(sample(frames, 177.5).seven).toBe(0);
+      expect(sample(frames, 177.5).sevenMic).toBe(1);
+      expect(sample(frames, 100.5).vocal).toBe(0);
+      for (const t of [20.5, 328.9, 334.5])
+        expect(sample(frames, t)).toMatchObject({
+          laugh: 1,
+          seven: 0,
+          bassist: 0,
+          blackout: 0,
+        });
+      expect(sample(frames, 298.7).sideStep).toBeGreaterThan(0.9);
+      expect(sample(frames, 299.08).sideStep).toBeLessThan(-0.9);
+      expect(sample(frames, 312).sideStep).toBe(0);
+    }
+    if (id === "drop") {
+      expect(sample(frames, 8).seven).toBe(0);
+      expect(sample(frames, 12.8).seven).toBeGreaterThan(0);
+      expect(sample(frames, 99)).toMatchObject({ sevenMic: 1, seven: 0 });
+      for (const t of [97.12, 100.32, 103.52])
+        expect(sample(frames, t).seven).toBeGreaterThan(0);
+      expect(sample(frames, 294).handsUp).toBeGreaterThan(0.9);
+      expect(sample(frames, 301).handsUp).toBe(0);
+      expect(sample(frames, 356).seven).toBeGreaterThan(0);
+      expect(sample(frames, 358)).toMatchObject({
+        laugh: 1,
+        vocal: 0,
+        blackout: 0,
+      });
+    }
+  },
+);
+
+test("quiet bars, isolated kicks and short vocal gaps do not trigger show gestures", () => {
+  const frames = Array.from({ length: fps * 10 }, (_, i) => ({
+    ...silent,
+    energy: i === fps ? 1 : 0.22,
+    kick: i === fps ? 1 : 0,
+    seven: i % (4 * fps) === 0 ? 1 : 0,
+  }));
+  finish(frames);
+  expect(frames.some((f) => f.horns || f.fire)).toBe(false);
+  const heavy = finish(
+    frames.map((f) => ({ ...f, lead: 1, kit: 1, energy: 0.69 })),
+  );
+  expect(heavy.some((f) => f.horns > 0.9)).toBe(true);
+  expect(heavy.some((f) => f.fire)).toBe(false);
+});
+
+test("the robot holds position between notes and returns from a dance before a hit", () => {
+  const frames = Array.from({ length: fps * 6 }, () => ({
+    ...silent,
+    energy: 0.8,
+  }));
+  frames[fps].keys = 1;
+  frames[2 * fps].kit = 1;
+  frames[5 * fps].keys = 1;
+  expect(sample(frames, 1.5).laser).toBe(0);
+  expect(sample(frames, 3.5).laser).toBe(1);
+  expect(sample(frames, 4.2).laser).toBeGreaterThan(0);
+  expect(sample(frames, 4.2).laser).toBeLessThan(1);
+  expect(sample(frames, 4.6).laser).toBe(0);
+  expect(sample([], 0).laser).toBe(0);
+});
+
+test("a mic stays up through short rests and eases down for a long break", () => {
+  const frames = Array.from({ length: fps * 6 }, () => ({ ...silent }));
+  frames[fps].seven = 0.8;
+  frames[2.6 * fps].seven = 1;
+  expect(sample(frames, 1.8)).toMatchObject({ seven: 0, sevenMic: 1 });
+  expect(sample(frames, 3.9).sevenMic).toBeGreaterThan(0);
+  expect(sample(frames, 3.9).sevenMic).toBeLessThan(1);
+  expect(sample(frames, 5).sevenMic).toBe(0);
+});
+
+test("an effect uses a free hand and simultaneous kit and pad notes stay separate", () => {
+  const frames = Array.from({ length: fps * 2 }, () => ({ ...silent }));
+  Object.assign(frames[fps], { pads: 1, kick: 1, effects: 1 });
+  Object.assign(frames[fps + 25], { pads: 1, kit: 1, kick: 1, snare: 1 });
+  finish(frames);
+  const hit = sample(frames, 1);
+  expect(hit.button).toBeGreaterThan(0);
+  expect(hit).toMatchObject({
+    tap: 1,
+    reach: 1,
+    padStrike: [1, 0],
+    kitStrike: [0, 0, 0],
+  });
+  expect(sample(frames, 1.5)).toMatchObject({
+    tap: 0,
+    padStrike: [1, 0],
+    kitStrike: [0, 1, 0],
+  });
+});

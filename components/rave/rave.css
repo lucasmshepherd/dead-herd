@@ -1,0 +1,306 @@
+.enter-rave {
+  color: var(--accent);
+  gap: 9px;
+}
+.enter-rave:hover {
+  color: white;
+}
+@media (max-width: 590px) {
+  nav {
+    gap: 3vw;
+  }
+  nav button.enter-rave {
+    font-size: 0.86rem;
+  }
+  .enter-rave svg.icon {
+    display: none;
+  }
+  nav a[href="#singles"] {
+    display: none;
+  }
+}
+dialog.rave {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  border: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  background: #060507;
+  overflow: hidden;
+  user-select: none;
+}
+.rave canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+.rave canvas:active {
+  cursor: grabbing;
+}
+.rave-head,
+.rave-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: 0 3vw;
+  pointer-events: none;
+}
+.rave-head {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  top: 0;
+  background: linear-gradient(#050407eb, transparent);
+  padding-top: 14px;
+  padding-bottom: 60px;
+}
+.rave button,
+.rave label {
+  pointer-events: auto;
+}
+.rave-head img {
+  width: 154px;
+  mix-blend-mode: screen;
+  margin-left: -10px;
+}
+.rave-head button,
+.rave-transport button,
+.hide-ui {
+  font-size: 14px;
+  min-width: 38px;
+}
+.rave-label,
+.rave small,
+.rave time,
+.rave-message {
+  font: 700 12px/1.5 var(--mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.rave-label {
+  color: var(--accent);
+  margin-right: auto;
+  border-left: 1px solid #ffffff65;
+  padding-left: 18px;
+}
+.rave-head [aria-pressed="true"] {
+  color: var(--accent);
+}
+.rave-message {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  background: black;
+  padding: 16px 22px;
+}
+.rave-foot {
+  bottom: 0;
+  padding-top: 75px;
+  background: linear-gradient(transparent, #050406e0 55%, #050406);
+}
+.rave-views,
+.rave-player,
+.rave-transport,
+.rave-player label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.rave-views {
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.rave-views button {
+  gap: 8px;
+  font-size: 15px;
+  padding: 0 clamp(8px, 1vw, 20px);
+  background: #09090cba;
+  border: 1px solid #ffffff45;
+  border-radius: 2px;
+  min-height: 38px;
+}
+.rave-views button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #090808;
+}
+.rave-views small {
+  font-size: 10px;
+  opacity: 0.72;
+}
+.rave-player {
+  gap: 20px;
+  border-top: 1px solid #ffffff36;
+  padding: 18px 0 max(20px, env(safe-area-inset-bottom));
+}
+.rave-player img {
+  width: 50px;
+}
+.rave-title {
+  width: 22vw;
+  min-width: 0;
+  margin-right: auto;
+}
+.rave-title strong {
+  display: block;
+  font: 700 clamp(17px, 1.42vw, 24px)/1.25 var(--display);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rave-player small {
+  color: #bbb;
+  font-size: 11px;
+}
+.rave-transport {
+  gap: 8px;
+}
+.rave-transport button:first-child {
+  transform: rotate(180deg);
+}
+.rave-play {
+  background: var(--accent);
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  color: black;
+}
+.rave-play:hover {
+  color: black;
+  background: #ff8642;
+}
+.rave-player label {
+  gap: 14px;
+  flex: 1;
+}
+.rave-player input {
+  width: 100%;
+  appearance: none;
+  height: 4px;
+  cursor: pointer;
+  border-block: 10px solid transparent;
+  background-clip: padding-box !important;
+  box-sizing: content-box;
+}
+.rave-player input::-webkit-slider-thumb {
+  appearance: none;
+  background: #fff;
+  width: 10px;
+  height: 10px;
+  border-radius: 100%;
+}
+.rave-help {
+  text-align: right;
+}
+.hide-ui {
+  position: absolute;
+  top: 80px;
+  right: 3vw;
+  opacity: 0.7;
+}
+.minimal .hide-ui {
+  opacity: 0.25;
+  top: 14px;
+}
+.minimal .hide-ui:hover {
+  opacity: 1;
+}
+.minimal .rave-head,
+.minimal .rave-foot {
+  display: none;
+}
+@media (max-width: 1070px) {
+  .rave-help,
+  .rave-views small {
+    display: none;
+  }
+  .rave-player {
+    gap: 12px;
+  }
+}
+@media (max-width: 800px) {
+  .rave-head {
+    gap: 3px;
+    padding-top: 5px;
+  }
+  .rave-head img {
+    width: 122px;
+    margin-right: auto;
+  }
+  .rave-head span {
+    display: none;
+  }
+  .hide-ui {
+    top: 48px;
+  }
+  .rave-views {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    margin-bottom: 9px;
+  }
+  .rave-views button {
+    font-size: clamp(10px, 2.85vw, 14px);
+    padding: 0 1px;
+    letter-spacing: 0.02em;
+    min-height: 34px;
+  }
+  .rave-player {
+    flex-wrap: wrap;
+    padding: 9px 0 max(10px, env(safe-area-inset-bottom));
+    gap: 4px 9px;
+  }
+  .rave-player img {
+    width: 38px;
+  }
+  .rave-title {
+    flex: 1;
+  }
+  .rave-title strong {
+    font-size: 16px;
+  }
+  .rave-player label {
+    flex: 1 0 100%;
+  }
+  .rave-transport {
+    gap: 1px;
+  }
+  .rave-play {
+    width: 40px;
+    min-height: 40px;
+  }
+}
+@media (max-height: 520px) {
+  .rave-head {
+    padding-top: 0;
+  }
+  .rave-views {
+    display: flex;
+    margin-bottom: 4px;
+  }
+  .rave-views button {
+    font-size: 11px;
+    min-height: 28px;
+    padding: 0 6px;
+  }
+  .rave-player {
+    flex-wrap: nowrap;
+    padding: 3px 0;
+  }
+  .rave-player label {
+    flex: 1;
+  }
+  .rave-player img,
+  .rave-player small {
+    display: none;
+  }
+}

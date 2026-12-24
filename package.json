@@ -1,0 +1,33 @@
+{
+  "name": "dead-herd",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "next dev --port 41737",
+    "build": "next build",
+    "start": "next start --port 41737",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "format": "prettier --write app components data hooks tests next.config.ts"
+  },
+  "dependencies": {
+    "@types/three": "^0.172.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "16.3.3",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "jsdom": "27.4.0",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  }
+}

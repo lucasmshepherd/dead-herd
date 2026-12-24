@@ -55,11 +55,11 @@ const screenShader = `
     }
     c*=.77+.23*smoothstep(.05,.4,fract(v.y*260.));
     c*=1.-smoothstep(.82,1.,abs(p.x)/1.6);
-    gl_FragColor=vec4(c,1.);
+    gl_FragColor=vec4(c*(1.-.78*bookend),1.);
  }`;
 const floorShader = `
  varying vec2 v;
- uniform float time,hit,level,dream;
+ uniform float time,hit,level,dream,bookend;
  uniform vec3 hue;
  float hash(vec2 p){return fract(sin(dot(p,vec2(37.1,71.1)))*8537.73);}
  void main(){
@@ -72,7 +72,7 @@ const floorShader = `
    vec3 col=hue*wash+vec3(.08,.09,.12)*grit;
    vec2 tiles=fract(p*vec2(.85,1.64));
    col*=.5+.5*step(.009,min(tiles.x,tiles.y));
-   gl_FragColor=vec4(col,1.);
+   gl_FragColor=vec4(col*(1.-.91*bookend),1.);
  }`;
 
 export function venue(scene: T.Scene, f: Forms) {
@@ -91,6 +91,8 @@ export function venue(scene: T.Scene, f: Forms) {
   scene.background = new T.Color(0x09060e);
   scene.fog = new T.FogExp2(0x130c19, 0.047);
   const steel = group(scene);
+  const cones = group(scene);
+  cones.name = "Midrange domes";
   const tint = new T.Color(0xff4514),
     ice = new T.Color(0x70bbff);
   const neon = f.lit(0xff6221);
@@ -252,7 +254,15 @@ export function venue(scene: T.Scene, f: Forms) {
             0.041,
           );
           ring(cabinet, 0x49434b, d * 0.235, k * 0.218, 0.33, 0.193, 0.012);
-          oval(cabinet, dark, d * 0.235, k * 0.218, 0.344, 0.084, 0.084, 0.031);
+          // Weld the moving dust caps independently from the rigid cabinets.
+          const dome = group(
+            cones,
+            5.177 * s + d * 0.235,
+            0.479 + i * 0.979 + k * 0.218,
+            -1.234 + 0.344,
+          );
+          oval(dome, 0x383741, 0, 0, 0, 0.086, 0.086, 0.036);
+          ring(dome, 0x665956, 0, 0, 0.009, 0.082, 0.004);
         }
     }
     for (const x of [1.14, 3.91]) {
@@ -278,6 +288,7 @@ export function venue(scene: T.Scene, f: Forms) {
     }
   }
   weld(steel);
+  weld(cones);
   const hemi = new T.HemisphereLight(0xffebe2, 0x765c8e, 1.24);
   const key = new T.DirectionalLight(0xffe9da, 2.03);
   key.position.set(-3, 6, 4);
@@ -386,14 +397,20 @@ export function venue(scene: T.Scene, f: Forms) {
       shadow.position.copy(positions[i]);
       shadow.position.y += 0.004;
     });
-    const power = (quiet ? 0.28 : 1) * (1 - 0.92 * a.bookend);
+    const dim = 1 - 0.93 * a.bookend;
+    const power = (quiet ? 0.28 : 1) * dim;
+    const drive = T.MathUtils.smoothstep(a.energy, 0.22, 0.84) * a.mids;
+    cones.position.z = quiet
+      ? 0
+      : drive * (0.012 + 0.009 * Math.sin(t * 71) + 0.004 * Math.sin(t * 39));
+    white.color.setHex(0xfff6da).multiplyScalar(dim);
     const clock = t * (quiet ? 0.18 : 1) + seed;
     const dream = a.drop * power;
     uniforms.laugh.value = a.laugh;
     uniforms.bookend.value = a.bookend;
     brand.opacity = (1 - a.laugh) * (1 - a.bookend);
-    hemi.intensity = 1.24 - a.bookend * 0.94;
-    key.intensity = 2.03 - a.bookend * 1.25;
+    hemi.intensity = 1.24 * dim;
+    key.intensity = 2.03 * dim;
     const hue =
       0.032 +
       0.021 * Math.sin(clock * 0.38) +
@@ -404,15 +421,15 @@ export function venue(scene: T.Scene, f: Forms) {
     frost.color.copy(ice);
     tint.setHSL(hue, 1, 0.55, T.SRGBColorSpace);
     tint.lerp(ice, a.bookend);
-    neon.color.copy(tint).multiplyScalar(0.65 + power * a.kick * 0.9);
+    neon.color.copy(tint).multiplyScalar(0.65 * dim + power * a.kick * 0.9);
     halo.color.copy(tint);
     halo.opacity = 0.6 + power * (a.energy * 0.28 + a.kick * 0.33);
     frost.opacity = 0.48 + power * a.snare * 0.48;
     halo.opacity *= 1 - 0.88 * a.bookend;
     frost.opacity *= 1 - 0.8 * a.bookend;
     back.color.copy(tint);
-    back.intensity = 2.2 + power * (a.bass * 1.8 + a.kick * 1.6);
-    fill.intensity = 0.88 + power * (a.hat + a.lead);
+    back.intensity = 2.2 * dim + power * (a.bass * 1.8 + a.kick * 1.6);
+    fill.intensity = 0.88 * dim + power * (a.hat + a.lead);
     uniforms.time.value = clock;
     uniforms.dream.value = dream;
     uniforms.hit.value = a.kick * power;
@@ -425,7 +442,7 @@ export function venue(scene: T.Scene, f: Forms) {
     sparks.position.y = Math.sin(clock * 0.63) * 0.73;
     sparks.rotation.y = 0.1 * Math.sin(clock * 0.23);
     sparks.material.size = 0.014 + power * (0.014 * a.hat + 0.038 * dream);
-    sparks.material.opacity = 0.65 + power * 0.3 * a.energy;
+    sparks.material.opacity = 0.65 * dim + power * 0.3 * a.energy;
     for (const ray of beams) ray(clock, a, cam, power);
     tunnel.forEach(({ hoop, mat }, i) => {
       const q = (i / 19 + clock * 0.24) % 1;

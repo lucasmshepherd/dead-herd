@@ -4,10 +4,12 @@ import { shadeDanceFloor, type Forms } from "./forms";
 import type { Motion } from "./score";
 import { danceFloor } from "./dance-floor";
 import { horse } from "./horse";
+import { guests, seat } from "./cast";
 import { fist } from "./hands";
 
 export function crowd(scene: T.Scene, f: Forms) {
   const { oval, shape, block, cylinder, line } = f;
+  const seats = guests.map((_, id) => seat(id));
   const people: {
     x: number;
     z: number;
@@ -21,9 +23,17 @@ export function crowd(scene: T.Scene, f: Forms) {
     for (let i = -10; i <= 10; i++) {
       const x = i * 0.86 + (Math.random() - 0.5) * 0.39;
       if (Math.abs(x) < 0.6 || (j < 7 && Math.abs(x) < 1.25 && j > 2)) continue;
+      const z = 2.12 + j * 0.87 + Math.random() * 0.42;
+      if (
+        z < 3.48 &&
+        (Math.abs(Math.abs(x) - 1.79) < 0.79 ||
+          Math.abs(Math.abs(x) - 5.08) < 0.79)
+      )
+        continue;
+      if (seats.some((p) => Math.hypot(x - p.x, z - p.z) < 0.81)) continue;
       people.push({
         x,
-        z: 2.12 + j * 0.87 + Math.random() * 0.42,
+        z,
         phase: Math.random() * 6.28,
         h: 0.87 + Math.random() * 0.18,
         turn: (Math.random() - 0.5) * 0.91,

@@ -6,6 +6,7 @@ import { gripRotation, makeHand } from "./hands";
 import { laserShow } from "./lasers";
 import { fireBreath } from "./fire";
 import { percussion, strings } from "./instruments";
+import { phrase } from "./cast";
 import type { Motion } from "./score";
 
 import { legs, marks, path, pendulum, skull } from "./movement";
@@ -442,7 +443,14 @@ export function band(scene: T.Scene, f: Forms) {
       weld(mic);
     }
 
-    return (t: number, a: Motion, quiet: boolean) => {
+    const seed = Math.random() * 500;
+    return (
+      t: number,
+      a: Motion,
+      quiet: boolean,
+      compact: boolean,
+      equipped: number,
+    ) => {
       const dance = robot && !quiet ? a.laser : 0;
       const sideStep = lead && !quiet ? a.sideStep : 0;
       const fire = lead && !quiet ? a.fire : 0;
@@ -486,14 +494,24 @@ export function band(scene: T.Scene, f: Forms) {
             : guitar
               ? a.pick
               : a.strike[0];
+      const bar = Math.floor(a.beat / 8);
+      const style = T.MathUtils.lerp(
+        phrase(seed, bar - 1),
+        phrase(seed, bar),
+        T.MathUtils.smoothstep(a.beat % 8, 0, 1.4),
+      );
       const flourish =
-        power * Math.pow(Math.max(0, Math.cos(pulse * 0.25 + id * 1.7)), 4);
+        power *
+        (0.53 + style * 0.78) *
+        Math.pow(Math.max(0, Math.cos(pulse * 0.25 + id * 1.7)), 4);
       const jump = guitar
         ? 0.24 * flourish * a.guitarReach
         : lead
           ? 0.23 * flourish * (1 - micLevel)
           : 0;
-      const pos = path(id, a.beat, travel);
+      const stride =
+        travel * (compact ? (lead ? 0.52 : instrument ? 0.59 : 1) : 1);
+      const pos = path(id, a.beat, stride);
       root.position.copy(pos);
       positions[id].copy(pos);
       root.rotation.y =
@@ -531,7 +549,7 @@ export function band(scene: T.Scene, f: Forms) {
             0,
           ),
         );
-      step(a.beat, travel, power, jump, guitar ? flourish * a.guitarReach : 0);
+      step(a.beat, stride, power, jump, guitar ? flourish * a.guitarReach : 0);
       head.rotation.x =
         -0.67 * lean +
         power *
@@ -540,11 +558,17 @@ export function band(scene: T.Scene, f: Forms) {
             0.12 * accent -
             0.17 * micLevel +
             (1 - micLevel) * 0.16 * groove);
+      if (instrument) {
+        const drive = power * (bass ? a.bassReach : a.guitarReach);
+        const nod = Math.sin(pulse * (bass ? 1 : 2) - 0.62);
+        head.rotation.x += drive * (bass ? 0.131 : 0.44) * (0.37 + style) * nod;
+        head.rotation.x += drive * 0.055 * groove;
+      }
       head.rotation.y =
         Math.sin(t * 1.37 + id) * 0.24 +
         (instrument ? 0.32 * active : 0) -
         0.25 * micLevel * root.rotation.y;
-      head.rotation.z = 0.153 * groove * power;
+      head.rotation.z = (0.153 + 0.09 * style) * groove * power;
       head.rotation.y += dance * 0.41 * Math.cos(pulse * 0.5);
       head.rotation.y = T.MathUtils.lerp(head.rotation.y, 0.19, lean);
       const pose = expression(id, t, a, voice, accent, quiet);
@@ -599,8 +623,8 @@ export function band(scene: T.Scene, f: Forms) {
         );
       } else {
         const hands = instrument
-          ? instrument.play(t, a)
-          : playDrum!.play(t, a, dance);
+          ? instrument.play(t, a, quiet, equipped)
+          : playDrum!.play(t, a, dance, quiet);
         if (playDrum) {
           body
             .getWorldQuaternion(stationRotation)
@@ -613,8 +637,17 @@ export function band(scene: T.Scene, f: Forms) {
       }
     };
   });
-  return (t: number, a: Motion, quiet: boolean) => {
-    players.forEach((fn) => fn(t, a, quiet));
+  return (
+    t: number,
+    a: Motion,
+    quiet: boolean,
+    compact = false,
+    guitar = 1,
+    bass = 1,
+  ) => {
+    players.forEach((fn, i) =>
+      fn(t, a, quiet, compact, i === 1 ? guitar : i === 2 ? bass : 1),
+    );
     return positions;
   };
 }

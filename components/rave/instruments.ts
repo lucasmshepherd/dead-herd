@@ -1,6 +1,7 @@
 import * as T from "three";
 import { type Forms, group, weld, vec, type Point } from "./forms";
 import { type Motion } from "./score";
+import { phrase } from "./cast";
 import { pendulum } from "./movement";
 
 export function strings(body: T.Group, f: Forms, bass: boolean) {
@@ -120,13 +121,49 @@ export function strings(body: T.Group, f: Forms, bass: boolean) {
       0.006,
     );
   weld(strap);
-  function play(t: number, a: Motion) {
+  const seed = Math.random() * 99;
+  const rack = group(body.parent!.parent!, bass ? -5.99 : 5.99, 1.16, 0.17);
+  rack.rotation.set(0, bass ? 0.5 : -0.5, 1.35);
+  const stand = group(body.parent!.parent!, bass ? -5.99 : 5.99, 0, 0.17);
+  block(stand, metal, 0, 0.5, -0.075, 0.041, 1, 0.041);
+  block(stand, dark, 0, 0.038, 0, 0.44, 0.072, 0.42);
+  block(stand, orange, 0, 0.936, 0, 0.3, 0.025, 0.17);
+  weld(stand);
+  function play(t: number, a: Motion, quiet = false, equipped = 1) {
     const level = bass ? a.bass : a.lead;
     const ready = bass ? a.bassReach : a.guitarReach;
-    instrument.rotation.z =
-      (bass ? 0.43 : 0.28) +
-      ready * (0.046 * Math.sin(t * 3) + 0.09 * a.drop + (bass ? 0.08 : 0.15)) +
-      level * 0.049;
+    const b = Math.PI * a.beat,
+      bar = Math.floor(a.beat / 8);
+    const choice = T.MathUtils.lerp(
+      phrase(seed, bar - 1),
+      phrase(seed, bar),
+      T.MathUtils.smoothstep(a.beat % 8, 0, 1.5),
+    );
+    const amount = ready * (quiet ? 0.12 : 1) * (0.37 + 0.63 * a.energy);
+    const lift = amount * (0.5 + 0.5 * Math.cos(0.5 * b)) * choice;
+    const active = equipped > 0.5;
+    const parent = active ? body : rack;
+    if (instrument.parent !== parent) parent.add(instrument);
+    strap.visible = active;
+    instrument.scale.setScalar(Math.abs(equipped * 2 - 1));
+    instrument.position.set(
+      bass ? -0.116 : -0.094,
+      (bass ? 0.929 : 1.018) + lift * 0.068,
+      0.216 + amount * 0.031 * Math.sin(b),
+    );
+    instrument.rotation.set(
+      (bass ? -0.074 : -0.16) + amount * 0.065 * Math.sin(b * 0.47),
+      (bass ? -0.12 : -0.21) +
+        amount * (bass ? 0.074 : 0.147) * Math.cos(b * 0.5),
+      (bass ? 0.19 : 0.42) +
+        lift * (bass ? 0.12 : 0.27) +
+        amount * (bass ? 0.061 : 0.11) * Math.sin(0.5 * b) +
+        level * 0.034,
+    );
+    if (!active) {
+      instrument.position.set(0, 0, 0);
+      instrument.rotation.set(0, 0, 0);
+    }
     if (bass) sway(t);
     const pitch = T.MathUtils.lerp(0.42, bass ? a.lowNote : a.note, ready);
     // Keep the wrist beyond the lower horn even on the highest notes.
@@ -139,12 +176,24 @@ export function strings(body: T.Group, f: Forms, bass: boolean) {
     );
     const pluck = bass ? a.pluck : a.pick;
     const strum = 0.088 - ready * 0.022 - pluck * (bass ? 0.056 : 0.104);
-    return [
+    const grips = [
       vec(-0.045, strum, 0.096 + 0.022 * (1 - ready)),
       vec(x, -0.079, stringZ - 0.023),
     ].map((v) =>
       v.applyQuaternion(instrument.quaternion).add(instrument.position),
     );
+    const release = 1 - T.MathUtils.smoothstep(equipped, 0.5, 0.94);
+    grips.forEach((grip, i) =>
+      grip.lerp(
+        vec(
+          (i ? 1 : -1) * (0.32 + 0.08 * choice),
+          0.92 + 0.09 * Math.sin(b + i),
+          0.16,
+        ),
+        release,
+      ),
+    );
+    return grips;
   }
   return { play, rotation: instrument.quaternion };
 }
@@ -205,17 +254,16 @@ export function percussion(root: T.Group, f: Forms, robot: boolean) {
     kick.rotation.x = -Math.PI / 2;
     drum(kick, 0.33, 0.44);
     ring(fixed, orange, 0, 0.34, 0.727, 0.255, 0.006);
-    for (const s of [-1, 1])
-      block(
-        fixed,
-        metal,
-        0.051 * s,
-        0.34,
-        0.73,
-        0.027,
-        0.24,
-        0.006,
-      ).rotation.z = s * 0.38;
+    const stamp = new T.MeshBasicMaterial({ map: f.texture("band/Kick.png") });
+    const logo = f.mesh(
+      root,
+      stamp,
+      new T.CircleGeometry(0.249, 64),
+      0,
+      0.34,
+      0.733,
+    );
+    logo.name = "Ram kick drum";
     for (const s of [-1, 1]) {
       const crash = group(root, s * 0.754, 1.09, 0.37);
       stand(s * 0.754, 1.12, 0.37);
@@ -296,7 +344,8 @@ export function percussion(root: T.Group, f: Forms, robot: boolean) {
     oval(g, robot ? orange : 0xf6d4b0, 0, 0.498, 0, 0.012, 0.034, 0.012);
     return g;
   });
-  function play(t: number, a: Motion, dance: number) {
+  const phaseSeed = Math.random() * 83;
+  function play(t: number, a: Motion, dance: number, quiet = false) {
     const hands: T.Vector3[] = [];
     for (let i = 0; i < 2; i++) {
       const s = i ? 1 : -1;
@@ -352,6 +401,31 @@ export function percussion(root: T.Group, f: Forms, robot: boolean) {
         end.lerp(target, a.reach);
         wrist.lerp(vec(target.x * 0.81, target.y + 0.125, 0.204), a.reach);
       });
+      // Blend out before contact, including the tilt and travel of a pad switch.
+      const free =
+        (1 - phase) * (1 - a.reach) * (1 - dance) * (quiet ? 0.12 : 1);
+      const wave = Math.PI * a.beat + i * 1.68 + phaseSeed;
+      const rest = free * (1 - ready);
+      const bar = Math.floor(a.beat / 4);
+      const choice = T.MathUtils.lerp(
+        phrase(phaseSeed + i, bar - 1),
+        phrase(phaseSeed + i, bar),
+        T.MathUtils.smoothstep(a.beat % 4, 0, 1),
+      );
+      const rally = robot
+        ? 0
+        : rest *
+          T.MathUtils.smoothstep(choice, 0.39, 0.81) *
+          (0.76 + 0.24 * Math.cos(wave * 2));
+      const swing =
+        free *
+        (0.032 + 0.062 * (1 - ready)) *
+        Math.sin(wave + 0.32 * Math.cos(t * 2));
+      wrist.x += s * (swing + rally * 0.113);
+      wrist.y += free * 0.036 * Math.cos(wave) + rally * 0.79;
+      end.x += s * (swing * 1.23 + 0.14 * rally);
+      end.y += free * 0.042 * Math.sin(wave * 1.37) + rally * 1.13;
+      end.z += free * 0.04 * Math.cos(wave) - rally * 0.16;
       // Keep a fixed length from the grip to the tip. The butt extends
       // past the little finger and the whole stick pivots with the grip.
       const dir = end.clone().sub(wrist).normalize();
@@ -375,7 +449,11 @@ export function percussion(root: T.Group, f: Forms, robot: boolean) {
           keys[j].position.y = 1.37 - (j === index ? a.keys * 0.021 : 0);
         // Angle the fingers in toward the active key while keeping palms apart.
         hands.push(
-          vec(s * 0.427, 1.51, 0.26).lerp(
+          vec(
+            s * (0.427 + swing),
+            1.51 + 0.066 * free * Math.cos(wave),
+            0.26 + 0.053 * free * Math.sin(wave),
+          ).lerp(
             vec(
               (key - 13.5) * 0.035 + s * 0.027,
               1.461 - 0.018 * a.keys,

@@ -15,7 +15,7 @@ import numpy as np
 import onnxruntime as ort
 from scipy.io import wavfile
 from scipy.ndimage import gaussian_filter1d, median_filter, maximum_filter1d
-from scipy.signal import find_peaks, resample_poly
+from scipy.signal import butter, sosfilt, find_peaks, resample_poly
 
 CACHE = Path(".audio-review")
 AUDIO = Path("public/audio")
@@ -248,6 +248,16 @@ def move_voices(timeline, vocal):
     return vocal * ~replies, vocal * replies
 
 
+def midrange(song, count):
+    """RMS excursion envelope from the master, one value per 20 ms frame."""
+    mix = miniaudio.decode_file(str(AUDIO / (song + ".mp3")), nchannels=1,
+        output_format=miniaudio.SampleFormat.FLOAT32, sample_rate=22050)
+    band = butter(3, [250, 2400], btype="bandpass", fs=22050, output="sos")
+    samples = sosfilt(band, np.asarray(mix.samples))[:count * HOP]
+    rms = level(np.pad(samples, (0, count * HOP - len(samples))))
+    return norm(rms, .002, 98)
+
+
 def bake(song, rows, export_stems=False):
     vocalist, intro, outro, laughs = SHOW[song]
     stems = np.load(CACHE / (song + ".npy"))
@@ -465,9 +475,10 @@ def bake(song, rows, export_stems=False):
     if song == "drop":
         backing[intervals(timeline, (0, 28), (347, 360))] = 0
     channels = [energy, brightness, kick, snare, hat, pads, regular, fx, keys, key_note,
-                low, low_note, pluck, lead, note, pick, female, male, rounded, laugh, bookend, blackout, backing]
+                low, low_note, pluck, lead, note, pick, female, male, rounded, laugh, bookend, blackout, backing,
+                midrange(song, len(timeline))]
     data = np.rint(np.column_stack(channels)*255).astype("uint8")
-    (AUDIO / (song+".cues")).write_bytes(b"DH02" + data.tobytes())
+    (AUDIO / (song+".cues")).write_bytes(b"DH03" + data.tobytes())
     for role, values in [("Electronic drums", pads), ("Electronic effects", fx),
                          ("Drum kit", regular), ("Keyboard", keys), ("Female vocals", female),
                          ("Male vocals", male), ("Backing vocals", backing), ("Bass guitar", low), ("Guitar", lead),

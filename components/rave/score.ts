@@ -2,6 +2,7 @@ export const fps = 50;
 export const clamp = (n: number) => Math.min(1, Math.max(0, n));
 export const silent = {
   energy: 0,
+  mids: 0,
   bass: 0,
   kick: 0,
   snare: 0,
@@ -259,6 +260,7 @@ export function score(
       ...silent,
       brightness: clamp(Math.sqrt((high + bright) / (power + 0.000001)) * 2),
       energy: Math.sqrt(power),
+      mids: Math.sqrt(mid + upper),
       bass: Math.sqrt(low),
       kick: low > power * 0.012 ? thump : 0,
       snare: crack,
@@ -275,6 +277,7 @@ export function score(
   // Normalize per recording so quieter masters keep their dynamics.
   const bands = [
     "energy",
+    "mids",
     "bass",
     "vocal",
     "lead",

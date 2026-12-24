@@ -90,19 +90,24 @@ const eyes = [
   [1208, 347, 1470, 346, 62, 22, 0],
 ];
 
-export function animateEyes(material: T.MeshPhongMaterial, id: number) {
-  const [lx, ly, rx, ry, w, h, slope] = eyes[id];
+export function animateEyes(
+  material: T.MeshPhongMaterial,
+  id: number,
+  landmarks?: number[],
+) {
+  const [lx, ly, rx, ry, w, h, slope] = landmarks ?? eyes[id];
   const gaze = new T.Vector3();
   material.onBeforeCompile = (shader) => {
     shader.uniforms.centers = { value: new T.Vector4(lx, ly, rx, ry) };
     shader.uniforms.socket = { value: new T.Vector3(w, h, slope) };
     shader.uniforms.gaze = { value: gaze };
+    shader.uniforms.contacts = { value: id === 1 };
     shader.uniforms.bassist = { value: id === 2 };
     shader.fragmentShader =
       `
       uniform vec4 centers;
       uniform vec3 socket, gaze;
-      uniform bool bassist;
+      uniform bool bassist, contacts;
     ` +
       shader.fragmentShader
         .replace(
@@ -148,7 +153,12 @@ export function animateEyes(material: T.MeshPhongMaterial, id: number) {
         )
         .replace(
           "#include <emissivemap_fragment>",
-          "totalEmissiveRadiance *= skin.rgb;",
+          `totalEmissiveRadiance *= skin.rgb;
+      if(contacts) {
+        float radius=length(p*vec2(socket.x/socket.y,1.));
+        float lens=smoothstep(.14,.38,radius)*(1.-smoothstep(.56,.98,radius));
+        totalEmissiveRadiance+=vec3(.12,1.65,1.95)*lens*(1.-smoothstep(.47,.97,closure));
+      }`,
         );
   };
   return (pose: ReturnType<typeof expression>) =>

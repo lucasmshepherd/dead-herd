@@ -1,11 +1,21 @@
 import * as T from "three";
+import { ensemble } from "./ensemble";
+import { lineup, splitVoices } from "./cast";
+import { readiness } from "./backline";
 import { band } from "./band";
 import { forms, vec } from "./forms";
 import { crowd } from "./crowd";
 import { venue } from "./venue";
-import { sample, type Cue } from "./score";
+import { fps, sample, type Cue } from "./score";
 
-type Controls = { frames: Cue[]; view: number; quiet: boolean; reset: number };
+type Controls = {
+  song: string;
+  guest: number;
+  frames: Cue[];
+  view: number;
+  quiet: boolean;
+  reset: number;
+};
 const limit = T.MathUtils.clamp;
 export function concert(
   canvas: HTMLCanvasElement,
@@ -22,6 +32,7 @@ export function concert(
     cam = new T.PerspectiveCamera(48, 1, 0.034, 60);
   const f = forms(),
     perform = band(scene, f),
+    extras = ensemble(scene, f),
     light = venue(scene, f),
     dance = crowd(scene, f);
   const events = new AbortController(),
@@ -142,6 +153,10 @@ export function concert(
     target = vec(0, 0, 0);
   const direction = vec(0, 0, 0),
     rotation = new T.Euler(0, 0, 0, "YXZ");
+  let lastFrames: Cue[] | undefined;
+  let bill = lineup(""),
+    guitar: ReturnType<typeof readiness>,
+    bass: ReturnType<typeof readiness>;
   function draw(now: number) {
     const dt = limit((now - last) * 0.001, 0, 0.2);
     last = now;
@@ -161,15 +176,42 @@ export function concert(
     const t = audio.currentTime,
       a = sample(controls.frames, t);
     const { view, quiet } = controls;
-    canvas.style.opacity = String(
-      controls.frames.length ? 1 - a.blackout : 0.25,
+    if (lastFrames !== controls.frames) {
+      if (!view && shot >= 10) shot = 1;
+      lastFrames = controls.frames;
+      bill = lineup(controls.song);
+      guitar = readiness(lastFrames, (f) => f.lead);
+      bass = readiness(lastFrames, (f) => f.bass);
+      lastVocalCut = -1;
+      singer = 0;
+    }
+    const idx = Math.round(t * fps);
+    const cast = splitVoices(bill, t, a);
+    const party = extras(
+      t,
+      a,
+      quiet,
+      bill,
+      controls.frames,
+      cast.voices,
+      cast.mics,
     );
-    const positions = perform(t, a, quiet);
+    canvas.style.opacity = String(
+      controls.frames.length ? 1 - a.blackout * 0.92 : 0.16,
+    );
+    const positions = perform(
+      t,
+      cast.band,
+      quiet,
+      bill.players.length > 0,
+      guitar[idx] ?? 0,
+      bass[idx] ?? 0,
+    );
     if (t < lastVocalCut || t - lastVocalCut > 0.95) {
       const next =
-        a.bassMic > 0.55 && a.sevenMic < 0.28
+        cast.band.bassMic > 0.55 && cast.band.sevenMic < 0.28
           ? 2
-          : a.sevenMic > 0.38
+          : cast.band.sevenMic > 0.38
             ? 0
             : singer;
       if (next !== singer) {
@@ -198,6 +240,9 @@ export function concert(
       const options = [1, 7];
       if (a.sevenMic > 0.5 || a.bassMic > 0.5) options.push(2, 2);
       if (a.guitarReach) options.push(3);
+      for (const id of bill.players)
+        if (party[id].engaged > 0.9 && party[id].playing > 0.05)
+          options.push(10 + id);
       if (a.bassReach) options.push(4);
       if (a.padReady || a.backing) options.push(5);
       if (a.keyReach || a.kitReady || a.laser > 0.6) options.push(6);
@@ -208,21 +253,55 @@ export function concert(
     const drift = quiet || manual ? 0 : Math.sin(t * 0.38 + seed);
     const narrow = cam.aspect < 1;
     let fov = 46;
-    if (!view && !manual && !quiet && a.laugh) {
+    const director = !view && !manual && !quiet;
+    const stairs =
+      director &&
+      bill.players.length > 0 &&
+      (t < 4.2 || t > controls.frames.length / fps - 3.7);
+    const guest = stairs
+      ? -1
+      : shot === 8
+        ? bill.order[controls.guest]
+        : cast.focus >= 0 && (shot === 2 || (director && cast.feature))
+          ? cast.focus
+          : shot >= 10
+            ? shot - 10
+            : -1;
+    if (director && a.laugh) {
       eye.set(0, 2.54, narrow ? 5.9 : 3.14);
       target.set(0, 3.42, -5.56);
       fov = narrow ? 63 : 46;
-    } else if (!view && !manual && !quiet && a.bookend > 0.5) {
+    } else if (guest >= 0) {
+      const { root, focus } = party[guest];
+      const singing = guest < 3 && cast.focus === guest;
+      const floor = root.position.y < -0.3;
+      const dist = floor ? 1.01 : (singing ? 1.43 : 2.54) * (narrow ? 1.23 : 1);
+      target.copy(focus);
+      target.y -= floor ? 0.19 : singing ? 0.177 : 0.449;
+      const yaw = root.rotation.y + 0.15 + drift * 0.13;
+      eye
+        .copy(target)
+        .add(vec(Math.sin(yaw) * dist, 0.157, Math.cos(yaw) * dist));
+      fov = floor ? 56 : singing ? 41 : 46;
+    } else if (stairs) {
+      eye.set(0, 3.6, narrow ? 9.6 : 10.4);
+      target.set(0, 0.45, 1.32);
+      fov = narrow ? 72 : 49;
+    } else if (director && a.bookend > 0.5) {
       eye.set(drift * 0.62, 1.78, 5.76);
       target.set(0, 1.93, -2.16);
       fov = narrow ? 64 : 46;
-    } else if (!view && !manual && !quiet && a.fire) {
+    } else if (director && cast.band.fire) {
       const { x, z } = positions[0];
       eye.set(x + 3.35, 1.89, z + 2.61);
       target.set(x + 0.12, 2.14, z + 0.43);
       fov = narrow ? 67 : 55;
     } else if (shot === 1) {
-      eye.set(drift * 0.73, narrow ? 1.21 : 1.59, 6.44);
+      eye.set(
+        drift * 0.49,
+        narrow ? 1.65 : 1.83,
+        narrow ? 7.2 : Math.max(6.44, Math.min(11.7, 14.4 / cam.aspect)),
+      );
       target.set(0, narrow ? 1.63 : 1.55, -1.6);
       fov = narrow ? 64 : 47;
     } else if (shot === 7) {
@@ -241,12 +320,21 @@ export function concert(
         x + side * offset + drift * 0.26,
         y + (kit ? 1.84 : vocal ? 1.56 : 1.33),
         z +
-          (kit ? 2.18 + 0.46 * laser : vocal ? 1.32 : 2.22) *
+          (kit
+            ? (shot === 6 ? 2.73 : 2.18) + 0.46 * laser
+            : vocal
+              ? 1.32
+              : 2.22) *
             (narrow ? 1.39 : 1),
       );
       target.set(
         x + (shot === 3 || shot === 4 ? 0.153 : 0),
-        y + (vocal ? 1.49 : kit ? 1.12 + 0.24 * laser : 1.204),
+        y +
+          (vocal
+            ? 1.49
+            : kit
+              ? (shot === 6 ? 0.96 : 1.12) + 0.24 * laser
+              : 1.204),
         z + 0.143,
       );
       fov = kit ? 51 : vocal ? 41 : 46;

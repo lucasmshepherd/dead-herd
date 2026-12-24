@@ -62,9 +62,11 @@ export function stageTrack(frames: Cue[], id: string) {
 
 export function recording(buffer: ArrayBuffer, duration: number, id = "") {
   const bytes = new Uint8Array(buffer);
-  const count = (bytes.length - 4) / channels.length;
+  const version = String.fromCharCode(...bytes.subarray(0, 4));
+  const hasMids = version === "DH03";
+  const count = (bytes.length - 4) / (channels.length + Number(hasMids));
   if (
-    String.fromCharCode(...bytes.subarray(0, 4)) !== "DH02" ||
+    (!hasMids && version !== "DH02") ||
     !Number.isInteger(count) ||
     Math.abs(count / fps - duration) > 1
   )
@@ -74,6 +76,9 @@ export function recording(buffer: ArrayBuffer, duration: number, id = "") {
   for (let i = 0; i < count; i++) {
     const frame = { ...silent };
     for (const channel of channels) frame[channel] = bytes[offset++] / 255;
+    frame.mids = hasMids
+      ? bytes[offset++] / 255
+      : Math.max(frame.lead, frame.keys, frame.seven, frame.bassist);
     frame.vocal = Math.max(frame.seven, frame.bassist);
     frames.push(frame);
   }

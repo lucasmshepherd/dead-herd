@@ -145,6 +145,21 @@ dialog.rave {
 .rave-player img {
   width: 50px;
 }
+.guest-name {
+  position: absolute;
+  bottom: 100%;
+  left: 3vw;
+  padding: 8px 14px;
+  border-left: 3px solid var(--accent);
+  background: #07070bd9;
+  font: 700 12px/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.guest-name strong {
+  color: var(--accent);
+  margin-right: 8px;
+}
 .rave-title {
   width: 22vw;
   min-width: 0;
@@ -244,7 +259,7 @@ dialog.rave {
   }
   .rave-views {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 4px;
     margin-bottom: 9px;
   }

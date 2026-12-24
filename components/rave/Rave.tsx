@@ -3,6 +3,7 @@ import { formatTime, type usePlayer } from "../../hooks/usePlayer";
 import { tracks } from "../../data/tracks";
 import { Icon } from "../Icon";
 import type { Cue } from "./score";
+import { guests, lineup } from "./cast";
 import { recording, stageTrack } from "./recording";
 import "./rave.css";
 
@@ -15,6 +16,7 @@ const views = [
   "Pads",
   "Drums + keys",
   "Crowd",
+  "Guests",
 ];
 type Player = ReturnType<typeof usePlayer>;
 export default function Rave({
@@ -29,12 +31,15 @@ export default function Rave({
     upload = useRef<HTMLInputElement>(null);
   const controls = useRef({
     view: 0,
+    song: "",
+    guest: 0,
     quiet: false,
     frames: [] as Cue[],
     reset: 0,
   });
   const [view, setView] = useState(0),
     [quiet, setQuiet] = useState(false);
+  const [guest, setGuest] = useState(0);
   const [loading, setLoading] = useState(true),
     [status, setStatus] = useState(""),
     [failure, setFailure] = useState(""),
@@ -52,7 +57,14 @@ export default function Rave({
   } = player;
   const audio = player.audioProps.ref;
   const track = tracks[index];
+  const song = file ? "" : (track?.id ?? "");
+  const featured = guests[lineup(song).order[guest]];
   function choose(i: number) {
+    if (i === 8) {
+      const index = view === 8 ? (guest + 1) % guests.length : 0;
+      controls.current.guest = index;
+      setGuest(index);
+    }
     controls.current.view = i;
     controls.current.reset++;
     setView(i);
@@ -96,6 +108,9 @@ export default function Rave({
   useEffect(() => {
     const ctrl = controls.current;
     ctrl.frames = [];
+    ctrl.song = song;
+    ctrl.guest = 0;
+    setGuest(0);
     const abort = new AbortController();
     let worker: Worker | undefined;
     async function prepare() {
@@ -161,7 +176,7 @@ export default function Rave({
       abort.abort();
       worker?.terminate();
     };
-  }, [track, file, controls]);
+  }, [track, file, controls, song]);
   const title = file?.name.replace(/\.[^.]+$/, "") ?? track?.title;
   return (
     <dialog
@@ -173,7 +188,7 @@ export default function Rave({
         exit();
       }}
       onKeyDown={(e) => {
-        if (e.key >= "1" && e.key <= "8") choose(Number(e.key) - 1);
+        if (e.key >= "1" && e.key <= "9") choose(Number(e.key) - 1);
         if (e.key.toLowerCase() === "h") setHidden((h) => !h);
         if (
           e.code === "Space" &&
@@ -266,6 +281,7 @@ export default function Rave({
             <button
               key={name}
               aria-pressed={view === i}
+              title={i === 8 ? "Press again for the next guest" : name}
               onClick={() => {
                 choose(i);
                 canvas.current?.focus();
@@ -278,6 +294,11 @@ export default function Rave({
         </div>
         <div className="rave-player">
           {track && <img src={track.cover} alt="" />}
+          {view === 8 && (
+            <div className="guest-name" aria-live="polite">
+              <strong>{featured.name}</strong> {featured.instrument}
+            </div>
+          )}
           <div className="rave-title">
             <strong>{title}</strong>
             <small>{status || "Dead Herd"}</small>

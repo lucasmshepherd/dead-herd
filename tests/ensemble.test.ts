@@ -1,0 +1,176 @@
+// @vitest-environment jsdom
+import { readFileSync, readdirSync } from "node:fs";
+import { test, expect, vi } from "vitest";
+import * as T from "three";
+import {
+  guests,
+  lineup,
+  stageMark,
+  passage,
+  seat,
+  splitVoices,
+} from "../components/rave/cast";
+import { ensemble } from "../components/rave/ensemble";
+import { forms } from "../components/rave/forms";
+import { recording } from "../components/rave/recording";
+import { sample, fps } from "../components/rave/score";
+import { venue } from "../components/rave/venue";
+import { band } from "../components/rave/band";
+
+function read(id: string) {
+  const data = Uint8Array.from(readFileSync("public/audio/" + id + ".cues"));
+  return recording(data.buffer, (data.length - 4) / 24 / fps, id);
+}
+
+test("each artist has a distinct instrument and a real part somewhere in the set", () => {
+  expect(guests).toHaveLength(20);
+  expect(new Set(guests.map((g) => g.instrument)).size).toBe(20);
+  const seen = new Set<number>();
+  for (const file of readdirSync("public/audio").filter((f) =>
+    f.endsWith(".cues"),
+  )) {
+    const id = file.slice(0, -5),
+      bill = lineup(id),
+      frames = read(id);
+    expect(frames.some((f) => f.mids > 0.1)).toBe(true);
+    expect(new Set(bill.order).size).toBe(20);
+    expect(new Set(bill.places).size).toBe(20);
+    for (const player of bill.players)
+      expect(frames.some((f) => f[guests[player].source] > 0.025)).toBe(true);
+    for (const [, lane, start, end] of bill.lines)
+      expect(
+        frames
+          .slice(Math.ceil(start * fps), Math.ceil(end * fps))
+          .some((f) => f[lane] > 0.035),
+        id + " at " + start,
+      ).toBe(true);
+    for (const who of bill.order) {
+      const mark = stageMark(bill, who),
+        duration = frames.length / fps;
+      if (mark) {
+        seen.add(who);
+        expect(seat(bill.places[who])).toEqual({ x: mark, z: 3.8 });
+      }
+      for (const time of [0, 5, 60, duration / 2, duration - 4, duration]) {
+        expect(passage(time, duration, mark)).toBe(
+          mark && time > 0 && time < duration ? 1 : 0,
+        );
+      }
+    }
+  }
+  expect(seen.size).toBe(20);
+  expect(lineup("local").players).toEqual([]);
+}, 20000);
+
+test("the rap handoff follows the two recorded lanes and leaves the chorus with Seven", () => {
+  const bill = lineup("mama"),
+    frames = read("mama");
+  for (const [start, end, who, lane] of [
+    [122, 133, 1, "bassist"],
+    [135, 145, 0, "seven"],
+    [147, 152, -1, "seven"],
+  ] as const) {
+    const index = frames.findIndex(
+      (f, i) => i / fps >= start && i / fps < end && f[lane] > 0.2,
+    );
+    expect(index).toBeGreaterThan(-1);
+    const a = sample(frames, index / fps),
+      cast = splitVoices(bill, index / fps, a);
+    expect(cast.focus).toBe(who);
+    expect(cast.band[lane]).toBe(who < 0 ? a[lane] : 0);
+    if (who >= 0) expect(cast.voices[who]).toEqual(a[lane]);
+  }
+});
+
+function canvas() {
+  const ctx = new Proxy(
+    { createRadialGradient: () => ({ addColorStop: vi.fn() }) },
+    { get: (o, k) => Reflect.get(o, k) ?? vi.fn() },
+  );
+  return vi
+    .spyOn(HTMLCanvasElement.prototype, "getContext")
+    .mockReturnValue(ctx as unknown as CanvasRenderingContext2D);
+}
+
+test("Hush Money keeps both guests on stage through rests and returns their gear on seeks", () => {
+  const mock = canvas();
+  try {
+    const scene = new T.Scene(),
+      draw = ensemble(scene, forms());
+    const frames = read("hush"),
+      bill = lineup("hush");
+    function at(t: number) {
+      const a = sample(frames, t),
+        cast = splitVoices(bill, t, a);
+      const party = draw(t, a, false, bill, frames, cast.voices, cast.mics);
+      scene.updateMatrixWorld(true);
+      return party;
+    }
+    const jaw = scene.getObjectByName("Rivet jaw")!;
+    const angle = () => jaw.parent!.parent!.rotation.x;
+    function parked(i: number) {
+      return (
+        scene.getObjectByName(guests[i].instrument)!.parent!.name ===
+        guests[i].name + " shelf"
+      );
+    }
+    expect(at(0).every((p) => p.root.position.y < 0)).toBe(true);
+    expect(guests.every((_, i) => parked(i))).toBe(true);
+    expect(at(46).filter((p) => p.root.position.y === 0)).toHaveLength(4);
+    expect(parked(0)).toBe(false);
+    expect(parked(1)).toBe(true);
+    expect(angle()).toBe(0);
+    const opening = at(75);
+    expect(opening[0].root.position.y).toBe(0);
+    expect(parked(0)).toBe(true);
+    expect(parked(3) || parked(4)).toBe(false);
+    expect(scene.getObjectByName("RIP / WAYNE")).toBeDefined();
+    at(85);
+    expect(angle()).toBeGreaterThan(0);
+    expect(parked(2)).toBe(false);
+    expect(
+      (scene.getObjectByName("Zia face") as T.Mesh).morphTargetInfluences![0],
+    ).toBe(0);
+    expect(at(193.6).every((p) => p.root.position.y < 0)).toBe(true);
+    expect(guests.every((_, i) => parked(i))).toBe(true);
+    at(75);
+    scene.traverse((obj) => {
+      if (!obj.matrixWorld.elements.every(Number.isFinite))
+        throw Error(obj.name + " invalid pose");
+    });
+    expect(parked(3)).toBe(false);
+  } finally {
+    mock.mockRestore();
+  }
+}, 20000);
+
+test("drum logo, resting stick movement and midrange response", () => {
+  const mock = canvas();
+  try {
+    const scene = new T.Scene(),
+      f = forms(),
+      perform = band(scene, f),
+      light = venue(scene, f);
+    const cam = new T.PerspectiveCamera();
+    const a = { ...sample([], 0), energy: 1, mids: 1 };
+    const positions = perform(0, a, false);
+    const drum = scene.getObjectByName("Ram kick drum") as T.Mesh<
+      T.CircleGeometry,
+      T.MeshBasicMaterial
+    >;
+    expect(drum.material.map).toBe(f.texture("band/Kick.png"));
+    const stick = scene.getObjectByName("Drummer stick shaft R")!,
+      start = stick.position.clone();
+    perform(1.2, { ...a, beat: 2.5 }, false);
+    expect(stick.position.distanceTo(start)).toBeGreaterThan(0.001);
+    const caps = scene.getObjectByName("Midrange domes")!;
+    light(0, a, cam, false, positions);
+    expect(caps.position.z).toBeGreaterThan(0);
+    light(0, { ...a, mids: 0 }, cam, false, positions);
+    expect(caps.position.z).toBe(0);
+    light(0, a, cam, true, positions);
+    expect(caps.position.z).toBe(0);
+  } finally {
+    mock.mockRestore();
+  }
+}, 20000);

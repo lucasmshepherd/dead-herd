@@ -52,7 +52,7 @@ On “Nobody Move”, Seven sings lead and the bassist answers the low calls. Th
 
 Seven sings “Everybody Say Cheese” and trades lines with the bassist on “Born to Break”, “Ride Slow”, “Mama Six Stories Tall” and “Cost Too Much To Be Broke”. The keyboard handles the chopped hooks and automated bank messages.
 
-Run `python scripts/rave_cues.py --song ride --export-stems` to regenerate “Ride Slow” and its six mono 22.05 kHz analysis stems in `stems/ride/`. Substitute the track's URL fragment for `ride`. The WAVs stay outside the public player. Lyrics were transcribed from the recordings. Banner, title and cover prompts for recent singles are in `scripts/<id>-art-prompts.txt`.
+Run `python scripts/rave_cues.py --song ride` to regenerate the performance cues for “Ride Slow”. Substitute the track's URL fragment for `ride`. The optional `--export-stems` flag writes six WAVs to `stems/<id>/` for local review. Git ignores this folder. Lyrics were transcribed from the recordings. Banner, title and cover prompts for recent singles are in `scripts/<id>-art-prompts.txt`.
 
 [The part log](data/rave-parts.csv) lists approximate sections in seconds, grouping gaps up to one second within a part. The cue files retain individual hits and rests. The parts were estimated from the stereo masters, so layered synths, drum samples and vocal chops can be ambiguous. Local uploads and unavailable cue files use the less precise browser worker.
 

@@ -1,6 +1,7 @@
 node_modules/
 .next/
 .audio-review/
+/stems/
 __pycache__/
 out/
 coverage/

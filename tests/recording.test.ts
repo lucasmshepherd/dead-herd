@@ -33,6 +33,14 @@ const handoffs: Record<
     bassist: [61.4, 107],
     samples: [9, 19.5, 25, 170],
   },
+  low: {
+    seven: [
+      18.8, 39.6, 46, 78, 93, 143, 154, 173, 188.8, 199.2, 254, 267, 280, 293,
+      306, 319.5,
+    ],
+    bassist: [127.6, 135, 142.26, 200, 213],
+    samples: [43, 49.7, 177, 181],
+  },
   hush: {
     seven: [
       14.12, 16.6, 19, 24.44, 37.8, 41, 58, 70.3, 72.7, 75.1, 77.3, 81.9, 85,
@@ -137,6 +145,26 @@ test.each(tracks)(
     }
     if (id === "floor")
       expect(sample(frames, 104)).toMatchObject({ laugh: 1, vocal: 0 });
+    if (id === "low") {
+      // Check the exact cuts before the mouth animation smooths them.
+      const verse = Math.round(142.5 * fps);
+      const growl = Math.round(199.38 * fps);
+      for (const i of [verse - 1, growl]) {
+        expect(frames[i].seven).toBe(0);
+        expect(frames[i].bassist).toBeGreaterThan(0);
+      }
+      for (const i of [verse, growl - 1]) {
+        expect(frames[i].bassist).toBe(0);
+        expect(frames[i].seven).toBeGreaterThan(0);
+      }
+      // Wah bends and distorted solos can bleed into the vocal channel.
+      for (const time of [4, 108, 205, 215, 223, 243]) {
+        const cue = sample(frames, time);
+        expect(cue.lead).toBeGreaterThan(0);
+        expect(cue).toMatchObject({ vocal: 0, backing: 0, keys: 0 });
+      }
+      expect(sample(frames, 317)).toMatchObject({ vocal: 0, kit: 0, pads: 0 });
+    }
     if (id === "hush") {
       expect(sample(frames, 1).lead).toBeGreaterThan(0);
       expect(sample(frames, 21).lead).toBeGreaterThan(0);

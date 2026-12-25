@@ -202,6 +202,22 @@ test("Hush Money keeps featured guests on stage through rests and returns their 
   }
 }, 20000);
 
+test("High on the Low End hands the verse back to Seven and reserves both growls for Rivet", () => {
+  const bill = lineup("low"),
+    frames = read("low");
+  const at = (t: number) => splitVoices(bill, t, sample(frames, t));
+  expect(at(135).voices[1]).toBeGreaterThan(0);
+  for (const t of [143, 198.8, 319.5]) {
+    expect(at(t).band.seven).toBeGreaterThan(0);
+    expect(at(t).voices).toEqual([0, 0, 0]);
+  }
+  for (const t of [200, 213]) {
+    expect(at(t).voices[2]).toBeGreaterThan(0);
+    expect(at(t).band.bassist).toBe(0);
+  }
+  expect(at(205).voices).toEqual([0, 0, 0]);
+});
+
 test("Rivet never takes female leads or clean male singing", () => {
   const a = {
     ...sample([], 0),

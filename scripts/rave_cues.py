@@ -36,12 +36,19 @@ SHOW = {
     "mama": ("seven", 7.04, 211.88, []),
     "broke": ("seven", 15, 175, []),
     "hush": ("seven", 8.72, 183.66, [(82.56, 84.32)]),
+    "low": ("seven", 12.2, 310.8, []),
 }
 
 # Live mic windows in seconds, reviewed against the isolated voices. The
 # remaining pitched chops, echoes and recorded announcements go to keys.
 # Within each window the stem envelope still controls every syllable/rest.
 SEVEN = {
+    "low": [(18.06, 20.72), (38.42, 42.18), (45.34, 49.28),
+            (51.28, 70.14), (70.7, 84.92), (88.46, 90.6), (91.02, 98.12),
+            (142.5, 144.1), (145.28, 147.4), (148.58, 163), (166.32, 176.3),
+            (188.46, 189.78), (191.72, 193.22), (194.94, 196.46), (198.12, 199.38),
+            (252.88, 256.94), (259.54, 263.38), (265.94, 272.66), (278, 285.5),
+            (291.62, 298.46), (302.56, 307.8), (318.08, 321.44)],
     "break": [(18, 20.7), (21.64, 24.74), (29.8, 38.18), (67.74, 79.36),
               (80.66, 82), (88.86, 90.4), (97.28, 108.68), (142.44, 157.14),
               (157.74, 161.4), (164.6, 167.2), (172.06, 190.62),
@@ -74,6 +81,9 @@ SEVEN = {
              (151.64, 161.68), (161.98, 164.86)],
 }
 BASSIST = {
+    # Knox's pickups and verse, then Rivet's two isolated growls.
+    "low": [(127.38, 127.8), (128.22, 128.68), (129.04, 142.5),
+            (199.38, 201.44), (212.06, 214.16)],
     "break": [(51.74, 52.8), (79.36, 80.66), (108.68, 112.84),
               (115.46, 116.7), (119.34, 120.64), (123, 124.18),
               (127.44, 141.4), (170.66, 172.06), (190.62, 191.86),
@@ -94,6 +104,7 @@ BASSIST = {
 # Restrict the headset to layered passages. Growls and distortion can
 # otherwise look like an independent second harmonic series.
 HARMONIES = {
+    "low": [(77, 83.64), (91.5, 98.12), (156.44, 162.9), (168.78, 176.3)],
     "break": [(97.28, 108.68), (172.06, 190.62)],
     "cheese": [(57.24, 69.94), (132, 145.3), (197.8, 210), (226, 232)],
     "ride": [(72, 87.12), (143, 158), (192.04, 195.1), (205.78, 215.2)],
@@ -318,6 +329,16 @@ def bake(song, rows, export_stems=False):
         synth = synth + guitar * np.repeat(brass, HOP) + drums * np.repeat(ticks, HOP)
         bells = brass | ticks
         keys[bells] = part(synth, .001)[bells]
+    if song == "low":
+        # Follow the wah bends and solos through dips in the guitar tag.
+        riffs = intervals(timeline, (.12, 16.08), (27.5, 39.18), (69.84, 71.94),
+                          (76.34, 130.34), (156.42, 266.08), (285.52, 315))
+        lead = part(guitar, .006, riffs)
+        # Separation puts the sustained vowel above the closing riff
+        # in guitar. Track its 740 Hz harmonic only during those two holds.
+        holds = intervals(timeline, (291.9, 297.44), (304.86, 307.8))
+        overtone = sosfilt(butter(4, (720, 765), 'bandpass', fs=22050, output='sos'), guitar)
+        voice = voice + overtone * np.repeat(holds, HOP)
     if song == "hush":
         # The distorted riff drops below the guitar tag threshold on the
         # first downbeat. Follow the isolated guitar through the full riff.
@@ -463,6 +484,10 @@ def bake(song, rows, export_stems=False):
     # Previously excluded risers, processed replies and sampled choirs
     # have their own note envelope, independent of the live microphones.
     samples = np.maximum(0, untreated - vocal)
+    if song == "low":
+        # Only the delayed verse endings and chopped "ground" are played
+        # back. Keep distorted guitar bleed between growls off the keys.
+        samples *= intervals(timeline, (42.18, 45.24), (49.28, 51.22), (176.3, 188.46))
     keys = np.maximum(keys, samples)
     synth += voice * np.repeat(samples > .04, HOP)
     key_note, _ = pitched(synth, 11, 113, keys > .04)

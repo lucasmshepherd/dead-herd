@@ -375,6 +375,14 @@ const bills: Record<string, Bill> = {
     ],
     players: [3, 4],
   },
+  low: {
+    lines: [
+      [1, "bassist", 127.38, 142.5],
+      [2, "bassist", 199.38, 201.44],
+      [2, "bassist", 212.06, 214.16],
+    ],
+    players: [8, 10],
+  },
 };
 // Only the actual guitars and basses stay strapped on. The keytar and
 // sub oscillator share some of their cues but have separate stage routines.

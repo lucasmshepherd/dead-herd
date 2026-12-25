@@ -1,5 +1,6 @@
 import * as T from "three";
 import { group, shadeDanceFloor, vec, weld, type Forms } from "./forms";
+import { venueSmoke } from "./smoke";
 import { marks } from "./movement";
 import type { Motion } from "./score";
 
@@ -89,7 +90,9 @@ export function venue(scene: T.Scene, f: Forms) {
     white,
   } = f;
   scene.background = new T.Color(0x09060e);
-  scene.fog = new T.FogExp2(0x130c19, 0.047);
+  const fog = new T.FogExp2(0x130c19, 0.047);
+  scene.fog = fog;
+  const smoke = venueSmoke(scene);
   const steel = group(scene);
   const cones = group(scene);
   cones.name = "Midrange domes";
@@ -392,6 +395,7 @@ export function venue(scene: T.Scene, f: Forms) {
     cam: T.Camera,
     quiet: boolean,
     positions: T.Vector3[],
+    smokeLevel = 0,
   ) => {
     shadows.forEach((shadow, i) => {
       shadow.position.copy(positions[i]);
@@ -421,6 +425,9 @@ export function venue(scene: T.Scene, f: Forms) {
     frost.color.copy(ice);
     tint.setHSL(hue, 1, 0.55, T.SRGBColorSpace);
     tint.lerp(ice, a.bookend);
+    const density = smokeLevel * (quiet ? 0.5 : 1);
+    fog.density = 0.047 + 0.024 * density;
+    smoke(clock, density, tint, ice, dim);
     neon.color.copy(tint).multiplyScalar(0.65 * dim + power * a.kick * 0.9);
     halo.color.copy(tint);
     halo.opacity = 0.6 + power * (a.energy * 0.28 + a.kick * 0.33);

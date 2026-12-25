@@ -5,6 +5,7 @@ import { approach, atTime, guitarTiming, readiness } from "./pickup";
 import { band } from "./band";
 import { forms, vec } from "./forms";
 import { crowd } from "./crowd";
+import { smokeLevel } from "./smoke";
 import { venue } from "./venue";
 import { fps, sample, type Cue } from "./score";
 
@@ -383,7 +384,14 @@ export function concert(
     cam.updateProjectionMatrix();
     const runner = dance(t, a, cam, (now - rally) / 1000, quiet);
     if (!manual) horseX = T.MathUtils.damp(horseX, runner.x, 4, dt);
-    light(t, a, cam, quiet, positions);
+    light(
+      t,
+      a,
+      cam,
+      quiet,
+      positions,
+      smokeLevel(controls.song, t, controls.frames.length / fps),
+    );
     renderer.render(scene, cam);
     if (!frame++) ready();
   }

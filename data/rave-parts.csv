@@ -1,19 +1,18 @@
 track,part,start_seconds,end_seconds
 bite,Electronic drums,21.02,21.04
 bite,Electronic drums,42.54,47.78
-bite,Electronic drums,54.54,56.16
-bite,Electronic drums,57.34,57.36
-bite,Electronic drums,58.94,58.96
-bite,Electronic drums,60.54,66.96
+bite,Electronic drums,54.54,54.56
+bite,Electronic drums,61.34,61.76
+bite,Electronic drums,65.34,65.36
 bite,Electronic drums,76.56,76.58
 bite,Electronic drums,80.16,89.38
 bite,Electronic drums,92.56,92.58
 bite,Electronic drums,99.36,99.38
 bite,Electronic drums,102.64,102.66
-bite,Electronic drums,104.24,104.26
+bite,Electronic drums,104.22,104.24
 bite,Electronic drums,106.64,107.86
 bite,Electronic drums,110.56,110.58
-bite,Electronic drums,112.14,112.56
+bite,Electronic drums,112.14,112.54
 bite,Electronic drums,114.56,122.98
 bite,Electronic drums,124.96,125.78
 bite,Electronic drums,129.36,129.38
@@ -29,9 +28,7 @@ bite,Electronic drums,228.56,230.18
 bite,Electronic drums,271.36,274.98
 bite,Electronic drums,288.56,288.58
 bite,Electronic drums,292.56,297.78
-bite,Electronic drums,301.74,301.94
-bite,Electronic drums,311.46,311.48
-bite,Electronic effects,14.6,14.62
+bite,Electronic drums,301.72,301.94
 bite,Electronic effects,42.1,42.12
 bite,Electronic effects,70.3,71.14
 bite,Electronic effects,72.7,72.88
@@ -39,8 +36,6 @@ bite,Electronic effects,157.64,158.28
 bite,Electronic effects,160.4,160.42
 bite,Electronic effects,237.44,238.26
 bite,Electronic effects,243.92,243.94
-bite,Electronic effects,287.46,288.34
-bite,Drum kit,3.12,4.9
 bite,Drum kit,13.74,19.7
 bite,Drum kit,20.88,21.34
 bite,Drum kit,22.9,36.56
@@ -48,113 +43,78 @@ bite,Drum kit,41.66,76.52
 bite,Drum kit,80.1,97.62
 bite,Drum kit,99.32,110.98
 bite,Drum kit,112.1,146.92
-bite,Drum kit,150.52,205.34
-bite,Drum kit,207.32,207.34
-bite,Drum kit,208.52,208.54
+bite,Drum kit,150.52,198.94
 bite,Drum kit,214.12,235.3
 bite,Drum kit,236.92,242.18
 bite,Drum kit,243.32,285.24
 bite,Drum kit,286.82,286.84
 bite,Drum kit,288.52,300.2
 bite,Drum kit,301.52,301.74
-bite,Drum kit,306.4,311.44
-bite,Keyboard,0.2,9.42
-bite,Keyboard,13.86,13.98
-bite,Keyboard,27.3,38.1
+bite,Keyboard,0.2,11.8
+bite,Keyboard,13.78,38.12
 bite,Keyboard,42.3,53.96
 bite,Keyboard,67.52,68.78
 bite,Keyboard,73.12,76.88
-bite,Keyboard,92.66,97.76
-bite,Keyboard,123.44,124.86
+bite,Keyboard,80.14,81.68
+bite,Keyboard,92.66,98.02
+bite,Keyboard,99.44,117.86
+bite,Keyboard,118.88,124.86
 bite,Keyboard,137.92,146.92
 bite,Keyboard,154.22,155.22
-bite,Keyboard,163.44,168.0
+bite,Keyboard,161.58,177.22
+bite,Keyboard,190.56,195.4
 bite,Keyboard,197.28,209.84
-bite,Keyboard,224.32,233.2
+bite,Keyboard,213.88,213.96
+bite,Keyboard,224.32,233.92
 bite,Keyboard,238.54,242.42
 bite,Keyboard,244.32,249.66
 bite,Keyboard,273.02,284.76
-bite,Keyboard,294.22,296.34
-bite,Keyboard,297.58,300.58
+bite,Keyboard,286.2,286.22
+bite,Keyboard,289.08,301.44
 bite,Keyboard,302.94,303.04
 bite,Keyboard,304.3,304.84
-bite,Female vocals,12.68,14.44
-bite,Female vocals,19.22,20.9
-bite,Female vocals,25.56,27.3
-bite,Female vocals,38.1,39.56
-bite,Female vocals,53.52,99.92
-bite,Female vocals,102.08,103.06
-bite,Female vocals,105.16,105.76
-bite,Female vocals,107.9,195.4
+bite,Keyboard,306.92,309.3
+bite,Female vocals,12.68,14.36
+bite,Female vocals,19.22,20.88
+bite,Female vocals,25.56,26.92
+bite,Female vocals,38.32,39.56
+bite,Female vocals,53.54,80.14
+bite,Female vocals,81.68,93.2
+bite,Female vocals,98.02,99.44
+bite,Female vocals,101.92,102.56
+bite,Female vocals,105.04,105.72
+bite,Female vocals,107.92,108.5
+bite,Female vocals,111.34,112.16
+bite,Female vocals,117.86,118.88
+bite,Female vocals,124.28,161.58
+bite,Female vocals,163.12,165.34
+bite,Female vocals,170.62,171.48
+bite,Female vocals,177.22,190.56
 bite,Female vocals,199.08,200.08
 bite,Female vocals,202.0,204.0
 bite,Female vocals,205.42,208.54
-bite,Female vocals,210.32,233.92
+bite,Female vocals,210.32,233.38
 bite,Female vocals,235.48,236.92
-bite,Female vocals,242.32,243.48
-bite,Female vocals,246.98,247.14
-bite,Female vocals,248.22,275.7
-bite,Female vocals,276.9,280.74
-bite,Female vocals,282.5,286.22
-bite,Female vocals,289.08,290.9
-bite,Female vocals,292.46,294.94
-bite,Female vocals,297.96,301.44
-bite,Female vocals,303.64,304.04
-bite,Female vocals,305.28,307.12
-bite,Female vocals,310.68,310.86
-bite,Backing vocals,12.74,14.14
-bite,Backing vocals,19.84,20.24
-bite,Backing vocals,27.08,27.3
-bite,Backing vocals,38.86,39.38
-bite,Backing vocals,56.16,56.48
-bite,Backing vocals,57.48,58.76
-bite,Backing vocals,60.66,61.18
-bite,Backing vocals,63.78,64.16
-bite,Backing vocals,65.94,67.52
-bite,Backing vocals,68.96,69.04
-bite,Backing vocals,70.44,70.64
-bite,Backing vocals,73.68,73.9
-bite,Backing vocals,76.2,80.16
+bite,Female vocals,242.34,243.48
+bite,Female vocals,248.22,275.36
+bite,Female vocals,276.9,280.64
+bite,Female vocals,282.5,286.2
+bite,Female vocals,294.0,294.94
+bite,Female vocals,300.26,301.4
+bite,Female vocals,305.28,306.2
+bite,Female vocals,310.52,310.9
 bite,Backing vocals,82.06,84.24
 bite,Backing vocals,86.38,91.16
 bite,Backing vocals,92.22,92.88
-bite,Backing vocals,96.12,99.36
-bite,Backing vocals,105.48,105.68
-bite,Backing vocals,107.96,108.4
-bite,Backing vocals,109.8,111.34
-bite,Backing vocals,112.62,115.24
-bite,Backing vocals,118.04,118.5
-bite,Backing vocals,119.82,121.7
-bite,Backing vocals,125.86,126.16
-bite,Backing vocals,128.84,131.52
-bite,Backing vocals,133.88,139.04
-bite,Backing vocals,140.66,140.88
-bite,Backing vocals,142.0,142.56
-bite,Backing vocals,144.06,148.68
-bite,Backing vocals,149.76,153.08
 bite,Backing vocals,155.2,157.06
-bite,Backing vocals,159.8,164.96
-bite,Backing vocals,167.68,174.42
-bite,Backing vocals,175.8,181.34
-bite,Backing vocals,182.56,188.98
-bite,Backing vocals,203.54,203.92
-bite,Backing vocals,206.38,206.44
-bite,Backing vocals,208.2,208.46
-bite,Backing vocals,210.7,211.16
-bite,Backing vocals,212.46,213.6
-bite,Backing vocals,242.52,243.42
-bite,Backing vocals,248.26,252.92
+bite,Backing vocals,159.8,161.56
+bite,Backing vocals,163.4,164.96
+bite,Backing vocals,249.24,252.92
 bite,Backing vocals,254.12,256.24
 bite,Backing vocals,257.92,259.28
 bite,Backing vocals,261.3,266.16
 bite,Backing vocals,269.18,272.6
 bite,Backing vocals,275.14,275.28
-bite,Backing vocals,278.92,280.58
-bite,Backing vocals,289.46,290.5
-bite,Backing vocals,293.88,294.82
-bite,Backing vocals,298.34,298.54
-bite,Backing vocals,300.4,301.14
-bite,Backing vocals,305.28,305.84
 bite,Bass guitar,7.1,13.38
 bite,Bass guitar,21.04,32.58
 bite,Bass guitar,41.84,48.14
@@ -172,27 +132,20 @@ bite,Bass guitar,262.54,273.8
 bite,Bass guitar,288.52,298.18
 bite,Bass guitar,301.88,306.34
 bite,Bass guitar,311.44,312.9
-bite,Guitar,14.02,27.92
-bite,Guitar,32.36,33.58
-bite,Guitar,34.96,36.96
+bite,Guitar,48.16,52.0
 bite,Guitar,154.66,155.72
 bite,Guitar,157.04,160.12
-bite,Guitar,161.88,168.1
-bite,Guitar,230.94,230.98
-bite,Guitar,233.66,234.44
-bite,Guitar,237.68,240.16
-bite,Guitar,245.06,246.52
+bite,Guitar,161.88,165.24
+bite,Guitar,233.66,235.34
 bite,Guitar,248.22,249.76
 bite,Guitar,252.28,262.88
 bite,Guitar,267.06,269.3
 bite,Guitar,271.94,272.12
 bite,Guitar,273.98,274.14
 bite,Laughter,39.56,41.7
-bite,Laughter,99.92,102.08
-bite,Laughter,103.06,105.16
-bite,Laughter,106.26,107.9
-bite,Laughter,290.9,292.46
-bite,Laughter,295.4,297.96
+bite,Laughter,287.04,288.8
+bite,Laughter,303.6,304.08
+bite,Laughter,307.94,308.68
 bite,Intro or outro,0.0,42.72
 bite,Intro or outro,300.8,313.08
 floor,Electronic drums,38.52,41.14
@@ -201,7 +154,7 @@ floor,Electronic drums,46.34,46.36
 floor,Electronic drums,52.44,52.46
 floor,Electronic drums,54.18,55.94
 floor,Electronic drums,57.66,60.28
-floor,Electronic drums,83.74,85.06
+floor,Electronic drums,83.74,85.04
 floor,Electronic drums,89.84,90.72
 floor,Electronic drums,93.74,94.2
 floor,Electronic drums,95.92,96.82
@@ -213,33 +166,30 @@ floor,Electronic drums,122.88,122.9
 floor,Electronic drums,124.62,125.08
 floor,Electronic drums,126.36,129.86
 floor,Electronic drums,131.58,135.94
-floor,Electronic drums,151.58,153.34
+floor,Electronic drums,151.58,151.6
+floor,Electronic drums,152.88,153.34
 floor,Electronic drums,154.62,161.6
 floor,Electronic drums,162.88,163.34
 floor,Electronic drums,164.62,165.52
 floor,Electronic drums,179.4,179.86
 floor,Electronic drums,189.84,189.86
 floor,Electronic drums,194.18,194.2
-floor,Electronic drums,196.78,198.12
-floor,Electronic drums,206.78,206.8
-floor,Electronic drums,262.88,283.34
+floor,Electronic drums,196.76,198.12
+floor,Electronic drums,206.76,206.78
+floor,Electronic drums,263.76,264.22
+floor,Electronic drums,265.5,272.48
+floor,Electronic drums,273.76,282.92
 floor,Electronic drums,290.72,297.26
 floor,Electronic drums,308.12,316.4
-floor,Electronic drums,317.7,318.56
-floor,Electronic effects,9.9,9.92
-floor,Electronic effects,25.5,25.52
-floor,Electronic effects,35.42,38.0
 floor,Electronic effects,43.82,43.84
-floor,Electronic effects,46.46,46.48
-floor,Electronic effects,94.82,95.1
-floor,Electronic effects,109.94,112.26
-floor,Electronic effects,115.26,115.82
+floor,Electronic effects,94.82,94.84
+floor,Electronic effects,111.34,111.78
+floor,Electronic effects,115.26,115.28
 floor,Electronic effects,129.18,129.2
 floor,Electronic effects,144.5,144.52
 floor,Electronic effects,145.58,145.6
-floor,Electronic effects,179.2,179.22
 floor,Electronic effects,204.44,206.04
-floor,Electronic effects,218.18,218.86
+floor,Electronic effects,218.18,218.2
 floor,Electronic effects,284.72,286.46
 floor,Drum kit,0.2,30.46
 floor,Drum kit,31.52,31.54
@@ -248,107 +198,67 @@ floor,Drum kit,34.78,36.54
 floor,Drum kit,38.04,79.14
 floor,Drum kit,81.1,149.6
 floor,Drum kit,151.54,165.48
-floor,Drum kit,167.62,169.0
-floor,Drum kit,170.02,207.24
-floor,Drum kit,209.6,209.62
-floor,Drum kit,228.06,228.08
+floor,Drum kit,168.94,169.0
+floor,Drum kit,170.02,207.22
 floor,Drum kit,233.06,233.08
 floor,Drum kit,235.02,302.72
-floor,Drum kit,304.6,321.28
-floor,Keyboard,38.12,41.4
-floor,Keyboard,47.82,47.9
+floor,Drum kit,304.6,317.28
+floor,Drum kit,319.4,321.28
+floor,Keyboard,0.16,51.4
 floor,Keyboard,72.22,76.98
-floor,Keyboard,110.72,111.08
-floor,Keyboard,113.52,114.6
-floor,Keyboard,116.52,118.94
-floor,Keyboard,121.76,122.84
-floor,Keyboard,146.08,146.74
+floor,Keyboard,95.08,114.6
+floor,Keyboard,115.84,122.84
+floor,Keyboard,146.08,147.16
+floor,Keyboard,179.22,193.24
 floor,Keyboard,207.3,217.08
-floor,Keyboard,219.16,235.1
+floor,Keyboard,218.66,251.2
+floor,Keyboard,252.78,261.66
+floor,Keyboard,263.3,268.4
+floor,Keyboard,269.94,274.92
 floor,Keyboard,278.18,284.44
 floor,Keyboard,297.46,301.12
-floor,Keyboard,316.88,317.96
-floor,Female vocals,5.46,38.02
-floor,Female vocals,42.08,76.56
-floor,Female vocals,78.68,102.04
-floor,Female vocals,105.06,109.02
-floor,Female vocals,109.92,112.42
-floor,Female vocals,113.44,115.84
-floor,Female vocals,116.66,118.7
-floor,Female vocals,119.52,147.16
-floor,Female vocals,149.14,166.08
-floor,Female vocals,172.5,172.52
+floor,Keyboard,305.04,317.96
+floor,Keyboard,318.98,319.28
+floor,Female vocals,12.74,14.88
+floor,Female vocals,19.38,21.6
+floor,Female vocals,51.4,76.36
+floor,Female vocals,78.68,96.14
+floor,Female vocals,97.94,98.64
+floor,Female vocals,101.3,102.04
+floor,Female vocals,107.24,108.94
+floor,Female vocals,114.18,115.84
+floor,Female vocals,121.36,146.92
+floor,Female vocals,149.14,165.56
 floor,Female vocals,178.46,179.26
-floor,Female vocals,180.56,182.58
-floor,Female vocals,184.26,186.1
-floor,Female vocals,188.2,210.82
-floor,Female vocals,211.84,214.16
-floor,Female vocals,216.62,218.38
-floor,Female vocals,224.3,225.38
-floor,Female vocals,228.5,230.42
-floor,Female vocals,232.78,251.2
-floor,Female vocals,252.42,261.66
-floor,Female vocals,263.3,297.68
-floor,Female vocals,300.38,300.9
-floor,Female vocals,302.84,319.28
-floor,Backing vocals,6.96,10.44
-floor,Backing vocals,12.76,13.02
-floor,Backing vocals,14.58,14.72
-floor,Backing vocals,16.62,16.8
-floor,Backing vocals,19.52,19.84
-floor,Backing vocals,20.98,29.66
-floor,Backing vocals,32.9,33.0
-floor,Backing vocals,48.28,51.42
-floor,Backing vocals,52.64,54.06
-floor,Backing vocals,55.36,56.22
-floor,Backing vocals,58.8,60.86
-floor,Backing vocals,63.22,63.88
-floor,Backing vocals,65.44,66.2
-floor,Backing vocals,69.52,69.76
-floor,Backing vocals,70.92,76.24
+floor,Female vocals,192.46,207.06
+floor,Female vocals,208.46,210.62
+floor,Female vocals,211.84,213.64
+floor,Female vocals,216.62,218.12
+floor,Female vocals,224.3,225.14
+floor,Female vocals,228.5,230.38
+floor,Female vocals,232.78,235.82
+floor,Female vocals,241.94,244.04
+floor,Female vocals,245.44,247.5
+floor,Female vocals,248.92,251.12
+floor,Female vocals,252.42,254.6
+floor,Female vocals,260.84,261.64
+floor,Female vocals,268.4,269.94
+floor,Female vocals,274.92,297.62
+floor,Female vocals,302.84,304.78
+floor,Female vocals,310.86,312.16
+floor,Female vocals,317.38,318.98
 floor,Backing vocals,78.7,83.66
 floor,Backing vocals,84.98,86.72
 floor,Backing vocals,88.14,90.58
-floor,Backing vocals,96.2,98.52
-floor,Backing vocals,101.56,102.04
-floor,Backing vocals,105.06,107.88
-floor,Backing vocals,119.96,120.02
-floor,Backing vocals,121.28,122.64
-floor,Backing vocals,124.0,124.46
-floor,Backing vocals,125.62,126.06
-floor,Backing vocals,127.24,129.22
-floor,Backing vocals,130.56,131.38
-floor,Backing vocals,132.48,133.52
-floor,Backing vocals,134.52,137.0
-floor,Backing vocals,143.9,144.08
-floor,Backing vocals,145.36,146.98
 floor,Backing vocals,149.62,159.22
 floor,Backing vocals,160.36,160.98
 floor,Backing vocals,165.18,165.42
-floor,Backing vocals,178.56,179.24
-floor,Backing vocals,181.3,181.48
 floor,Backing vocals,193.78,204.56
-floor,Backing vocals,206.24,207.02
-floor,Backing vocals,208.04,210.44
-floor,Backing vocals,212.96,214.0
-floor,Backing vocals,216.64,218.14
-floor,Backing vocals,229.82,230.36
-floor,Backing vocals,234.7,238.68
-floor,Backing vocals,239.8,248.3
-floor,Backing vocals,249.38,250.94
-floor,Backing vocals,252.48,254.48
-floor,Backing vocals,261.24,261.62
-floor,Backing vocals,263.48,265.52
-floor,Backing vocals,266.82,267.16
-floor,Backing vocals,268.58,269.74
-floor,Backing vocals,274.84,275.54
+floor,Backing vocals,206.24,206.6
+floor,Backing vocals,275.16,275.54
 floor,Backing vocals,278.32,279.58
 floor,Backing vocals,281.12,283.1
-floor,Backing vocals,284.7,288.2
-floor,Backing vocals,294.28,297.52
-floor,Backing vocals,303.06,303.34
-floor,Backing vocals,311.62,312.22
-floor,Backing vocals,318.1,318.5
+floor,Backing vocals,284.7,287.6
 floor,Bass guitar,0.22,28.02
 floor,Bass guitar,38.12,73.32
 floor,Bass guitar,81.2,105.06
@@ -360,46 +270,20 @@ floor,Bass guitar,210.62,212.44
 floor,Bass guitar,214.1,252.04
 floor,Bass guitar,261.94,297.72
 floor,Bass guitar,304.62,319.48
-floor,Guitar,0.18,13.24
-floor,Guitar,14.38,38.16
-floor,Guitar,59.04,59.4
-floor,Guitar,76.96,78.48
-floor,Guitar,86.12,86.26
-floor,Guitar,90.04,92.8
-floor,Guitar,95.58,95.62
-floor,Guitar,101.28,110.08
-floor,Guitar,111.26,111.44
-floor,Guitar,133.16,135.88
-floor,Guitar,136.9,148.98
-floor,Guitar,151.74,163.22
-floor,Guitar,164.44,180.74
-floor,Guitar,185.18,190.98
-floor,Guitar,192.06,197.6
-floor,Guitar,198.76,198.9
-floor,Guitar,200.1,200.2
-floor,Guitar,223.42,228.1
-floor,Guitar,230.62,232.32
-floor,Guitar,234.42,258.22
-floor,Guitar,277.9,288.44
-floor,Guitar,290.5,291.34
-floor,Guitar,300.78,302.92
-floor,Guitar,309.54,315.0
-floor,Guitar,316.98,317.1
+floor,Guitar,77.0,78.4
+floor,Guitar,137.0,147.18
+floor,Guitar,151.74,178.56
+floor,Guitar,235.2,258.22
+floor,Guitar,297.6,302.86
 floor,Laughter,102.04,105.06
-floor,Laughter,109.02,109.92
-floor,Laughter,112.42,113.44
-floor,Laughter,115.84,116.66
-floor,Laughter,118.7,119.52
-floor,Laughter,179.26,180.32
+floor,Laughter,207.96,208.46
 floor,Intro or outro,0.0,11.04
 floor,Intro or outro,314.2,322.0
-louder,Electronic drums,0.4,0.8
-louder,Electronic drums,6.56,6.58
-louder,Electronic drums,12.32,13.22
+louder,Electronic drums,13.06,13.22
 louder,Electronic drums,17.12,18.36
 louder,Electronic drums,25.02,28.1
 louder,Electronic drums,29.62,33.48
-louder,Electronic drums,34.7,35.66
+louder,Electronic drums,34.7,35.64
 louder,Electronic drums,36.7,36.72
 louder,Electronic drums,40.34,40.54
 louder,Electronic drums,43.4,43.42
@@ -407,38 +291,36 @@ louder,Electronic drums,46.48,46.68
 louder,Electronic drums,49.52,49.74
 louder,Electronic drums,52.6,52.8
 louder,Electronic drums,55.66,55.68
-louder,Electronic drums,74.06,80.5
+louder,Electronic drums,74.06,80.48
 louder,Electronic drums,81.54,83.36
 louder,Electronic drums,84.86,89.82
-louder,Electronic drums,98.36,101.04
+louder,Electronic drums,98.36,101.18
 louder,Electronic drums,104.42,106.72
 louder,Electronic drums,108.98,109.76
 louder,Electronic drums,111.26,111.28
-louder,Electronic drums,116.76,121.36
-louder,Electronic drums,122.68,123.98
+louder,Electronic drums,116.76,116.78
 louder,Electronic drums,125.72,126.86
-louder,Electronic drums,128.76,129.9
+louder,Electronic drums,128.76,129.88
 louder,Electronic drums,131.58,131.6
-louder,Electronic drums,133.68,133.7
+louder,Electronic drums,133.66,133.68
 louder,Electronic drums,146.96,158.26
 louder,Electronic drums,160.04,165.2
-louder,Electronic drums,167.98,168.0
+louder,Electronic drums,167.96,167.98
 louder,Electronic drums,170.62,170.64
-louder,Electronic drums,171.96,172.54
-louder,Electronic drums,173.66,173.68
-louder,Electronic drums,188.78,189.18
-louder,Electronic drums,207.64,208.26
-louder,Electronic drums,209.36,211.56
-louder,Electronic drums,213.8,215.42
-louder,Electronic drums,216.54,217.3
+louder,Electronic drums,171.94,172.52
+louder,Electronic drums,173.64,173.66
+louder,Electronic drums,188.96,189.16
+louder,Electronic drums,207.64,208.24
+louder,Electronic drums,209.36,211.08
+louder,Electronic drums,213.78,215.4
+louder,Electronic drums,216.54,217.28
 louder,Electronic drums,219.6,219.94
 louder,Electronic drums,225.6,227.28
-louder,Electronic drums,228.6,237.64
-louder,Electronic drums,240.06,241.02
-louder,Electronic drums,243.82,243.94
-louder,Electronic drums,248.8,248.82
-louder,Electronic drums,252.08,253.98
-louder,Electronic drums,259.02,262.44
+louder,Electronic drums,228.6,236.3
+louder,Electronic drums,240.04,241.56
+louder,Electronic drums,243.8,243.94
+louder,Electronic drums,252.06,253.98
+louder,Electronic drums,259.0,262.44
 louder,Electronic drums,268.06,277.94
 louder,Electronic drums,279.72,282.7
 louder,Electronic drums,283.82,284.02
@@ -446,17 +328,9 @@ louder,Electronic drums,285.7,285.72
 louder,Electronic drums,286.82,286.84
 louder,Electronic drums,293.14,293.96
 louder,Electronic drums,295.68,296.74
-louder,Electronic effects,5.46,5.84
 louder,Electronic effects,74.86,76.94
 louder,Electronic effects,86.82,90.68
-louder,Electronic effects,93.22,93.24
-louder,Electronic effects,94.78,94.8
-louder,Electronic effects,95.96,95.98
-louder,Electronic effects,102.22,102.24
 louder,Electronic effects,147.28,147.3
-louder,Electronic effects,165.48,165.78
-louder,Electronic effects,166.96,167.84
-louder,Electronic effects,182.0,182.36
 louder,Electronic effects,183.58,188.74
 louder,Electronic effects,196.62,197.56
 louder,Electronic effects,199.7,200.42
@@ -465,11 +339,10 @@ louder,Electronic effects,247.46,247.48
 louder,Electronic effects,256.72,257.38
 louder,Electronic effects,260.46,260.68
 louder,Electronic effects,269.4,269.66
-louder,Electronic effects,282.2,282.22
-louder,Electronic effects,283.46,284.38
+louder,Electronic effects,284.36,284.38
 louder,Electronic effects,289.04,289.42
 louder,Electronic effects,293.26,293.98
-louder,Drum kit,0.38,37.48
+louder,Drum kit,12.86,37.48
 louder,Drum kit,40.3,40.32
 louder,Drum kit,41.84,41.86
 louder,Drum kit,43.36,43.62
@@ -479,88 +352,60 @@ louder,Drum kit,51.76,53.72
 louder,Drum kit,55.62,56.02
 louder,Drum kit,58.68,72.48
 louder,Drum kit,74.0,90.74
-louder,Drum kit,92.24,118.32
-louder,Drum kit,120.0,124.22
+louder,Drum kit,92.24,116.98
 louder,Drum kit,125.68,136.76
 louder,Drum kit,137.84,165.14
 louder,Drum kit,167.96,221.44
 louder,Drum kit,222.54,223.46
 louder,Drum kit,225.56,265.06
 louder,Drum kit,267.64,291.56
-louder,Drum kit,293.12,293.14
+louder,Drum kit,293.14,293.16
 louder,Drum kit,294.38,294.4
 louder,Drum kit,295.68,297.1
-louder,Keyboard,7.02,11.12
+louder,Keyboard,2.28,11.12
 louder,Keyboard,14.44,17.1
-louder,Keyboard,182.68,183.32
+louder,Keyboard,24.18,35.8
+louder,Keyboard,58.72,71.64
+louder,Keyboard,92.78,103.42
+louder,Keyboard,165.3,183.32
+louder,Keyboard,210.46,216.92
 louder,Keyboard,251.94,256.32
 louder,Keyboard,257.82,259.64
 louder,Keyboard,261.2,265.46
-louder,Keyboard,269.82,272.36
-louder,Male vocals,2.28,7.0
+louder,Keyboard,269.78,272.36
+louder,Keyboard,274.38,278.0
+louder,Keyboard,279.86,284.0
 louder,Male vocals,9.72,12.84
-louder,Male vocals,22.42,117.22
+louder,Male vocals,22.42,24.18
+louder,Male vocals,35.88,58.72
+louder,Male vocals,71.64,74.04
+louder,Male vocals,77.72,81.5
+louder,Male vocals,83.94,92.78
+louder,Male vocals,103.42,117.14
 louder,Male vocals,119.24,120.06
 louder,Male vocals,121.66,122.12
 louder,Male vocals,124.36,125.66
-louder,Male vocals,127.14,128.94
-louder,Male vocals,130.04,219.52
-louder,Male vocals,221.56,239.64
-louder,Male vocals,240.64,293.58
-louder,Backing vocals,9.94,10.88
-louder,Backing vocals,12.2,12.42
-louder,Backing vocals,22.44,23.9
-louder,Backing vocals,35.98,36.68
-louder,Backing vocals,37.9,38.12
-louder,Backing vocals,42.2,42.42
-louder,Backing vocals,45.26,45.58
-louder,Backing vocals,50.98,52.38
-louder,Backing vocals,56.6,63.42
-louder,Backing vocals,65.12,68.42
-louder,Backing vocals,70.04,71.04
-louder,Backing vocals,72.24,75.06
-louder,Backing vocals,77.6,79.0
-louder,Backing vocals,80.1,81.48
-louder,Backing vocals,84.46,85.54
-louder,Backing vocals,88.54,88.92
-louder,Backing vocals,90.64,92.7
-louder,Backing vocals,96.72,98.4
-louder,Backing vocals,104.1,116.8
-louder,Backing vocals,119.58,119.72
-louder,Backing vocals,121.82,121.96
-louder,Backing vocals,125.04,125.5
-louder,Backing vocals,127.2,128.66
-louder,Backing vocals,130.26,131.66
-louder,Backing vocals,133.76,135.88
-louder,Backing vocals,137.3,137.44
-louder,Backing vocals,140.64,141.64
-louder,Backing vocals,143.74,144.72
-louder,Backing vocals,151.08,151.44
-louder,Backing vocals,158.28,159.2
-louder,Backing vocals,160.24,161.72
-louder,Backing vocals,163.56,166.4
-louder,Backing vocals,168.12,171.6
-louder,Backing vocals,173.02,174.96
-louder,Backing vocals,178.7,179.76
-louder,Backing vocals,181.42,181.66
+louder,Male vocals,127.14,128.86
+louder,Male vocals,130.18,131.82
+louder,Male vocals,133.36,134.88
+louder,Male vocals,136.96,137.9
+louder,Male vocals,139.96,140.94
+louder,Male vocals,142.94,154.26
+louder,Male vocals,156.78,165.3
+louder,Male vocals,183.2,210.46
+louder,Male vocals,216.92,219.52
+louder,Male vocals,221.56,238.2
+louder,Male vocals,241.38,269.78
+louder,Male vocals,272.3,274.38
+louder,Male vocals,278.0,279.86
+louder,Male vocals,284.0,288.88
+louder,Male vocals,291.46,293.22
+louder,Backing vocals,51.4,52.38
+louder,Backing vocals,56.6,58.34
 louder,Backing vocals,193.78,194.02
 louder,Backing vocals,197.86,198.76
-louder,Backing vocals,200.94,205.14
-louder,Backing vocals,206.92,210.82
-louder,Backing vocals,212.6,213.44
-louder,Backing vocals,218.24,219.26
-louder,Backing vocals,221.62,222.1
-louder,Backing vocals,223.28,228.26
-louder,Backing vocals,230.02,234.96
-louder,Backing vocals,236.48,237.56
 louder,Backing vocals,242.14,247.82
 louder,Backing vocals,259.12,260.86
-louder,Backing vocals,264.96,267.62
-louder,Backing vocals,273.62,274.16
-louder,Backing vocals,278.96,281.56
-louder,Backing vocals,282.68,285.24
-louder,Backing vocals,287.08,289.18
-louder,Backing vocals,291.86,292.96
 louder,Bass guitar,0.54,14.28
 louder,Bass guitar,19.46,23.44
 louder,Bass guitar,25.06,58.52
@@ -578,33 +423,28 @@ louder,Bass guitar,177.24,219.64
 louder,Bass guitar,225.76,261.6
 louder,Bass guitar,267.64,291.7
 louder,Bass guitar,293.2,296.3
-louder,Guitar,4.02,8.98
-louder,Guitar,10.04,23.4
-louder,Guitar,24.44,26.88
-louder,Guitar,29.48,32.9
-louder,Guitar,34.62,58.68
-louder,Guitar,71.08,72.48
-louder,Guitar,74.04,90.54
-louder,Guitar,96.82,98.32
-louder,Guitar,101.46,102.9
+louder,Guitar,6.22,23.4
+louder,Guitar,24.44,58.68
+louder,Guitar,74.22,90.54
 louder,Guitar,105.02,110.88
-louder,Guitar,123.0,133.78
-louder,Guitar,134.94,135.38
-louder,Guitar,137.98,142.92
-louder,Guitar,145.24,145.36
-louder,Guitar,147.04,206.62
-louder,Guitar,208.42,218.56
-louder,Guitar,227.22,233.88
-louder,Guitar,236.06,265.46
-louder,Guitar,267.84,291.68
-louder,Guitar,293.14,295.88
+louder,Guitar,125.78,133.36
+louder,Guitar,144.2,145.36
+louder,Guitar,147.04,165.14
+louder,Guitar,183.0,206.62
+louder,Guitar,208.42,210.18
+louder,Guitar,216.88,219.46
+louder,Guitar,222.66,223.3
+louder,Guitar,225.72,238.2
+louder,Guitar,241.0,265.46
+louder,Guitar,281.52,291.68
+louder,Guitar,293.14,295.84
 louder,Intro or outro,0.0,25.92
 louder,Intro or outro,291.1,298.0
 drop,Electronic drums,6.82,6.84
 drop,Electronic drums,20.64,20.86
 drop,Electronic drums,33.44,33.68
-drop,Electronic drums,39.82,42.64
-drop,Electronic drums,46.22,46.24
+drop,Electronic drums,39.82,42.62
+drop,Electronic drums,46.2,46.22
 drop,Electronic drums,59.04,59.06
 drop,Electronic drums,60.62,60.64
 drop,Electronic drums,62.22,62.24
@@ -617,24 +457,24 @@ drop,Electronic drums,97.44,97.86
 drop,Electronic drums,99.44,102.26
 drop,Electronic drums,104.24,104.66
 drop,Electronic drums,106.24,106.26
-drop,Electronic drums,110.22,110.24
-drop,Electronic drums,111.42,112.24
-drop,Electronic drums,113.42,113.44
-drop,Electronic drums,114.62,115.44
-drop,Electronic drums,116.62,116.64
-drop,Electronic drums,117.82,118.64
-drop,Electronic drums,119.82,123.16
+drop,Electronic drums,110.2,110.22
+drop,Electronic drums,111.4,112.22
+drop,Electronic drums,113.4,113.42
+drop,Electronic drums,114.6,115.42
+drop,Electronic drums,116.6,116.62
+drop,Electronic drums,117.8,118.62
+drop,Electronic drums,119.8,123.16
 drop,Electronic drums,135.86,136.02
 drop,Electronic drums,137.84,137.86
 drop,Electronic drums,141.74,142.26
 drop,Electronic drums,144.24,144.26
 drop,Electronic drums,148.64,148.66
-drop,Electronic drums,149.82,150.24
-drop,Electronic drums,151.82,151.84
-drop,Electronic drums,153.02,153.44
-drop,Electronic drums,155.02,155.04
-drop,Electronic drums,156.22,156.64
-drop,Electronic drums,158.22,159.44
+drop,Electronic drums,149.8,150.22
+drop,Electronic drums,151.8,151.82
+drop,Electronic drums,153.0,153.42
+drop,Electronic drums,155.0,155.02
+drop,Electronic drums,156.2,156.62
+drop,Electronic drums,158.2,159.42
 drop,Electronic drums,161.44,161.64
 drop,Electronic drums,164.64,164.66
 drop,Electronic drums,167.84,167.86
@@ -650,10 +490,10 @@ drop,Electronic drums,213.4,214.8
 drop,Electronic drums,255.04,256.26
 drop,Electronic drums,259.7,260.12
 drop,Electronic drums,261.3,263.06
-drop,Electronic drums,266.22,266.24
-drop,Electronic drums,267.42,268.24
-drop,Electronic drums,269.42,269.44
-drop,Electronic drums,270.62,271.44
+drop,Electronic drums,266.2,266.22
+drop,Electronic drums,267.4,268.22
+drop,Electronic drums,269.4,269.42
+drop,Electronic drums,270.6,271.42
 drop,Electronic drums,272.64,273.14
 drop,Electronic drums,275.24,276.0
 drop,Electronic drums,278.46,279.08
@@ -670,7 +510,7 @@ drop,Electronic drums,317.42,317.56
 drop,Electronic drums,318.62,318.86
 drop,Electronic drums,320.62,320.76
 drop,Electronic drums,321.82,322.06
-drop,Electronic drums,323.82,327.04
+drop,Electronic drums,323.82,327.02
 drop,Electronic drums,341.04,341.94
 drop,Electronic drums,344.1,344.3
 drop,Electronic drums,345.3,345.76
@@ -712,7 +552,7 @@ drop,Drum kit,65.38,65.4
 drop,Drum kit,66.98,67.0
 drop,Drum kit,70.54,70.56
 drop,Drum kit,71.72,72.4
-drop,Drum kit,85.0,90.64
+drop,Drum kit,85.0,90.62
 drop,Drum kit,97.4,108.26
 drop,Drum kit,109.64,124.2
 drop,Drum kit,135.8,136.62
@@ -728,10 +568,10 @@ drop,Drum kit,167.8,167.82
 drop,Drum kit,169.0,169.42
 drop,Drum kit,171.0,171.02
 drop,Drum kit,172.2,172.22
-drop,Drum kit,174.2,186.22
+drop,Drum kit,174.22,186.22
 drop,Drum kit,187.8,215.82
 drop,Drum kit,232.6,232.96
-drop,Drum kit,245.4,246.16
+drop,Drum kit,245.42,246.16
 drop,Drum kit,251.8,263.02
 drop,Drum kit,266.2,273.92
 drop,Drum kit,275.2,276.42
@@ -739,7 +579,7 @@ drop,Drum kit,278.4,280.1
 drop,Drum kit,281.6,282.82
 drop,Drum kit,284.8,287.06
 drop,Drum kit,288.6,288.62
-drop,Drum kit,289.8,297.84
+drop,Drum kit,289.8,297.82
 drop,Drum kit,301.4,327.42
 drop,Drum kit,341.32,342.12
 drop,Drum kit,344.04,345.26
@@ -804,61 +644,18 @@ drop,Female vocals,343.2,343.9
 drop,Female vocals,345.94,346.92
 drop,Female vocals,350.58,352.7
 drop,Female vocals,355.54,356.88
-drop,Backing vocals,59.26,59.8
-drop,Backing vocals,61.94,62.1
-drop,Backing vocals,68.04,68.54
-drop,Backing vocals,69.92,71.24
-drop,Backing vocals,77.88,78.18
+drop,Backing vocals,78.0,78.18
 drop,Backing vocals,80.58,85.0
-drop,Backing vocals,87.26,87.84
-drop,Backing vocals,92.28,93.38
-drop,Backing vocals,100.26,100.6
-drop,Backing vocals,103.48,103.8
-drop,Backing vocals,106.9,107.3
-drop,Backing vocals,113.44,113.86
-drop,Backing vocals,116.64,117.06
-drop,Backing vocals,119.86,120.28
 drop,Backing vocals,131.82,132.36
 drop,Backing vocals,133.42,133.78
-drop,Backing vocals,137.14,137.46
-drop,Backing vocals,138.76,138.84
-drop,Backing vocals,143.34,143.86
-drop,Backing vocals,145.12,145.42
-drop,Backing vocals,148.7,150.28
-drop,Backing vocals,151.38,151.72
-drop,Backing vocals,155.16,155.68
-drop,Backing vocals,158.24,160.92
-drop,Backing vocals,162.64,162.92
-drop,Backing vocals,164.3,164.42
-drop,Backing vocals,167.56,169.48
-drop,Backing vocals,171.9,172.14
-drop,Backing vocals,173.22,183.94
-drop,Backing vocals,185.38,186.92
-drop,Backing vocals,203.58,206.38
+drop,Backing vocals,174.0,180.96
+drop,Backing vocals,204.0,206.38
 drop,Backing vocals,208.46,213.04
-drop,Backing vocals,214.28,215.44
+drop,Backing vocals,214.28,214.54
 drop,Backing vocals,224.14,225.18
 drop,Backing vocals,226.18,226.74
 drop,Backing vocals,231.5,231.88
-drop,Backing vocals,234.48,234.86
-drop,Backing vocals,236.06,236.12
-drop,Backing vocals,240.3,241.46
-drop,Backing vocals,248.62,248.74
-drop,Backing vocals,252.76,255.1
-drop,Backing vocals,257.62,258.34
-drop,Backing vocals,260.6,260.74
-drop,Backing vocals,263.12,273.94
-drop,Backing vocals,276.72,277.4
-drop,Backing vocals,279.84,283.48
-drop,Backing vocals,286.48,288.08
-drop,Backing vocals,290.52,300.36
-drop,Backing vocals,314.68,315.38
-drop,Backing vocals,317.88,318.62
-drop,Backing vocals,321.0,321.8
-drop,Backing vocals,323.94,324.96
-drop,Backing vocals,333.96,336.1
-drop,Backing vocals,337.78,338.02
-drop,Backing vocals,345.96,346.16
+drop,Backing vocals,290.52,298.0
 drop,Bass guitar,6.96,7.72
 drop,Bass guitar,14.1,22.42
 drop,Bass guitar,27.16,28.8
@@ -896,35 +693,36 @@ drop,Laughter,357.52,359.3
 drop,Intro or outro,0.0,21.12
 drop,Intro or outro,326.98,359.56
 move,Electronic drums,36.02,36.04
-move,Electronic drums,42.5,42.52
+move,Electronic drums,42.48,42.5
 move,Electronic drums,49.0,49.02
 move,Electronic drums,50.6,51.46
 move,Electronic drums,57.52,57.54
 move,Electronic drums,59.56,59.98
 move,Electronic drums,62.38,63.22
-move,Electronic drums,70.06,81.84
-move,Electronic drums,83.04,83.86
+move,Electronic drums,70.04,81.84
+move,Electronic drums,83.04,83.84
 move,Electronic drums,99.28,108.62
-move,Electronic drums,112.22,114.26
-move,Electronic drums,115.46,117.5
+move,Electronic drums,112.2,114.26
+move,Electronic drums,115.44,117.5
 move,Electronic drums,118.7,120.76
-move,Electronic drums,121.94,124.0
+move,Electronic drums,121.94,123.98
 move,Electronic drums,125.2,126.42
 move,Electronic drums,128.44,129.66
-move,Electronic drums,131.68,132.92
-move,Electronic drums,138.14,150.74
-move,Electronic drums,172.54,174.88
+move,Electronic drums,131.66,132.92
+move,Electronic drums,138.12,141.82
+move,Electronic drums,143.02,150.74
+move,Electronic drums,172.52,174.88
 move,Electronic drums,218.86,219.0
 move,Electronic drums,225.24,225.26
-move,Electronic drums,231.66,244.08
+move,Electronic drums,231.64,244.08
 move,Electronic drums,247.72,248.54
 move,Electronic drums,250.98,251.14
-move,Electronic drums,253.64,254.34
+move,Electronic drums,253.62,254.34
 move,Electronic drums,257.02,257.54
 move,Electronic drums,258.62,263.44
 move,Electronic drums,266.46,273.06
 move,Electronic drums,279.6,279.62
-move,Electronic drums,292.38,292.4
+move,Electronic drums,292.36,292.38
 move,Electronic drums,305.2,305.22
 move,Electronic drums,311.6,311.62
 move,Electronic effects,7.08,7.1
@@ -955,12 +753,12 @@ move,Drum kit,35.98,40.06
 move,Drum kit,41.26,45.34
 move,Drum kit,46.54,46.96
 move,Drum kit,48.14,48.98
-move,Drum kit,50.58,63.92
+move,Drum kit,50.6,63.92
 move,Drum kit,70.04,81.8
-move,Drum kit,83.0,94.2
+move,Drum kit,83.0,94.18
 move,Drum kit,95.98,96.0
-move,Drum kit,98.82,126.4
-move,Drum kit,127.6,129.64
+move,Drum kit,98.82,126.42
+move,Drum kit,127.6,129.66
 move,Drum kit,130.84,132.88
 move,Drum kit,134.08,134.1
 move,Drum kit,138.12,151.62
@@ -977,7 +775,7 @@ move,Drum kit,247.62,250.86
 move,Drum kit,253.62,254.04
 move,Drum kit,256.82,263.26
 move,Drum kit,266.4,273.0
-move,Drum kit,279.56,291.2
+move,Drum kit,279.56,291.18
 move,Drum kit,292.36,298.58
 move,Drum kit,305.16,305.18
 move,Drum kit,311.56,311.98
@@ -1063,41 +861,14 @@ move,Male vocals,193.06,193.56
 move,Male vocals,199.54,200.04
 move,Male vocals,244.42,250.82
 move,Male vocals,292.32,297.98
-move,Backing vocals,62.12,62.58
-move,Backing vocals,79.76,82.56
-move,Backing vocals,86.76,87.06
-move,Backing vocals,90.22,90.7
-move,Backing vocals,93.64,93.8
-move,Backing vocals,111.34,111.68
-move,Backing vocals,124.68,124.78
-move,Backing vocals,126.22,130.74
-move,Backing vocals,149.5,150.54
-move,Backing vocals,155.98,157.12
-move,Backing vocals,163.22,164.5
-move,Backing vocals,167.22,167.74
+move,Backing vocals,126.22,129.48
 move,Backing vocals,170.48,175.32
-move,Backing vocals,176.94,178.18
-move,Backing vocals,179.44,179.56
-move,Backing vocals,181.26,181.42
-move,Backing vocals,185.9,191.36
-move,Backing vocals,193.24,194.4
-move,Backing vocals,199.54,200.06
 move,Backing vocals,221.6,221.98
 move,Backing vocals,228.62,228.74
 move,Backing vocals,230.62,231.34
-move,Backing vocals,235.96,240.6
-move,Backing vocals,243.88,249.32
-move,Backing vocals,251.16,257.26
-move,Backing vocals,258.32,265.72
-move,Backing vocals,279.2,279.82
-move,Backing vocals,286.32,286.92
-move,Backing vocals,289.6,290.28
-move,Backing vocals,291.78,292.96
-move,Backing vocals,294.04,295.98
-move,Backing vocals,297.2,299.3
-move,Backing vocals,309.56,309.88
-move,Backing vocals,311.04,311.4
-move,Backing vocals,312.76,312.96
+move,Backing vocals,235.96,240.0
+move,Backing vocals,252.1,257.26
+move,Backing vocals,258.32,262.3
 move,Bass guitar,7.06,9.26
 move,Bass guitar,15.7,17.3
 move,Bass guitar,29.66,31.68
@@ -1133,7 +904,7 @@ move,Laughter,333.58,335.68
 move,Intro or outro,0.0,23.82
 move,Intro or outro,324.8,335.92
 break,Electronic drums,52.78,55.62
-break,Electronic drums,57.46,62.18
+break,Electronic drums,59.34,62.18
 break,Electronic drums,76.22,77.18
 break,Electronic drums,82.78,83.74
 break,Electronic drums,85.6,86.56
@@ -1141,19 +912,21 @@ break,Electronic drums,91.22,93.12
 break,Electronic drums,97.78,97.8
 break,Electronic drums,112.78,114.68
 break,Electronic drums,116.54,116.56
-break,Electronic drums,118.4,118.42
 break,Electronic drums,120.28,124.06
 break,Electronic drums,127.78,129.68
 break,Electronic drums,133.4,137.18
 break,Electronic drums,139.5,140.46
 break,Electronic drums,142.78,142.8
-break,Electronic drums,172.78,183.58
+break,Electronic drums,172.78,180.3
+break,Electronic drums,181.68,183.58
 break,Electronic drums,186.86,186.88
 break,Electronic drums,190.14,190.16
-break,Electronic drums,191.52,201.86
-break,Electronic drums,206.52,217.32
-break,Electronic drums,221.08,221.54
-break,Electronic drums,229.0,234.66
+break,Electronic drums,192.0,197.64
+break,Electronic drums,199.5,201.86
+break,Electronic drums,207.0,213.58
+break,Electronic drums,214.96,216.86
+break,Electronic drums,221.08,221.52
+break,Electronic drums,229.0,234.64
 break,Electronic drums,236.52,247.8
 break,Electronic drums,251.54,251.56
 break,Electronic effects,82.16,82.36
@@ -1275,73 +1048,72 @@ break,Guitar,246.06,251.78
 break,Intro or outro,0.0,18.92
 break,Intro or outro,248.08,256.8
 cheese,Electronic drums,11.84,11.98
-cheese,Electronic drums,17.64,17.66
+cheese,Electronic drums,17.62,17.64
 cheese,Electronic drums,23.5,23.52
-cheese,Electronic drums,29.28,29.3
-cheese,Electronic drums,34.92,35.48
+cheese,Electronic drums,29.26,29.28
+cheese,Electronic drums,34.9,35.46
 cheese,Electronic drums,38.74,38.76
 cheese,Electronic drums,40.92,41.3
 cheese,Electronic drums,46.74,47.14
-cheese,Electronic drums,58.36,58.38
-cheese,Electronic drums,59.44,59.46
+cheese,Electronic drums,58.34,58.36
+cheese,Electronic drums,59.42,59.44
 cheese,Electronic drums,61.98,62.54
 cheese,Electronic drums,64.16,64.18
-cheese,Electronic drums,65.26,65.28
-cheese,Electronic drums,67.8,69.64
+cheese,Electronic drums,65.24,65.26
+cheese,Electronic drums,67.78,69.62
 cheese,Electronic drums,75.8,75.92
 cheese,Electronic drums,78.7,79.46
-cheese,Electronic drums,80.52,82.72
-cheese,Electronic drums,84.88,86.36
-cheese,Electronic drums,87.42,87.44
-cheese,Electronic drums,88.52,88.54
+cheese,Electronic drums,80.5,82.72
+cheese,Electronic drums,84.88,85.8
+cheese,Electronic drums,88.5,88.52
 cheese,Electronic drums,91.06,91.08
 cheese,Electronic drums,93.24,93.26
 cheese,Electronic drums,94.34,94.36
-cheese,Electronic drums,96.88,99.1
+cheese,Electronic drums,96.86,99.1
 cheese,Electronic drums,100.16,100.18
-cheese,Electronic drums,102.7,102.72
-cheese,Electronic drums,104.88,104.9
+cheese,Electronic drums,102.68,102.7
+cheese,Electronic drums,104.86,104.88
 cheese,Electronic drums,105.98,106.0
 cheese,Electronic drums,110.7,110.72
-cheese,Electronic drums,111.78,111.8
+cheese,Electronic drums,111.76,111.78
 cheese,Electronic drums,114.34,114.36
 cheese,Electronic drums,116.54,116.56
 cheese,Electronic drums,117.58,117.6
 cheese,Electronic drums,120.14,122.16
 cheese,Electronic drums,133.92,133.94
-cheese,Electronic drums,135.02,135.04
-cheese,Electronic drums,137.56,138.12
-cheese,Electronic drums,139.74,139.76
+cheese,Electronic drums,135.0,135.02
+cheese,Electronic drums,137.54,138.12
+cheese,Electronic drums,139.72,139.74
 cheese,Electronic drums,140.82,140.84
-cheese,Electronic drums,143.38,145.2
+cheese,Electronic drums,143.36,145.2
 cheese,Electronic drums,151.38,151.4
 cheese,Electronic drums,154.26,155.02
-cheese,Electronic drums,156.08,156.1
+cheese,Electronic drums,156.06,156.08
 cheese,Electronic drums,157.18,157.2
-cheese,Electronic drums,158.26,158.28
+cheese,Electronic drums,158.24,158.26
 cheese,Electronic drums,160.08,163.02
-cheese,Electronic drums,174.66,175.78
-cheese,Electronic drums,180.5,181.62
-cheese,Electronic drums,186.34,187.46
-cheese,Electronic drums,189.26,190.36
-cheese,Electronic drums,192.16,193.28
+cheese,Electronic drums,174.64,175.78
+cheese,Electronic drums,180.5,181.6
+cheese,Electronic drums,186.32,187.46
+cheese,Electronic drums,189.26,190.34
+cheese,Electronic drums,192.14,193.26
 cheese,Electronic drums,197.98,198.0
-cheese,Electronic drums,199.06,199.08
+cheese,Electronic drums,199.04,199.06
 cheese,Electronic drums,201.6,202.16
 cheese,Electronic drums,203.78,203.8
 cheese,Electronic drums,204.88,204.9
 cheese,Electronic drums,206.7,206.88
 cheese,Electronic drums,215.4,215.42
-cheese,Electronic drums,216.5,216.52
-cheese,Electronic drums,218.32,219.06
+cheese,Electronic drums,216.48,216.5
+cheese,Electronic drums,218.3,219.04
 cheese,Electronic drums,221.24,221.26
-cheese,Electronic drums,222.32,222.34
-cheese,Electronic drums,224.14,227.06
+cheese,Electronic drums,222.3,222.32
+cheese,Electronic drums,224.14,227.04
 cheese,Electronic drums,228.12,228.14
 cheese,Electronic drums,229.94,232.88
-cheese,Electronic drums,233.94,236.5
+cheese,Electronic drums,233.92,236.5
 cheese,Electronic drums,238.66,238.68
-cheese,Electronic drums,259.22,263.9
+cheese,Electronic drums,259.2,263.88
 cheese,Electronic effects,42.6,43.14
 cheese,Electronic effects,64.66,65.54
 cheese,Electronic effects,71.96,71.98
@@ -1384,15 +1156,15 @@ cheese,Drum kit,40.88,43.1
 cheese,Drum kit,44.54,51.82
 cheese,Drum kit,55.8,57.26
 cheese,Drum kit,58.34,59.8
-cheese,Drum kit,61.96,62.7
-cheese,Drum kit,64.14,64.16
+cheese,Drum kit,61.98,62.7
+cheese,Drum kit,64.16,64.18
 cheese,Drum kit,65.24,65.62
 cheese,Drum kit,67.78,69.62
 cheese,Drum kit,74.86,77.24
-cheese,Drum kit,78.68,83.06
-cheese,Drum kit,84.86,88.88
+cheese,Drum kit,78.7,83.06
+cheese,Drum kit,84.88,88.88
 cheese,Drum kit,89.94,91.78
-cheese,Drum kit,93.22,94.7
+cheese,Drum kit,93.24,94.7
 cheese,Drum kit,96.14,100.52
 cheese,Drum kit,101.58,104.88
 cheese,Drum kit,105.94,108.14
@@ -1400,25 +1172,25 @@ cheese,Drum kit,110.66,110.68
 cheese,Drum kit,111.76,119.04
 cheese,Drum kit,120.1,122.12
 cheese,Drum kit,132.46,132.48
-cheese,Drum kit,133.9,135.38
+cheese,Drum kit,133.92,135.38
 cheese,Drum kit,137.54,138.28
 cheese,Drum kit,139.72,139.74
-cheese,Drum kit,140.8,141.2
-cheese,Drum kit,143.36,145.18
+cheese,Drum kit,140.82,141.2
+cheese,Drum kit,143.36,145.2
 cheese,Drum kit,151.24,162.98
 cheese,Drum kit,174.64,175.74
-cheese,Drum kit,180.48,181.6
+cheese,Drum kit,180.5,181.6
 cheese,Drum kit,183.4,183.42
 cheese,Drum kit,186.32,194.72
 cheese,Drum kit,197.94,197.96
 cheese,Drum kit,199.04,199.42
-cheese,Drum kit,201.58,203.78
+cheese,Drum kit,201.6,203.8
 cheese,Drum kit,204.84,205.24
 cheese,Drum kit,206.66,216.86
 cheese,Drum kit,218.3,227.04
-cheese,Drum kit,228.1,228.48
-cheese,Drum kit,229.92,232.84
-cheese,Drum kit,233.92,238.66
+cheese,Drum kit,228.12,228.48
+cheese,Drum kit,229.94,232.84
+cheese,Drum kit,233.92,238.68
 cheese,Drum kit,249.4,251.0
 cheese,Drum kit,259.2,264.14
 cheese,Keyboard,0.4,5.9
@@ -1508,39 +1280,39 @@ cheese,Intro or outro,0.0,13.34
 cheese,Intro or outro,257.9,267.6
 ride,Electronic drums,14.18,14.2
 ride,Electronic drums,31.68,31.7
-ride,Electronic drums,33.0,33.9
-ride,Electronic drums,34.98,40.92
-ride,Electronic drums,42.0,47.94
-ride,Electronic drums,49.24,54.94
+ride,Electronic drums,33.0,33.88
+ride,Electronic drums,34.96,40.9
+ride,Electronic drums,42.0,47.92
+ride,Electronic drums,49.22,54.94
 ride,Electronic drums,56.24,58.44
-ride,Electronic drums,59.74,61.08
-ride,Electronic drums,63.24,64.58
-ride,Electronic drums,66.74,68.96
+ride,Electronic drums,59.74,61.06
+ride,Electronic drums,63.24,64.56
+ride,Electronic drums,66.74,68.94
 ride,Electronic drums,70.02,75.96
-ride,Electronic drums,77.04,82.98
-ride,Electronic drums,84.28,85.82
-ride,Electronic drums,87.78,89.98
-ride,Electronic drums,91.06,97.0
-ride,Electronic drums,98.06,104.02
-ride,Electronic drums,105.32,111.04
-ride,Electronic drums,115.86,115.88
+ride,Electronic drums,77.04,82.96
+ride,Electronic drums,84.26,85.82
+ride,Electronic drums,87.76,89.98
+ride,Electronic drums,91.06,96.98
+ride,Electronic drums,98.06,104.0
+ride,Electronic drums,105.3,111.04
+ride,Electronic drums,115.84,115.86
 ride,Electronic drums,117.16,118.06
 ride,Electronic drums,119.36,125.08
-ride,Electronic drums,126.38,132.08
+ride,Electronic drums,126.36,132.08
 ride,Electronic drums,133.38,136.9
 ride,Electronic drums,138.2,138.22
 ride,Electronic drums,143.88,146.1
 ride,Electronic drums,147.16,153.1
-ride,Electronic drums,154.16,157.92
+ride,Electronic drums,154.16,157.9
 ride,Electronic drums,172.12,172.58
 ride,Electronic drums,177.58,177.6
-ride,Electronic drums,178.9,179.58
+ride,Electronic drums,178.9,179.56
 ride,Electronic drums,181.08,181.1
 ride,Electronic drums,185.9,185.92
 ride,Electronic drums,187.2,188.1
-ride,Electronic drums,189.18,195.1
+ride,Electronic drums,189.18,195.08
 ride,Electronic drums,196.16,202.08
-ride,Electronic drums,203.16,213.88
+ride,Electronic drums,203.16,213.86
 ride,Electronic drums,228.08,228.1
 ride,Electronic drums,235.16,237.38
 ride,Electronic drums,239.36,240.7
@@ -1556,10 +1328,10 @@ ride,Drum kit,0.1,10.14
 ride,Drum kit,11.48,15.72
 ride,Drum kit,17.62,61.06
 ride,Drum kit,62.36,64.56
-ride,Drum kit,65.86,138.2
+ride,Drum kit,65.86,138.22
 ride,Drum kit,143.88,172.8
-ride,Drum kit,174.08,228.08
-ride,Drum kit,235.14,249.3
+ride,Drum kit,174.08,228.1
+ride,Drum kit,235.16,249.32
 ride,Keyboard,0.08,4.4
 ride,Keyboard,7.28,10.12
 ride,Keyboard,12.12,13.2
@@ -1649,163 +1421,39 @@ ride,Guitar,233.5,235.54
 ride,Guitar,242.2,251.42
 ride,Intro or outro,0.0,18.74
 ride,Intro or outro,231.08,251.76
-broke,Electronic drums,35.46,35.48
-broke,Electronic drums,55.56,57.72
-broke,Electronic drums,58.98,60.52
-broke,Electronic drums,62.44,64.62
-broke,Electronic drums,65.68,71.52
-broke,Electronic drums,72.58,78.42
-broke,Electronic drums,79.48,83.18
-broke,Electronic drums,90.04,90.7
-broke,Electronic drums,98.24,99.12
-broke,Electronic drums,100.4,101.94
-broke,Electronic drums,103.86,103.88
-broke,Electronic drums,117.7,117.72
-broke,Electronic drums,118.96,119.86
-broke,Electronic drums,121.12,126.74
-broke,Electronic drums,127.8,131.28
-broke,Electronic drums,134.92,137.1
-broke,Electronic drums,138.16,144.0
-broke,Electronic drums,145.04,148.74
-broke,Electronic drums,162.5,162.52
-broke,Electronic drums,163.78,164.68
-broke,Electronic drums,165.94,165.96
-broke,Electronic drums,167.24,167.26
-broke,Electronic effects,35.12,35.14
-broke,Electronic effects,41.84,41.86
-broke,Electronic effects,48.82,48.84
-broke,Electronic effects,62.6,63.26
-broke,Electronic effects,64.7,64.72
-broke,Electronic effects,67.4,67.42
-broke,Electronic effects,104.18,104.2
-broke,Electronic effects,124.7,124.72
-broke,Electronic effects,135.02,135.04
-broke,Electronic effects,138.46,138.48
-broke,Electronic effects,140.1,140.5
-broke,Electronic effects,142.0,142.02
-broke,Electronic effects,144.3,144.32
-broke,Electronic effects,145.42,145.44
-broke,Electronic effects,155.6,155.62
-broke,Electronic effects,160.36,160.8
-broke,Electronic effects,176.76,176.78
-broke,Drum kit,0.02,4.38
-broke,Drum kit,5.66,5.68
-broke,Drum kit,7.02,7.04
-broke,Drum kit,10.48,11.38
-broke,Drum kit,14.0,14.02
-broke,Drum kit,16.64,16.66
-broke,Drum kit,21.84,21.86
-broke,Drum kit,23.58,23.6
-broke,Drum kit,25.3,25.32
-broke,Drum kit,27.02,27.04
-broke,Drum kit,28.6,28.78
-broke,Drum kit,30.48,30.5
-broke,Drum kit,31.58,35.68
-broke,Drum kit,37.4,37.42
-broke,Drum kit,38.9,39.14
-broke,Drum kit,40.84,40.86
-broke,Drum kit,42.36,50.0
-broke,Drum kit,51.2,53.44
-broke,Drum kit,54.66,54.68
-broke,Drum kit,56.16,60.5
-broke,Drum kit,62.42,84.04
-broke,Drum kit,85.32,85.78
-broke,Drum kit,87.48,87.9
-broke,Drum kit,89.24,91.36
-broke,Drum kit,92.62,92.64
-broke,Drum kit,94.36,94.88
-broke,Drum kit,96.08,112.16
-broke,Drum kit,113.34,115.6
-broke,Drum kit,116.8,116.82
-broke,Drum kit,118.52,131.26
-broke,Drum kit,134.06,149.6
-broke,Drum kit,151.3,151.32
-broke,Drum kit,153.02,153.04
-broke,Drum kit,154.76,154.78
-broke,Drum kit,156.48,156.5
-broke,Drum kit,158.2,158.22
-broke,Drum kit,159.92,159.94
-broke,Drum kit,161.64,167.24
-broke,Drum kit,168.52,168.54
-broke,Drum kit,170.26,173.72
-broke,Drum kit,176.96,177.14
-broke,Drum kit,178.84,178.86
-broke,Drum kit,180.56,182.3
-broke,Drum kit,184.04,189.86
-broke,Keyboard,6.18,10.18
-broke,Keyboard,11.56,34.62
-broke,Keyboard,55.66,55.98
-broke,Keyboard,81.2,81.32
-broke,Keyboard,82.44,102.18
-broke,Keyboard,103.38,103.7
-broke,Keyboard,114.5,118.4
-broke,Keyboard,138.86,139.16
-broke,Keyboard,140.66,141.26
-broke,Keyboard,156.86,157.4
-broke,Keyboard,161.68,171.32
-broke,Keyboard,176.26,189.6
-broke,Female vocals,10.74,11.36
-broke,Female vocals,18.12,19.1
-broke,Female vocals,34.66,60.92
-broke,Female vocals,61.96,84.86
-broke,Female vocals,86.36,89.96
-broke,Female vocals,117.96,133.84
-broke,Female vocals,135.34,156.92
-broke,Female vocals,158.82,161.68
-broke,Female vocals,173.18,174.56
-broke,Male vocals,60.92,61.86
-broke,Male vocals,103.7,117.96
-broke,Backing vocals,76.44,79.74
-broke,Backing vocals,81.6,81.88
-broke,Backing vocals,149.64,150.16
-broke,Backing vocals,151.42,152.24
-broke,Bass guitar,0.0,4.3
-broke,Bass guitar,6.14,7.12
-broke,Bass guitar,13.94,17.58
-broke,Bass guitar,20.92,60.72
-broke,Bass guitar,62.52,83.58
-broke,Bass guitar,90.0,102.18
-broke,Bass guitar,103.8,117.78
-broke,Bass guitar,134.94,148.74
-broke,Bass guitar,155.16,155.62
-broke,Bass guitar,162.44,169.46
-broke,Bass guitar,174.48,183.24
-broke,Guitar,3.28,6.18
-broke,Guitar,154.7,161.64
-broke,Intro or outro,0.0,15.94
-broke,Intro or outro,174.08,190.04
 mama,Electronic drums,6.62,7.04
 mama,Electronic drums,30.08,30.1
-mama,Electronic drums,31.3,32.14
-mama,Electronic drums,33.14,36.66
+mama,Electronic drums,31.28,32.12
+mama,Electronic drums,33.14,36.64
 mama,Electronic drums,37.86,38.72
 mama,Electronic drums,43.22,43.24
-mama,Electronic drums,46.5,46.52
+mama,Electronic drums,46.48,46.5
 mama,Electronic drums,49.78,49.8
-mama,Electronic drums,53.08,56.38
-mama,Electronic drums,57.6,57.62
+mama,Electronic drums,53.06,56.38
+mama,Electronic drums,57.58,57.6
 mama,Electronic drums,59.64,59.66
-mama,Electronic drums,60.88,62.96
-mama,Electronic drums,64.16,66.66
+mama,Electronic drums,60.88,62.94
+mama,Electronic drums,64.16,66.64
 mama,Electronic drums,68.28,69.32
 mama,Electronic drums,82.66,82.68
 mama,Electronic drums,85.94,85.96
 mama,Electronic drums,105.04,105.06
 mama,Electronic drums,108.66,108.68
-mama,Electronic drums,109.88,110.72
+mama,Electronic drums,109.88,110.7
 mama,Electronic drums,111.72,111.94
-mama,Electronic drums,113.12,115.18
+mama,Electronic drums,113.12,113.54
+mama,Electronic drums,114.54,115.16
 mama,Electronic drums,116.36,117.2
-mama,Electronic drums,120.22,121.46
+mama,Electronic drums,120.22,121.44
 mama,Electronic drums,122.84,122.86
-mama,Electronic drums,124.88,124.9
+mama,Electronic drums,124.86,124.88
 mama,Electronic drums,126.08,126.1
-mama,Electronic drums,127.5,128.14
+mama,Electronic drums,127.5,128.12
 mama,Electronic drums,129.32,129.34
-mama,Electronic drums,131.36,133.0
+mama,Electronic drums,131.34,132.98
 mama,Electronic drums,134.58,134.6
-mama,Electronic drums,135.8,141.08
-mama,Electronic drums,142.26,145.72
+mama,Electronic drums,135.8,141.06
+mama,Electronic drums,142.26,145.7
 mama,Electronic drums,147.56,147.58
 mama,Electronic drums,150.82,151.1
 mama,Electronic drums,154.02,154.04
@@ -1813,11 +1461,11 @@ mama,Electronic drums,157.2,157.36
 mama,Electronic drums,158.56,158.58
 mama,Electronic drums,160.32,160.58
 mama,Electronic drums,163.64,163.94
-mama,Electronic drums,173.2,182.44
+mama,Electronic drums,173.2,182.42
 mama,Electronic drums,186.0,186.02
 mama,Electronic drums,198.94,198.96
-mama,Electronic drums,200.14,200.98
-mama,Electronic drums,202.08,205.44
+mama,Electronic drums,200.14,200.96
+mama,Electronic drums,202.08,205.42
 mama,Electronic drums,206.62,207.46
 mama,Electronic drums,211.88,211.9
 mama,Electronic effects,71.96,72.38
@@ -1843,13 +1491,13 @@ mama,Drum kit,79.32,83.24
 mama,Drum kit,84.24,93.98
 mama,Drum kit,95.68,126.1
 mama,Drum kit,127.3,132.98
-mama,Drum kit,134.56,145.7
+mama,Drum kit,134.58,145.7
 mama,Drum kit,147.48,147.74
 mama,Drum kit,149.9,151.22
 mama,Drum kit,153.12,154.3
 mama,Drum kit,156.34,171.5
-mama,Drum kit,173.18,186.22
-mama,Drum kit,198.92,211.9
+mama,Drum kit,173.2,186.22
+mama,Drum kit,198.94,211.9
 mama,Keyboard,0.34,42.32
 mama,Keyboard,44.84,46.02
 mama,Keyboard,47.72,48.9
@@ -1915,36 +1563,160 @@ mama,Guitar,161.74,163.16
 mama,Guitar,182.86,185.86
 mama,Intro or outro,0.0,7.98
 mama,Intro or outro,210.96,214.4
-hush,Electronic drums,19.68,20.64
-hush,Electronic drums,22.12,23.06
-hush,Electronic drums,24.08,25.5
-hush,Electronic drums,27.0,30.34
-hush,Electronic drums,31.84,32.78
-hush,Electronic drums,34.26,35.2
+broke,Electronic drums,35.46,35.48
+broke,Electronic drums,55.56,57.72
+broke,Electronic drums,58.98,60.52
+broke,Electronic drums,62.44,64.62
+broke,Electronic drums,65.68,71.52
+broke,Electronic drums,72.58,78.42
+broke,Electronic drums,79.48,83.18
+broke,Electronic drums,90.04,90.7
+broke,Electronic drums,98.24,99.12
+broke,Electronic drums,100.4,101.94
+broke,Electronic drums,103.86,103.88
+broke,Electronic drums,117.7,117.72
+broke,Electronic drums,118.96,119.86
+broke,Electronic drums,121.12,126.74
+broke,Electronic drums,127.8,131.28
+broke,Electronic drums,134.92,137.1
+broke,Electronic drums,138.16,144.0
+broke,Electronic drums,145.04,148.74
+broke,Electronic drums,162.5,162.52
+broke,Electronic drums,163.78,164.68
+broke,Electronic drums,165.94,165.96
+broke,Electronic drums,167.24,167.26
+broke,Electronic effects,35.12,35.14
+broke,Electronic effects,41.84,41.86
+broke,Electronic effects,48.82,48.84
+broke,Electronic effects,62.6,63.26
+broke,Electronic effects,64.7,64.72
+broke,Electronic effects,67.4,67.42
+broke,Electronic effects,104.18,104.2
+broke,Electronic effects,124.7,124.72
+broke,Electronic effects,135.02,135.04
+broke,Electronic effects,138.46,138.48
+broke,Electronic effects,140.1,140.5
+broke,Electronic effects,142.0,142.02
+broke,Electronic effects,144.3,144.32
+broke,Electronic effects,145.42,145.44
+broke,Electronic effects,155.6,155.62
+broke,Electronic effects,160.36,160.8
+broke,Electronic effects,176.76,176.78
+broke,Drum kit,0.02,4.38
+broke,Drum kit,5.66,5.68
+broke,Drum kit,7.02,7.04
+broke,Drum kit,10.48,11.38
+broke,Drum kit,14.0,14.02
+broke,Drum kit,16.64,16.66
+broke,Drum kit,21.84,21.86
+broke,Drum kit,23.58,23.6
+broke,Drum kit,25.3,25.32
+broke,Drum kit,27.02,27.04
+broke,Drum kit,28.6,28.78
+broke,Drum kit,30.48,30.5
+broke,Drum kit,31.58,35.68
+broke,Drum kit,37.4,37.42
+broke,Drum kit,38.9,39.14
+broke,Drum kit,40.84,40.86
+broke,Drum kit,42.36,50.0
+broke,Drum kit,51.2,53.44
+broke,Drum kit,54.66,54.68
+broke,Drum kit,56.18,60.52
+broke,Drum kit,62.44,84.04
+broke,Drum kit,85.32,85.78
+broke,Drum kit,87.48,87.9
+broke,Drum kit,89.24,91.36
+broke,Drum kit,92.62,92.64
+broke,Drum kit,94.36,94.88
+broke,Drum kit,96.08,112.16
+broke,Drum kit,113.34,115.6
+broke,Drum kit,116.8,116.82
+broke,Drum kit,118.52,131.28
+broke,Drum kit,134.06,149.6
+broke,Drum kit,151.3,151.32
+broke,Drum kit,153.02,153.04
+broke,Drum kit,154.76,154.78
+broke,Drum kit,156.48,156.5
+broke,Drum kit,158.2,158.22
+broke,Drum kit,159.92,159.94
+broke,Drum kit,161.64,167.26
+broke,Drum kit,168.52,168.54
+broke,Drum kit,170.26,173.72
+broke,Drum kit,176.96,177.14
+broke,Drum kit,178.84,178.86
+broke,Drum kit,180.56,182.3
+broke,Drum kit,184.04,189.86
+broke,Keyboard,6.18,10.18
+broke,Keyboard,11.56,34.62
+broke,Keyboard,55.66,55.98
+broke,Keyboard,81.2,81.32
+broke,Keyboard,82.44,102.18
+broke,Keyboard,103.38,103.7
+broke,Keyboard,114.5,118.4
+broke,Keyboard,138.86,139.16
+broke,Keyboard,140.66,141.26
+broke,Keyboard,156.86,157.4
+broke,Keyboard,161.68,171.32
+broke,Keyboard,176.26,189.6
+broke,Female vocals,10.74,11.36
+broke,Female vocals,18.12,19.1
+broke,Female vocals,34.66,60.92
+broke,Female vocals,61.96,84.86
+broke,Female vocals,86.36,89.96
+broke,Female vocals,117.96,133.84
+broke,Female vocals,135.34,156.92
+broke,Female vocals,158.82,161.68
+broke,Female vocals,173.18,174.56
+broke,Male vocals,60.92,61.86
+broke,Male vocals,103.7,117.96
+broke,Backing vocals,76.44,79.74
+broke,Backing vocals,81.6,81.88
+broke,Backing vocals,149.64,150.16
+broke,Backing vocals,151.42,152.24
+broke,Bass guitar,0.0,4.3
+broke,Bass guitar,6.14,7.12
+broke,Bass guitar,13.94,17.58
+broke,Bass guitar,20.92,60.72
+broke,Bass guitar,62.52,83.58
+broke,Bass guitar,90.0,102.18
+broke,Bass guitar,103.8,117.78
+broke,Bass guitar,134.94,148.74
+broke,Bass guitar,155.16,155.62
+broke,Bass guitar,162.44,169.46
+broke,Bass guitar,174.48,183.24
+broke,Guitar,3.28,6.18
+broke,Guitar,154.7,161.64
+broke,Intro or outro,0.0,15.94
+broke,Intro or outro,174.08,190.04
+hush,Electronic drums,19.68,20.62
+hush,Electronic drums,22.12,23.04
+hush,Electronic drums,24.08,25.48
+hush,Electronic drums,26.98,30.34
+hush,Electronic drums,31.82,32.78
+hush,Electronic drums,34.24,35.18
 hush,Electronic drums,36.68,39.12
-hush,Electronic drums,40.32,40.34
 hush,Electronic drums,41.52,41.54
-hush,Electronic drums,43.94,45.18
+hush,Electronic drums,43.94,45.16
 hush,Electronic drums,46.36,50.0
-hush,Electronic drums,51.2,51.22
-hush,Electronic drums,58.44,64.78
-hush,Electronic drums,68.06,69.0
+hush,Electronic drums,51.18,51.2
+hush,Electronic drums,58.42,64.76
+hush,Electronic drums,68.06,68.98
 hush,Electronic drums,70.48,71.4
-hush,Electronic drums,72.44,73.82
+hush,Electronic drums,72.44,73.8
 hush,Electronic drums,75.3,76.22
 hush,Electronic drums,77.7,77.72
 hush,Electronic drums,82.52,83.44
 hush,Electronic drums,92.18,93.1
 hush,Electronic drums,94.6,94.62
-hush,Electronic drums,97.02,98.24
+hush,Electronic drums,97.0,98.24
 hush,Electronic drums,99.42,99.44
 hush,Electronic drums,101.84,103.08
 hush,Electronic drums,104.26,104.28
 hush,Electronic drums,116.32,116.34
-hush,Electronic drums,117.54,119.96
+hush,Electronic drums,117.52,119.96
 hush,Electronic drums,121.14,123.58
-hush,Electronic drums,124.78,124.8
-hush,Electronic drums,125.98,126.9
+hush,Electronic drums,124.76,124.78
+hush,Electronic drums,125.96,126.9
 hush,Electronic drums,128.38,129.32
 hush,Electronic drums,130.34,131.72
 hush,Electronic drums,135.62,135.64
@@ -1955,12 +1727,12 @@ hush,Electronic drums,145.28,146.2
 hush,Electronic drums,147.24,147.72
 hush,Electronic drums,150.1,150.12
 hush,Electronic drums,152.06,152.46
-hush,Electronic drums,154.94,157.82
-hush,Electronic drums,158.86,161.28
+hush,Electronic drums,154.92,157.82
+hush,Electronic drums,158.84,161.28
 hush,Electronic drums,164.58,165.5
-hush,Electronic drums,167.0,171.84
+hush,Electronic drums,166.98,171.84
 hush,Electronic drums,173.18,173.2
-hush,Electronic drums,174.22,175.16
+hush,Electronic drums,174.22,175.14
 hush,Electronic drums,176.64,179.98
 hush,Electronic drums,181.46,181.48
 hush,Electronic drums,188.8,188.92
@@ -1970,18 +1742,18 @@ hush,Electronic effects,7.46,7.48
 hush,Electronic effects,13.26,13.28
 hush,Electronic effects,135.44,135.46
 hush,Drum kit,10.5,18.46
-hush,Drum kit,19.66,42.14
+hush,Drum kit,19.68,42.14
 hush,Drum kit,43.32,51.8
 hush,Drum kit,52.98,65.06
 hush,Drum kit,66.84,66.86
 hush,Drum kit,68.06,87.2
-hush,Drum kit,92.16,95.22
+hush,Drum kit,92.18,95.22
 hush,Drum kit,96.28,100.04
 hush,Drum kit,101.24,104.88
 hush,Drum kit,106.06,113.32
-hush,Drum kit,116.3,162.48
+hush,Drum kit,116.32,162.48
 hush,Drum kit,163.66,183.74
-hush,Drum kit,188.78,192.88
+hush,Drum kit,188.8,192.88
 hush,Keyboard,2.9,6.1
 hush,Keyboard,7.76,9.68
 hush,Keyboard,13.56,18.68
@@ -2060,90 +1832,90 @@ hush,Intro or outro,182.74,193.6
 low,Electronic drums,13.2,13.22
 low,Electronic drums,14.42,16.08
 low,Electronic drums,19.74,20.98
-low,Electronic drums,25.06,27.52
+low,Electronic drums,25.04,27.52
 low,Electronic drums,29.14,29.16
-low,Electronic drums,31.6,34.06
-low,Electronic drums,35.88,37.12
+low,Electronic drums,31.58,34.06
+low,Electronic drums,35.88,37.1
 low,Electronic drums,39.1,39.32
 low,Electronic drums,40.56,40.58
-low,Electronic drums,42.2,42.22
-low,Electronic drums,45.88,45.9
-low,Electronic drums,47.1,47.12
-low,Electronic drums,48.74,48.76
+low,Electronic drums,42.18,42.2
+low,Electronic drums,45.86,45.88
+low,Electronic drums,47.08,47.1
+low,Electronic drums,48.72,48.74
 low,Electronic drums,51.18,51.2
-low,Electronic drums,52.42,52.44
-low,Electronic drums,53.64,53.66
-low,Electronic drums,55.28,55.3
+low,Electronic drums,52.4,52.42
+low,Electronic drums,53.62,53.64
+low,Electronic drums,55.26,55.28
 low,Electronic drums,58.94,58.96
-low,Electronic drums,60.18,60.2
+low,Electronic drums,60.16,60.18
 low,Electronic drums,61.8,61.82
 low,Electronic drums,64.26,64.88
-low,Electronic drums,67.52,68.36
+low,Electronic drums,67.52,68.34
 low,Electronic drums,72.0,72.02
-low,Electronic drums,73.24,73.26
-low,Electronic drums,75.06,75.48
-low,Electronic drums,76.66,77.08
+low,Electronic drums,73.22,73.24
+low,Electronic drums,75.04,75.48
+low,Electronic drums,76.64,77.08
 low,Electronic drums,78.46,78.48
 low,Electronic drums,80.52,81.34
 low,Electronic drums,84.74,84.98
-low,Electronic drums,86.18,91.46
-low,Electronic drums,92.64,97.92
+low,Electronic drums,86.16,91.44
+low,Electronic drums,92.64,95.08
+low,Electronic drums,96.08,97.92
 low,Electronic drums,99.1,104.36
-low,Electronic drums,105.56,108.02
-low,Electronic drums,109.02,110.86
-low,Electronic drums,112.06,117.34
-low,Electronic drums,118.54,123.82
+low,Electronic drums,105.56,110.86
+low,Electronic drums,112.06,114.5
+low,Electronic drums,115.5,117.34
+low,Electronic drums,118.54,120.98
+low,Electronic drums,121.98,123.82
 low,Electronic drums,125.02,125.04
 low,Electronic drums,126.64,126.66
-low,Electronic drums,130.34,130.36
+low,Electronic drums,130.32,130.34
 low,Electronic drums,131.56,131.58
-low,Electronic drums,133.2,133.22
-low,Electronic drums,136.86,136.88
+low,Electronic drums,133.18,133.2
+low,Electronic drums,136.84,136.86
 low,Electronic drums,138.08,138.1
 low,Electronic drums,139.7,139.72
 low,Electronic drums,142.14,143.38
-low,Electronic drums,144.6,144.62
+low,Electronic drums,144.58,144.6
 low,Electronic drums,146.22,146.24
 low,Electronic drums,149.88,149.9
-low,Electronic drums,151.1,151.12
-low,Electronic drums,152.72,156.38
-low,Electronic drums,157.58,160.02
-low,Electronic drums,161.02,162.86
-low,Electronic drums,164.06,169.32
-low,Electronic drums,170.52,175.78
+low,Electronic drums,151.08,151.1
+low,Electronic drums,152.72,156.36
+low,Electronic drums,157.56,162.86
+low,Electronic drums,164.04,166.48
+low,Electronic drums,167.48,169.32
+low,Electronic drums,170.5,175.76
 low,Electronic drums,182.2,182.76
 low,Electronic drums,188.66,189.24
 low,Electronic drums,192.26,192.44
 low,Electronic drums,195.06,195.64
-low,Electronic drums,198.24,198.68
+low,Electronic drums,198.24,198.66
 low,Electronic drums,201.44,201.46
-low,Electronic drums,202.64,204.66
+low,Electronic drums,202.64,204.64
 low,Electronic drums,205.82,207.84
-low,Electronic drums,209.02,214.22
-low,Electronic drums,215.4,220.6
-low,Electronic drums,221.78,225.82
-low,Electronic drums,228.2,233.46
-low,Electronic drums,234.64,237.08
-low,Electronic drums,238.08,239.9
-low,Electronic drums,241.08,245.08
-low,Electronic drums,246.26,249.06
-low,Electronic drums,252.62,252.64
+low,Electronic drums,209.02,214.2
+low,Electronic drums,215.38,220.6
+low,Electronic drums,221.76,225.8
+low,Electronic drums,228.2,230.62
+low,Electronic drums,231.62,233.44
+low,Electronic drums,234.64,239.88
+low,Electronic drums,241.06,245.06
+low,Electronic drums,246.24,249.06
 low,Electronic drums,259.26,259.28
-low,Electronic drums,265.88,265.9
+low,Electronic drums,265.86,265.88
 low,Electronic drums,267.12,267.14
 low,Electronic drums,268.76,268.78
-low,Electronic drums,272.46,272.48
+low,Electronic drums,272.44,272.46
 low,Electronic drums,273.68,273.7
 low,Electronic drums,275.32,275.34
 low,Electronic drums,277.16,279.02
 low,Electronic drums,280.22,285.54
-low,Electronic drums,289.0,292.04
-low,Electronic drums,293.24,295.68
-low,Electronic drums,296.68,297.3
+low,Electronic drums,288.98,292.04
+low,Electronic drums,293.24,297.3
 low,Electronic drums,298.48,298.5
 low,Electronic drums,299.7,306.18
 low,Electronic drums,307.78,307.8
-low,Electronic drums,311.76,311.78
+low,Electronic drums,311.74,311.76
 low,Electronic effects,17.0,18.02
 low,Electronic effects,186.08,186.62
 low,Electronic effects,188.26,188.28
@@ -2155,32 +1927,32 @@ low,Drum kit,7.52,7.54
 low,Drum kit,9.12,9.14
 low,Drum kit,10.72,10.74
 low,Drum kit,12.36,17.3
-low,Drum kit,18.9,20.96
+low,Drum kit,18.9,20.98
 low,Drum kit,22.18,22.2
 low,Drum kit,23.82,23.84
-low,Drum kit,25.04,34.04
+low,Drum kit,25.04,34.06
 low,Drum kit,35.26,47.1
 low,Drum kit,48.3,60.18
-low,Drum kit,61.38,61.8
+low,Drum kit,61.38,61.82
 low,Drum kit,63.02,63.04
-low,Drum kit,64.24,68.34
+low,Drum kit,64.26,68.34
 low,Drum kit,69.54,69.56
 low,Drum kit,71.18,73.24
-low,Drum kit,74.44,126.64
+low,Drum kit,74.44,126.66
 low,Drum kit,128.7,133.2
 low,Drum kit,134.4,134.42
-low,Drum kit,136.02,138.08
+low,Drum kit,136.02,138.1
 low,Drum kit,139.28,151.1
 low,Drum kit,152.3,175.76
-low,Drum kit,180.58,189.06
-low,Drum kit,191.84,192.26
+low,Drum kit,180.58,189.08
+low,Drum kit,191.86,192.28
 low,Drum kit,193.44,195.46
 low,Drum kit,198.24,198.66
-low,Drum kit,201.42,253.08
+low,Drum kit,201.44,253.08
 low,Drum kit,259.22,259.24
 low,Drum kit,264.2,264.22
-low,Drum kit,265.86,267.12
-low,Drum kit,268.34,285.52
+low,Drum kit,265.86,267.14
+low,Drum kit,268.34,285.54
 low,Drum kit,288.78,307.96
 low,Drum kit,311.74,311.76
 low,Keyboard,42.18,44.6
@@ -2235,84 +2007,82 @@ low,Guitar,160.78,266.08
 low,Guitar,285.56,315.0
 low,Intro or outro,0.0,13.14
 low,Intro or outro,309.9,322.12
-snake,Electronic drums,23.1,23.28
+snake,Electronic drums,23.08,23.28
 snake,Electronic drums,31.0,31.02
-snake,Electronic drums,32.46,38.72
+snake,Electronic drums,32.44,38.72
 snake,Electronic drums,40.14,46.4
 snake,Electronic drums,47.82,54.08
 snake,Electronic drums,57.42,57.44
 snake,Electronic drums,61.74,61.76
-snake,Electronic drums,63.18,63.2
+snake,Electronic drums,63.16,63.18
 snake,Electronic drums,65.06,65.08
-snake,Electronic drums,66.96,69.36
+snake,Electronic drums,66.96,69.34
 snake,Electronic drums,70.74,72.66
 snake,Electronic drums,73.82,74.54
-snake,Electronic drums,76.18,76.92
+snake,Electronic drums,76.18,76.9
 snake,Electronic drums,78.3,78.32
 snake,Electronic drums,80.2,80.22
 snake,Electronic drums,81.38,84.46
 snake,Electronic drums,85.86,85.88
-snake,Electronic drums,87.76,92.0
-snake,Electronic drums,95.66,95.68
+snake,Electronic drums,87.74,91.98
 snake,Electronic drums,97.04,103.74
-snake,Electronic drums,108.12,108.14
+snake,Electronic drums,108.1,108.12
 snake,Electronic drums,110.42,110.44
 snake,Electronic drums,121.52,121.54
-snake,Electronic drums,122.9,123.84
+snake,Electronic drums,122.88,123.84
 snake,Electronic drums,125.2,128.92
-snake,Electronic drums,130.3,138.64
+snake,Electronic drums,130.28,138.64
 snake,Electronic drums,143.0,143.02
 snake,Electronic drums,151.12,151.14
 snake,Electronic drums,152.5,152.52
-snake,Electronic drums,154.84,156.26
-snake,Electronic drums,157.4,158.6
+snake,Electronic drums,154.82,156.26
+snake,Electronic drums,157.4,158.58
 snake,Electronic drums,159.96,159.98
 snake,Electronic drums,162.3,163.72
-snake,Electronic drums,165.56,166.06
+snake,Electronic drums,165.56,166.04
 snake,Electronic drums,167.42,167.44
-snake,Electronic drums,169.76,171.18
-snake,Electronic drums,173.48,173.5
+snake,Electronic drums,169.76,171.16
+snake,Electronic drums,173.46,173.48
 snake,Electronic drums,174.86,174.88
 snake,Electronic drums,177.18,178.6
 snake,Electronic drums,180.64,180.66
 snake,Electronic drums,189.64,190.58
 snake,Electronic drums,191.94,193.34
-snake,Electronic drums,194.94,195.66
-snake,Electronic drums,206.72,206.74
+snake,Electronic drums,194.94,195.64
 snake,Electronic drums,208.1,217.84
-snake,Electronic drums,219.2,219.22
+snake,Electronic drums,219.18,219.2
 snake,Electronic drums,221.52,221.54
-snake,Electronic drums,222.92,222.94
+snake,Electronic drums,222.9,222.92
 snake,Electronic drums,225.24,225.26
 snake,Electronic drums,226.64,226.66
-snake,Electronic drums,227.8,231.66
+snake,Electronic drums,227.8,231.64
 snake,Electronic drums,233.38,237.12
-snake,Electronic drums,238.74,238.76
+snake,Electronic drums,238.72,238.74
 snake,Electronic drums,247.56,247.7
 snake,Electronic drums,254.94,255.66
-snake,Electronic drums,262.3,267.36
+snake,Electronic drums,262.54,267.36
 snake,Electronic drums,268.48,268.5
 snake,Electronic drums,269.64,277.02
 snake,Electronic drums,278.38,279.32
 snake,Electronic drums,280.46,284.4
 snake,Electronic drums,285.76,285.78
-snake,Electronic drums,291.78,291.8
-snake,Electronic drums,293.16,293.18
+snake,Electronic drums,291.76,291.78
+snake,Electronic drums,293.14,293.16
 snake,Electronic drums,295.22,295.48
 snake,Electronic drums,296.84,296.86
-snake,Electronic drums,299.16,299.18
+snake,Electronic drums,299.14,299.16
 snake,Electronic drums,300.3,302.86
-snake,Electronic drums,303.88,304.26
+snake,Electronic drums,303.88,304.24
 snake,Electronic drums,306.54,306.56
-snake,Electronic drums,307.7,315.34
+snake,Electronic drums,307.68,315.32
 snake,Electronic drums,321.32,321.34
 snake,Electronic drums,322.7,322.72
 snake,Electronic drums,325.02,325.04
-snake,Electronic drums,326.42,328.76
-snake,Electronic drums,330.14,330.16
-snake,Electronic drums,332.22,332.48
+snake,Electronic drums,326.4,328.74
+snake,Electronic drums,330.12,330.14
+snake,Electronic drums,332.22,332.46
 snake,Electronic drums,333.84,333.86
-snake,Electronic drums,335.0,336.18
+snake,Electronic drums,335.0,335.94
 snake,Electronic drums,353.74,360.04
 snake,Electronic effects,0.78,1.36
 snake,Electronic effects,3.92,5.22
@@ -2335,98 +2105,63 @@ snake,Electronic effects,345.9,345.92
 snake,Electronic effects,352.04,352.06
 snake,Drum kit,2.06,2.08
 snake,Drum kit,3.5,3.52
-snake,Drum kit,5.4,5.9
-snake,Drum kit,7.08,7.86
-snake,Drum kit,9.3,9.8
+snake,Drum kit,5.42,5.9
+snake,Drum kit,7.1,7.86
+snake,Drum kit,9.32,9.8
 snake,Drum kit,11.0,13.66
-snake,Drum kit,14.82,15.6
-snake,Drum kit,17.02,21.4
+snake,Drum kit,14.84,15.6
+snake,Drum kit,17.04,21.4
 snake,Drum kit,23.08,27.42
-snake,Drum kit,29.08,57.42
-snake,Drum kit,61.72,80.2
-snake,Drum kit,81.36,159.98
+snake,Drum kit,29.08,57.44
+snake,Drum kit,61.74,80.22
+snake,Drum kit,81.38,92.9
+snake,Drum kit,96.56,159.98
 snake,Drum kit,161.12,171.16
 snake,Drum kit,172.54,182.02
 snake,Drum kit,185.02,185.5
 snake,Drum kit,188.92,203.4
-snake,Drum kit,206.7,252.18
-snake,Drum kit,253.54,259.54
-snake,Drum kit,260.82,260.84
-snake,Drum kit,262.28,336.18
-snake,Drum kit,353.72,360.18
+snake,Drum kit,207.62,252.18
+snake,Drum kit,254.94,259.54
+snake,Drum kit,262.76,335.94
+snake,Drum kit,353.74,360.18
 snake,Drum kit,361.22,361.24
 snake,Keyboard,50.78,51.74
+snake,Keyboard,54.42,61.78
 snake,Keyboard,94.12,94.28
 snake,Keyboard,106.9,108.08
 snake,Keyboard,109.08,109.34
 snake,Keyboard,110.54,110.76
+snake,Keyboard,121.08,121.46
 snake,Keyboard,252.86,260.96
+snake,Keyboard,320.22,321.14
 snake,Keyboard,346.04,347.3
-snake,Female vocals,5.48,5.92
-snake,Female vocals,28.66,43.02
-snake,Female vocals,44.4,44.44
-snake,Female vocals,46.0,46.76
-snake,Female vocals,49.0,49.54
-snake,Female vocals,52.64,86.36
-snake,Female vocals,87.78,121.46
-snake,Female vocals,123.06,123.24
-snake,Female vocals,126.2,128.94
-snake,Female vocals,129.94,130.78
-snake,Female vocals,137.52,137.76
-snake,Female vocals,146.98,217.02
-snake,Female vocals,226.86,227.88
-snake,Female vocals,237.98,280.62
-snake,Female vocals,281.88,301.02
-snake,Female vocals,304.48,304.78
-snake,Female vocals,307.98,347.82
-snake,Female vocals,349.96,358.36
-snake,Female vocals,359.44,359.84
-snake,Backing vocals,5.58,5.86
-snake,Backing vocals,29.38,30.9
-snake,Backing vocals,38.8,39.18
-snake,Backing vocals,52.64,54.38
-snake,Backing vocals,62.86,63.5
-snake,Backing vocals,69.02,69.4
-snake,Backing vocals,70.96,74.26
-snake,Backing vocals,75.86,77.02
+snake,Female vocals,31.0,42.0
+snake,Female vocals,52.64,54.42
+snake,Female vocals,61.78,86.24
+snake,Female vocals,88.02,121.08
+snake,Female vocals,165.08,183.46
+snake,Female vocals,187.2,216.34
+snake,Female vocals,247.44,253.02
+snake,Female vocals,254.9,260.4
+snake,Female vocals,265.46,267.78
+snake,Female vocals,269.58,275.18
+snake,Female vocals,318.52,320.22
+snake,Female vocals,321.76,342.22
+snake,Female vocals,343.22,347.82
+snake,Female vocals,349.96,353.78
+snake,Male vocals,150.0,165.08
+snake,Male vocals,183.46,187.2
+snake,Male vocals,253.02,254.9
+snake,Male vocals,260.4,262.54
+snake,Male vocals,267.78,269.58
+snake,Male vocals,275.18,277.3
+snake,Backing vocals,76.0,77.02
 snake,Backing vocals,81.28,82.26
 snake,Backing vocals,83.28,84.42
-snake,Backing vocals,87.78,94.8
-snake,Backing vocals,98.68,98.94
-snake,Backing vocals,101.26,101.5
-snake,Backing vocals,106.3,110.12
-snake,Backing vocals,111.88,112.1
-snake,Backing vocals,113.36,113.58
-snake,Backing vocals,115.64,121.36
-snake,Backing vocals,127.68,127.82
-snake,Backing vocals,149.86,165.12
-snake,Backing vocals,173.28,173.42
-snake,Backing vocals,178.3,178.68
+snake,Backing vocals,89.24,91.9
 snake,Backing vocals,180.2,180.44
 snake,Backing vocals,182.06,182.78
-snake,Backing vocals,183.82,198.54
-snake,Backing vocals,200.0,207.06
-snake,Backing vocals,208.74,209.68
-snake,Backing vocals,211.7,212.02
-snake,Backing vocals,216.12,216.16
-snake,Backing vocals,240.22,240.74
-snake,Backing vocals,242.08,244.82
-snake,Backing vocals,247.8,247.9
-snake,Backing vocals,249.96,255.06
-snake,Backing vocals,258.5,273.0
-snake,Backing vocals,274.2,277.78
-snake,Backing vocals,290.34,292.68
-snake,Backing vocals,294.26,299.18
-snake,Backing vocals,308.3,310.82
-snake,Backing vocals,313.94,314.16
-snake,Backing vocals,316.56,316.72
-snake,Backing vocals,318.54,322.36
-snake,Backing vocals,323.68,328.44
-snake,Backing vocals,330.66,330.86
-snake,Backing vocals,331.98,339.24
-snake,Backing vocals,340.9,341.88
-snake,Backing vocals,350.7,353.72
-snake,Backing vocals,356.86,357.48
+snake,Backing vocals,325.86,328.44
 snake,Bass guitar,0.14,92.5
 snake,Bass guitar,95.66,182.04
 snake,Bass guitar,189.6,203.56
@@ -2435,128 +2170,117 @@ snake,Bass guitar,254.92,255.92
 snake,Bass guitar,262.24,347.92
 snake,Bass guitar,350.32,350.52
 snake,Bass guitar,353.62,361.28
-snake,Guitar,1.22,2.96
-snake,Guitar,10.12,33.22
-snake,Guitar,43.06,48.62
+snake,Guitar,0.06,31.0
+snake,Guitar,41.92,49.68
 snake,Guitar,57.12,61.72
-snake,Guitar,84.18,88.96
-snake,Guitar,90.94,91.02
-snake,Guitar,97.34,100.22
-snake,Guitar,104.58,108.04
-snake,Guitar,118.98,120.32
-snake,Guitar,121.64,137.42
-snake,Guitar,139.06,166.5
-snake,Guitar,168.14,169.62
-snake,Guitar,171.42,172.6
-snake,Guitar,180.92,203.5
-snake,Guitar,206.82,234.9
-snake,Guitar,236.28,237.78
-snake,Guitar,239.84,245.04
-snake,Guitar,262.52,293.82
-snake,Guitar,297.38,308.64
-snake,Guitar,314.2,337.22
-snake,Guitar,338.6,340.44
-snake,Guitar,342.4,342.58
-snake,Guitar,344.22,350.04
-snake,Guitar,353.92,354.42
-snake,Guitar,355.42,361.24
+snake,Guitar,86.02,88.9
+snake,Guitar,97.34,100.24
+snake,Guitar,103.26,103.34
+snake,Guitar,104.58,108.5
+snake,Guitar,112.08,112.24
+snake,Guitar,118.98,120.56
+snake,Guitar,121.64,165.08
+snake,Guitar,180.92,203.44
+snake,Guitar,207.48,247.48
+snake,Guitar,262.52,318.64
+snake,Guitar,320.04,335.98
+snake,Guitar,344.22,350.0
+snake,Guitar,353.9,361.24
 snake,Intro or outro,0.0,16.92
 snake,Intro or outro,352.6,362.4
-deep,Electronic drums,29.36,29.38
-deep,Electronic drums,30.74,30.76
+deep,Electronic drums,29.34,29.36
+deep,Electronic drums,30.72,30.74
 deep,Electronic drums,51.18,51.2
-deep,Electronic drums,52.56,52.58
-deep,Electronic drums,54.38,54.4
+deep,Electronic drums,52.54,52.56
+deep,Electronic drums,54.36,54.38
 deep,Electronic drums,58.46,58.48
 deep,Electronic drums,59.82,61.66
-deep,Electronic drums,65.74,65.76
-deep,Electronic drums,67.1,67.12
+deep,Electronic drums,65.72,65.74
+deep,Electronic drums,67.08,67.1
 deep,Electronic drums,68.92,68.94
-deep,Electronic drums,73.0,73.02
-deep,Electronic drums,80.26,80.28
+deep,Electronic drums,72.98,73.0
+deep,Electronic drums,80.24,80.26
 deep,Electronic drums,81.62,81.64
 deep,Electronic drums,83.44,83.46
 deep,Electronic drums,85.48,86.18
-deep,Electronic drums,87.54,87.56
-deep,Electronic drums,88.9,90.72
-deep,Electronic drums,92.76,94.82
+deep,Electronic drums,87.52,87.54
+deep,Electronic drums,88.88,90.72
+deep,Electronic drums,92.74,94.8
 deep,Electronic drums,96.16,96.18
-deep,Electronic drums,97.98,98.0
+deep,Electronic drums,97.96,97.98
 deep,Electronic drums,100.02,100.72
 deep,Electronic drums,102.06,102.08
 deep,Electronic drums,103.42,105.26
 deep,Electronic drums,107.28,107.3
 deep,Electronic drums,109.32,109.34
 deep,Electronic drums,110.68,110.7
-deep,Electronic drums,114.54,115.24
-deep,Electronic drums,116.58,116.6
+deep,Electronic drums,114.52,115.24
+deep,Electronic drums,116.56,116.58
 deep,Electronic drums,117.94,117.96
-deep,Electronic drums,122.48,122.5
-deep,Electronic drums,123.84,123.86
-deep,Electronic drums,125.2,125.22
-deep,Electronic drums,129.04,130.44
-deep,Electronic drums,134.26,134.28
+deep,Electronic drums,122.46,122.48
+deep,Electronic drums,123.82,123.84
+deep,Electronic drums,125.18,125.2
+deep,Electronic drums,129.04,130.42
+deep,Electronic drums,134.24,134.26
 deep,Electronic drums,136.28,136.98
 deep,Electronic drums,138.1,138.34
 deep,Electronic drums,139.68,139.92
 deep,Electronic drums,144.2,144.22
 deep,Electronic drums,145.54,145.56
 deep,Electronic drums,152.56,152.58
-deep,Electronic drums,160.0,160.02
+deep,Electronic drums,159.98,160.0
 deep,Electronic drums,161.36,161.38
 deep,Electronic drums,163.16,163.18
-deep,Electronic drums,165.2,165.9
+deep,Electronic drums,165.18,165.88
 deep,Electronic drums,167.22,167.24
-deep,Electronic drums,168.58,168.6
+deep,Electronic drums,168.56,168.58
 deep,Electronic drums,170.38,170.4
-deep,Electronic drums,172.42,175.82
+deep,Electronic drums,172.4,175.82
 deep,Electronic drums,177.6,177.62
 deep,Electronic drums,179.62,180.32
-deep,Electronic drums,181.66,181.68
-deep,Electronic drums,183.0,184.84
+deep,Electronic drums,181.64,181.66
+deep,Electronic drums,183.0,184.82
 deep,Electronic drums,188.86,188.88
-deep,Electronic drums,190.22,190.24
-deep,Electronic drums,192.02,192.04
+deep,Electronic drums,190.2,190.22
+deep,Electronic drums,192.0,192.02
 deep,Electronic drums,194.06,194.74
 deep,Electronic drums,196.08,196.1
-deep,Electronic drums,197.44,197.46
-deep,Electronic drums,199.24,199.26
-deep,Electronic drums,201.26,203.3
-deep,Electronic drums,204.64,204.66
-deep,Electronic drums,206.44,206.46
-deep,Electronic drums,208.46,209.16
+deep,Electronic drums,197.42,197.44
+deep,Electronic drums,199.22,199.24
+deep,Electronic drums,201.24,203.3
+deep,Electronic drums,204.62,204.64
+deep,Electronic drums,206.42,206.44
+deep,Electronic drums,208.46,209.14
 deep,Electronic drums,210.48,210.5
 deep,Electronic drums,211.84,211.86
-deep,Electronic drums,213.64,213.66
-deep,Electronic drums,215.66,216.36
+deep,Electronic drums,213.62,213.64
+deep,Electronic drums,215.66,216.34
 deep,Electronic drums,217.7,217.72
 deep,Electronic drums,219.04,219.06
 deep,Electronic drums,220.84,220.86
 deep,Electronic drums,222.88,223.56
-deep,Electronic drums,224.9,224.92
+deep,Electronic drums,224.88,224.9
 deep,Electronic drums,226.24,226.26
 deep,Electronic drums,228.04,228.06
-deep,Electronic drums,230.08,230.76
+deep,Electronic drums,230.06,230.76
 deep,Electronic drums,232.1,232.12
 deep,Electronic drums,235.24,235.26
 deep,Electronic drums,239.06,239.08
 deep,Electronic drums,246.46,246.48
 deep,Electronic drums,247.8,247.92
-deep,Electronic drums,249.6,249.62
-deep,Electronic drums,251.62,252.3
-deep,Electronic drums,253.64,253.66
-deep,Electronic drums,254.98,255.0
+deep,Electronic drums,249.58,249.6
+deep,Electronic drums,251.6,252.3
+deep,Electronic drums,253.62,253.64
+deep,Electronic drums,254.96,254.98
 deep,Electronic drums,256.76,256.78
-deep,Electronic drums,258.78,259.48
-deep,Electronic drums,260.8,260.82
-deep,Electronic effects,4.34,4.98
-deep,Electronic effects,6.08,7.0
+deep,Electronic drums,258.78,259.46
+deep,Electronic drums,260.78,260.8
+deep,Electronic effects,4.34,7.0
 deep,Electronic effects,58.44,58.46
 deep,Electronic effects,175.0,175.02
 deep,Electronic effects,177.0,177.02
 deep,Electronic effects,178.62,178.64
 deep,Electronic effects,231.08,231.44
-deep,Electronic effects,262.6,263.08
 deep,Drum kit,0.06,1.04
 deep,Drum kit,2.84,2.86
 deep,Drum kit,4.68,5.16
@@ -2578,108 +2302,80 @@ deep,Drum kit,44.8,44.82
 deep,Drum kit,46.62,46.64
 deep,Drum kit,48.44,48.46
 deep,Drum kit,50.26,54.38
-deep,Drum kit,55.72,61.64
+deep,Drum kit,55.72,61.66
 deep,Drum kit,63.0,67.1
 deep,Drum kit,68.44,68.9
 deep,Drum kit,70.26,70.28
 deep,Drum kit,72.08,73.92
 deep,Drum kit,75.7,75.72
-deep,Drum kit,79.34,81.62
-deep,Drum kit,82.98,83.44
+deep,Drum kit,79.34,81.64
+deep,Drum kit,82.98,83.46
 deep,Drum kit,84.8,90.72
-deep,Drum kit,92.06,96.16
+deep,Drum kit,92.06,96.18
 deep,Drum kit,97.52,97.98
-deep,Drum kit,99.32,110.68
+deep,Drum kit,99.32,110.7
 deep,Drum kit,112.04,112.06
 deep,Drum kit,113.84,119.3
 deep,Drum kit,121.1,132.7
 deep,Drum kit,133.78,134.26
-deep,Drum kit,135.6,139.9
-deep,Drum kit,141.02,141.52
+deep,Drum kit,135.6,139.92
+deep,Drum kit,141.02,141.5
 deep,Drum kit,142.84,142.86
-deep,Drum kit,144.18,148.72
+deep,Drum kit,144.2,148.72
 deep,Drum kit,150.06,150.08
 deep,Drum kit,151.88,154.16
 deep,Drum kit,155.48,155.5
-deep,Drum kit,158.42,161.36
-deep,Drum kit,162.68,163.16
+deep,Drum kit,158.42,161.38
+deep,Drum kit,162.68,163.18
 deep,Drum kit,164.5,168.58
-deep,Drum kit,169.92,170.38
-deep,Drum kit,171.72,177.6
+deep,Drum kit,169.94,170.4
+deep,Drum kit,171.72,177.62
 deep,Drum kit,178.72,184.82
-deep,Drum kit,188.28,219.04
-deep,Drum kit,220.38,220.84
-deep,Drum kit,222.18,228.04
-deep,Drum kit,229.38,235.24
+deep,Drum kit,188.28,219.06
+deep,Drum kit,220.38,220.86
+deep,Drum kit,222.18,228.06
+deep,Drum kit,229.38,235.26
 deep,Drum kit,236.58,242.44
 deep,Drum kit,243.76,245.14
-deep,Drum kit,246.44,247.82
+deep,Drum kit,246.46,247.82
 deep,Drum kit,249.14,249.6
-deep,Drum kit,250.94,256.76
+deep,Drum kit,250.94,256.78
 deep,Drum kit,258.1,260.8
-deep,Keyboard,0.98,4.1
-deep,Keyboard,5.14,5.86
+deep,Keyboard,28.0,29.72
+deep,Keyboard,80.64,81.58
+deep,Keyboard,95.04,95.6
+deep,Keyboard,158.74,174.26
 deep,Keyboard,178.88,178.94
-deep,Keyboard,231.64,245.16
-deep,Keyboard,259.02,259.84
-deep,Keyboard,260.92,262.3
-deep,Keyboard,263.54,264.52
-deep,Female vocals,0.16,1.7
-deep,Female vocals,3.8,7.02
-deep,Female vocals,27.98,56.78
-deep,Female vocals,58.28,64.14
-deep,Female vocals,65.24,71.14
-deep,Female vocals,72.82,77.88
-deep,Female vocals,79.76,92.26
-deep,Female vocals,94.3,143.28
-deep,Female vocals,145.04,150.72
-deep,Female vocals,152.64,192.38
-deep,Female vocals,203.44,203.46
-deep,Female vocals,207.48,207.52
-deep,Female vocals,210.68,211.88
-deep,Female vocals,215.78,222.98
-deep,Female vocals,224.4,227.4
-deep,Female vocals,237.44,241.5
-deep,Female vocals,242.72,259.58
-deep,Backing vocals,0.54,1.02
-deep,Backing vocals,28.66,29.52
-deep,Backing vocals,41.88,42.4
-deep,Backing vocals,44.84,45.56
-deep,Backing vocals,55.46,56.38
+deep,Keyboard,188.94,189.48
+deep,Keyboard,237.44,245.16
+deep,Keyboard,247.32,259.84
+deep,Keyboard,260.84,267.2
+deep,Female vocals,29.72,56.38
+deep,Female vocals,58.54,63.66
+deep,Female vocals,65.24,70.76
+deep,Female vocals,72.82,77.48
+deep,Female vocals,129.94,142.9
+deep,Female vocals,145.04,150.2
+deep,Female vocals,152.64,158.74
+deep,Female vocals,174.26,185.18
+deep,Female vocals,217.68,220.16
+deep,Female vocals,224.4,227.12
+deep,Female vocals,237.44,241.26
+deep,Female vocals,242.72,247.32
+deep,Male vocals,79.76,80.64
+deep,Male vocals,81.66,84.94
+deep,Male vocals,87.04,92.12
+deep,Male vocals,94.3,95.04
+deep,Male vocals,96.26,99.64
+deep,Male vocals,101.66,129.94
+deep,Male vocals,185.18,188.94
+deep,Male vocals,215.78,217.68
 deep,Backing vocals,59.38,60.62
-deep,Backing vocals,62.92,63.9
-deep,Backing vocals,68.9,70.7
+deep,Backing vocals,62.92,63.66
 deep,Backing vocals,73.84,76.74
-deep,Backing vocals,79.8,81.08
-deep,Backing vocals,95.02,95.48
-deep,Backing vocals,106.38,109.08
-deep,Backing vocals,112.58,113.52
-deep,Backing vocals,118.64,118.78
-deep,Backing vocals,120.0,120.22
-deep,Backing vocals,121.3,122.04
-deep,Backing vocals,123.62,123.9
-deep,Backing vocals,129.28,129.66
-deep,Backing vocals,134.54,134.74
-deep,Backing vocals,138.44,138.82
-deep,Backing vocals,146.68,146.92
-deep,Backing vocals,150.2,150.28
 deep,Backing vocals,153.62,154.26
-deep,Backing vocals,156.12,159.94
-deep,Backing vocals,161.04,161.32
-deep,Backing vocals,165.08,168.22
-deep,Backing vocals,170.48,171.94
-deep,Backing vocals,173.04,173.68
-deep,Backing vocals,176.02,176.16
-deep,Backing vocals,179.54,179.84
-deep,Backing vocals,186.42,186.7
-deep,Backing vocals,189.16,189.42
-deep,Backing vocals,210.92,211.36
-deep,Backing vocals,217.12,218.46
-deep,Backing vocals,219.92,220.14
+deep,Backing vocals,156.12,158.52
 deep,Backing vocals,237.96,239.4
-deep,Backing vocals,251.98,252.68
-deep,Backing vocals,255.42,255.72
-deep,Backing vocals,257.34,257.58
 deep,Bass guitar,0.06,24.72
 deep,Bass guitar,28.36,34.36
 deep,Bass guitar,36.58,39.38
@@ -2689,57 +2385,48 @@ deep,Bass guitar,65.76,71.64
 deep,Bass guitar,73.06,185.32
 deep,Bass guitar,188.88,238.0
 deep,Bass guitar,246.5,264.4
-deep,Guitar,11.08,16.38
-deep,Guitar,23.72,28.04
-deep,Guitar,56.16,58.48
-deep,Guitar,64.24,67.52
-deep,Guitar,72.0,73.02
-deep,Guitar,76.56,109.78
-deep,Guitar,111.48,111.56
-deep,Guitar,120.42,120.68
-deep,Guitar,143.24,145.96
+deep,Guitar,0.16,28.04
+deep,Guitar,56.14,58.5
+deep,Guitar,63.38,67.14
+deep,Guitar,70.66,73.02
+deep,Guitar,76.56,106.64
+deep,Guitar,143.24,146.92
 deep,Guitar,150.46,152.84
-deep,Guitar,156.18,168.9
-deep,Guitar,173.84,174.4
-deep,Guitar,181.44,181.5
-deep,Guitar,192.2,203.02
-deep,Guitar,208.24,210.54
-deep,Guitar,211.98,231.06
-deep,Guitar,241.16,242.8
-deep,Guitar,245.0,245.3
-deep,Guitar,251.94,253.66
-deep,Guitar,255.24,256.72
-deep,Guitar,257.98,260.84
+deep,Guitar,156.26,160.2
+deep,Guitar,187.84,217.6
+deep,Guitar,222.94,242.8
+deep,Guitar,252.0,253.66
+deep,Guitar,258.18,260.8
 deep,Intro or outro,0.0,15.44
 deep,Intro or outro,258.48,267.2
-hotbox,Electronic drums,27.86,27.88
+hotbox,Electronic drums,27.84,27.86
 hotbox,Electronic drums,29.14,30.9
-hotbox,Electronic drums,32.84,34.8
+hotbox,Electronic drums,32.82,34.8
 hotbox,Electronic drums,36.08,37.84
-hotbox,Electronic drums,39.78,41.74
-hotbox,Electronic drums,43.02,44.78
-hotbox,Electronic drums,46.7,48.68
-hotbox,Electronic drums,49.96,51.7
-hotbox,Electronic drums,53.62,55.6
+hotbox,Electronic drums,39.76,41.74
+hotbox,Electronic drums,43.02,44.76
+hotbox,Electronic drums,46.7,48.66
+hotbox,Electronic drums,49.94,51.7
+hotbox,Electronic drums,53.62,55.58
 hotbox,Electronic drums,56.86,58.62
 hotbox,Electronic drums,60.54,62.5
-hotbox,Electronic drums,63.78,65.52
+hotbox,Electronic drums,63.76,65.5
 hotbox,Electronic drums,69.38,69.4
 hotbox,Electronic drums,70.86,72.38
-hotbox,Electronic drums,74.3,76.24
+hotbox,Electronic drums,74.28,76.24
 hotbox,Electronic drums,77.72,80.1
-hotbox,Electronic drums,81.14,83.1
-hotbox,Electronic drums,84.58,86.08
-hotbox,Electronic drums,88.0,89.94
-hotbox,Electronic drums,91.42,92.94
-hotbox,Electronic drums,96.76,96.78
-hotbox,Electronic drums,98.04,99.76
-hotbox,Electronic drums,101.66,103.6
-hotbox,Electronic drums,104.86,106.58
-hotbox,Electronic drums,108.48,110.4
+hotbox,Electronic drums,81.14,83.08
+hotbox,Electronic drums,84.56,86.08
+hotbox,Electronic drums,87.98,89.94
+hotbox,Electronic drums,91.42,92.92
+hotbox,Electronic drums,96.74,96.76
+hotbox,Electronic drums,98.02,99.76
+hotbox,Electronic drums,101.66,103.58
+hotbox,Electronic drums,104.84,106.56
+hotbox,Electronic drums,108.46,110.4
 hotbox,Electronic drums,111.66,113.38
-hotbox,Electronic drums,115.28,117.2
-hotbox,Electronic drums,118.46,120.16
+hotbox,Electronic drums,115.26,117.2
+hotbox,Electronic drums,118.44,120.16
 hotbox,Electronic drums,122.06,123.98
 hotbox,Electronic drums,125.22,126.94
 hotbox,Electronic drums,128.82,130.74
@@ -2749,21 +2436,21 @@ hotbox,Electronic drums,137.46,137.48
 hotbox,Electronic drums,138.94,140.44
 hotbox,Electronic drums,142.32,144.22
 hotbox,Electronic drums,145.68,148.0
-hotbox,Electronic drums,149.04,150.32
+hotbox,Electronic drums,149.04,150.3
 hotbox,Electronic drums,169.64,171.38
 hotbox,Electronic drums,178.4,178.42
-hotbox,Electronic drums,179.68,181.4
+hotbox,Electronic drums,179.68,181.38
 hotbox,Electronic drums,183.28,185.2
-hotbox,Electronic drums,186.46,188.16
+hotbox,Electronic drums,186.44,188.16
 hotbox,Electronic drums,190.04,191.96
-hotbox,Electronic drums,193.2,194.92
+hotbox,Electronic drums,193.2,194.9
 hotbox,Electronic drums,196.78,198.7
 hotbox,Electronic drums,199.94,205.4
 hotbox,Electronic drums,206.86,208.34
 hotbox,Electronic drums,210.2,212.1
 hotbox,Electronic drums,213.54,215.86
 hotbox,Electronic drums,216.88,218.78
-hotbox,Electronic drums,220.02,221.7
+hotbox,Electronic drums,220.0,221.68
 hotbox,Electronic drums,223.54,225.44
 hotbox,Electronic drums,226.66,229.78
 hotbox,Electronic drums,231.0,232.06
@@ -2772,13 +2459,11 @@ hotbox,Electronic drums,236.88,237.52
 hotbox,Electronic drums,240.02,240.66
 hotbox,Electronic drums,241.72,241.74
 hotbox,Electronic drums,244.0,244.02
-hotbox,Electronic drums,245.26,245.28
+hotbox,Electronic drums,245.24,245.26
 hotbox,Electronic effects,0.06,0.08
-hotbox,Electronic effects,10.94,11.14
 hotbox,Electronic effects,111.98,112.0
 hotbox,Electronic effects,178.66,178.68
 hotbox,Electronic effects,204.86,204.88
-hotbox,Electronic effects,236.58,236.96
 hotbox,Electronic effects,243.22,243.24
 hotbox,Drum kit,0.96,1.62
 hotbox,Drum kit,2.68,5.08
@@ -2789,28 +2474,28 @@ hotbox,Drum kit,18.3,18.32
 hotbox,Drum kit,19.58,20.04
 hotbox,Drum kit,21.76,22.22
 hotbox,Drum kit,23.5,25.68
-hotbox,Drum kit,26.96,30.88
-hotbox,Drum kit,32.18,37.82
+hotbox,Drum kit,26.96,30.9
+hotbox,Drum kit,32.18,37.84
 hotbox,Drum kit,39.12,44.76
-hotbox,Drum kit,46.04,51.68
-hotbox,Drum kit,52.96,58.6
+hotbox,Drum kit,46.04,51.7
+hotbox,Drum kit,52.96,58.62
 hotbox,Drum kit,59.88,65.5
-hotbox,Drum kit,66.78,99.74
+hotbox,Drum kit,66.78,99.76
 hotbox,Drum kit,101.0,106.56
-hotbox,Drum kit,107.82,113.36
+hotbox,Drum kit,107.82,113.38
 hotbox,Drum kit,114.62,120.16
-hotbox,Drum kit,121.42,126.92
+hotbox,Drum kit,121.42,126.94
 hotbox,Drum kit,128.18,150.72
 hotbox,Drum kit,151.76,155.24
-hotbox,Drum kit,156.5,162.12
+hotbox,Drum kit,156.52,162.12
 hotbox,Drum kit,163.4,166.22
 hotbox,Drum kit,167.28,167.3
 hotbox,Drum kit,168.98,172.44
 hotbox,Drum kit,174.14,174.16
-hotbox,Drum kit,178.38,181.38
-hotbox,Drum kit,182.64,188.14
+hotbox,Drum kit,178.4,181.38
+hotbox,Drum kit,182.64,188.16
 hotbox,Drum kit,189.4,221.68
-hotbox,Drum kit,222.92,235.0
+hotbox,Drum kit,222.92,235.02
 hotbox,Drum kit,236.24,241.7
 hotbox,Drum kit,242.94,245.26
 hotbox,Drum kit,246.32,246.34
@@ -2819,69 +2504,59 @@ hotbox,Drum kit,251.5,251.52
 hotbox,Drum kit,253.26,255.06
 hotbox,Drum kit,256.82,256.84
 hotbox,Drum kit,258.18,258.64
-hotbox,Keyboard,11.26,13.92
+hotbox,Keyboard,10.94,18.78
+hotbox,Keyboard,20.88,25.7
+hotbox,Keyboard,28.04,32.64
+hotbox,Keyboard,34.82,39.6
+hotbox,Keyboard,93.6,93.98
 hotbox,Keyboard,118.98,130.22
-hotbox,Keyboard,135.42,135.52
-hotbox,Keyboard,150.92,155.86
-hotbox,Keyboard,157.76,161.26
+hotbox,Keyboard,135.18,137.28
+hotbox,Keyboard,150.84,155.9
+hotbox,Keyboard,157.56,161.54
 hotbox,Keyboard,166.4,167.68
 hotbox,Keyboard,173.24,174.62
-hotbox,Keyboard,233.74,234.92
-hotbox,Keyboard,237.8,238.26
+hotbox,Keyboard,233.62,238.26
 hotbox,Keyboard,240.44,240.5
 hotbox,Keyboard,242.0,242.78
 hotbox,Keyboard,244.4,268.04
-hotbox,Female vocals,13.94,18.78
-hotbox,Female vocals,20.08,39.6
-hotbox,Female vocals,41.22,67.18
-hotbox,Female vocals,68.4,87.34
-hotbox,Female vocals,88.72,93.98
-hotbox,Female vocals,97.8,98.0
-hotbox,Female vocals,104.58,104.84
-hotbox,Female vocals,109.06,152.4
-hotbox,Female vocals,154.74,156.78
-hotbox,Female vocals,158.18,159.94
-hotbox,Female vocals,161.66,163.58
+hotbox,Female vocals,41.22,67.04
+hotbox,Female vocals,71.02,72.68
+hotbox,Female vocals,74.38,75.66
+hotbox,Female vocals,77.4,82.94
+hotbox,Female vocals,84.7,86.62
+hotbox,Female vocals,91.22,93.6
+hotbox,Female vocals,123.76,135.18
+hotbox,Female vocals,139.06,140.8
+hotbox,Female vocals,142.48,143.78
+hotbox,Female vocals,145.48,152.26
+hotbox,Female vocals,154.74,156.26
+hotbox,Female vocals,158.18,159.52
+hotbox,Female vocals,161.66,163.06
 hotbox,Female vocals,165.06,166.22
 hotbox,Female vocals,168.5,169.82
-hotbox,Female vocals,171.96,173.26
-hotbox,Female vocals,174.88,182.0
-hotbox,Female vocals,203.0,218.78
-hotbox,Female vocals,238.38,243.36
-hotbox,Female vocals,245.46,251.1
-hotbox,Female vocals,252.36,256.06
-hotbox,Female vocals,260.76,262.76
-hotbox,Female vocals,266.0,266.7
-hotbox,Backing vocals,14.42,14.5
-hotbox,Backing vocals,17.1,17.26
-hotbox,Backing vocals,21.36,21.44
-hotbox,Backing vocals,45.08,45.34
-hotbox,Backing vocals,51.32,51.62
-hotbox,Backing vocals,56.52,58.76
-hotbox,Backing vocals,65.22,66.04
-hotbox,Backing vocals,68.44,71.64
-hotbox,Backing vocals,72.84,78.98
-hotbox,Backing vocals,81.72,85.76
-hotbox,Backing vocals,89.34,90.92
-hotbox,Backing vocals,113.16,113.62
-hotbox,Backing vocals,116.24,120.1
-hotbox,Backing vocals,122.28,122.58
-hotbox,Backing vocals,128.68,129.06
-hotbox,Backing vocals,132.48,132.78
-hotbox,Backing vocals,134.34,134.4
-hotbox,Backing vocals,137.42,137.62
-hotbox,Backing vocals,138.72,139.6
-hotbox,Backing vocals,140.86,143.74
-hotbox,Backing vocals,144.92,147.56
-hotbox,Backing vocals,149.8,150.02
-hotbox,Backing vocals,174.94,177.98
-hotbox,Backing vocals,205.02,207.52
-hotbox,Backing vocals,208.74,214.4
-hotbox,Backing vocals,215.48,215.68
-hotbox,Backing vocals,216.7,218.68
-hotbox,Backing vocals,252.76,252.98
-hotbox,Backing vocals,261.04,262.62
-hotbox,Backing vocals,266.0,266.64
+hotbox,Female vocals,171.96,173.06
+hotbox,Female vocals,206.98,208.64
+hotbox,Female vocals,210.26,211.9
+hotbox,Female vocals,213.7,215.38
+hotbox,Female vocals,217.04,218.7
+hotbox,Female vocals,238.38,242.32
+hotbox,Female vocals,261.06,262.6
+hotbox,Male vocals,68.4,71.02
+hotbox,Male vocals,72.68,74.38
+hotbox,Male vocals,75.66,77.4
+hotbox,Male vocals,82.94,84.7
+hotbox,Male vocals,89.24,91.22
+hotbox,Male vocals,109.06,123.76
+hotbox,Male vocals,137.28,139.06
+hotbox,Male vocals,140.8,142.48
+hotbox,Male vocals,143.78,145.48
+hotbox,Male vocals,174.88,179.44
+hotbox,Male vocals,205.0,206.98
+hotbox,Male vocals,208.64,210.26
+hotbox,Male vocals,211.9,213.7
+hotbox,Male vocals,215.38,217.04
+hotbox,Backing vocals,81.72,82.38
+hotbox,Backing vocals,211.28,211.9
 hotbox,Bass guitar,0.06,12.16
 hotbox,Bass guitar,13.92,67.22
 hotbox,Bass guitar,69.54,134.94
@@ -2891,20 +2566,16 @@ hotbox,Bass guitar,159.04,160.72
 hotbox,Bass guitar,162.74,175.08
 hotbox,Bass guitar,178.4,262.98
 hotbox,Bass guitar,267.6,269.2
-hotbox,Guitar,12.98,13.3
-hotbox,Guitar,15.16,15.9
-hotbox,Guitar,17.56,23.12
-hotbox,Guitar,25.58,41.52
-hotbox,Guitar,69.16,93.92
-hotbox,Guitar,95.18,98.6
-hotbox,Guitar,108.06,111.84
-hotbox,Guitar,134.34,150.86
-hotbox,Guitar,157.12,158.42
-hotbox,Guitar,169.72,172.48
-hotbox,Guitar,190.1,200.88
-hotbox,Guitar,202.38,225.96
-hotbox,Guitar,230.62,231.22
+hotbox,Guitar,0.0,10.98
+hotbox,Guitar,18.6,21.38
+hotbox,Guitar,25.58,28.0
+hotbox,Guitar,32.48,36.76
+hotbox,Guitar,38.5,41.36
+hotbox,Guitar,69.16,110.98
+hotbox,Guitar,134.34,150.3
+hotbox,Guitar,169.72,172.44
+hotbox,Guitar,178.38,233.54
 hotbox,Guitar,243.98,245.02
-hotbox,Guitar,258.78,259.72
+hotbox,Guitar,258.8,259.7
 hotbox,Intro or outro,0.0,14.64
 hotbox,Intro or outro,260.48,269.2

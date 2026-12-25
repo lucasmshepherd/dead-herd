@@ -9,6 +9,57 @@ const handoffs: Record<
   string,
   { seven: number[]; bassist: number[]; samples: number[] }
 > = {
+  bite: {
+    seven: [
+      13, 54, 82, 93.02, 98.6, 111.6, 118.4, 150, 164, 171, 180, 200, 236, 243,
+      255, 283, 294.5, 300.8, 305.46, 310.76,
+    ],
+    bassist: [],
+    samples: [1, 96, 110, 122.3, 166.4, 175, 191.6, 290, 297],
+  },
+  floor: {
+    seven: [
+      13.4, 20, 52, 80, 95.9, 98.2, 101.64, 108, 115.2, 122, 155, 178.8, 195,
+      242, 246.46, 250, 253.4, 261.3, 269, 275.6, 295, 303, 311.6, 318.5,
+    ],
+    bassist: [],
+    samples: [8, 26, 48.5, 106, 238.6, 242.58, 246.9, 257, 264, 272, 307],
+  },
+  louder: {
+    seven: [],
+    bassist: [
+      10, 23, 36.5, 53, 73, 91.5, 104.8, 119.6, 122, 124.6, 127.6, 134, 137.4,
+      140.5, 143.6, 148, 160, 163.8, 185, 204, 209, 218, 224, 228, 234, 246,
+      279, 286, 292,
+    ],
+    samples: [5, 66, 95, 169, 212, 276, 281],
+  },
+  snake: {
+    seven: [
+      36, 53.3, 62.2, 68, 83, 99, 118, 166, 182, 188, 205, 249, 256, 267, 271,
+      319.6, 327, 344, 352.6,
+    ],
+    bassist: [153, 164.5, 185, 254, 261, 269, 276],
+    samples: [56.6, 60],
+  },
+  deep: {
+    seven: [
+      30, 49, 52, 60, 69, 75, 131, 146, 155, 176, 183, 219.54, 225, 238, 245,
+    ],
+    bassist: [80, 83, 89, 97, 105, 112, 129, 187, 216.5],
+    samples: [28.8, 81, 166, 249],
+  },
+  hotbox: {
+    seven: [
+      43, 60, 66, 71.67, 75, 78.5, 81.3, 85, 125, 132, 139.8, 143.4, 147, 151.8,
+      155, 162, 169, 207.5, 211, 214.4, 218, 240, 261.6,
+    ],
+    bassist: [
+      69, 70.4, 73, 76.3, 83.36, 90, 109.26, 112.5, 122, 138, 141, 144.6, 176,
+      206, 209, 212.5, 216,
+    ],
+    samples: [15, 22, 30, 37.7, 136, 247, 254],
+  },
   break: {
     seven: [19, 70, 229.5],
     bassist: [52, 79.9, 128.5, 228.2],
@@ -56,9 +107,9 @@ test.each(tracks)(
   ({ id, seconds, vocals }) => {
     const bytes = readFileSync(`public/audio/${id}.cues`);
     const frames = recording(Uint8Array.from(bytes).buffer, seconds, id);
+    expect(frames).toHaveLength(Math.round(seconds * fps));
     const checks = handoffs[id];
     if (checks) {
-      expect(frames).toHaveLength(Math.round(seconds * fps));
       for (const role of ["seven", "bassist"] as const) {
         for (const time of checks[role]) {
           const cue = sample(frames, time);
@@ -133,7 +184,33 @@ test.each(tracks)(
       });
     });
     expect(frames.some((f) => f.horns > 0.85)).toBe(true);
+    // A delayed low-frequency peak from a snare must not trigger
+    // a separate kick one frame after the same attack.
+    expect(frames.some((f, i) => f.snare && frames[i + 1]?.kick)).toBe(false);
+    const solos: Record<string, number[]> = {
+      floor: [166],
+      louder: [28],
+      snake: [4, 46, 130, 235, 242, 304],
+      deep: [5, 15, 58, 86, 151, 200, 234],
+      hotbox: [6, 100, 189, 224],
+    };
+    for (const t of solos[id] ?? []) {
+      const cue = sample(frames, t);
+      expect(cue.lead).toBeGreaterThan(0);
+      expect(cue).toMatchObject({ vocal: 0, backing: 0 });
+    }
+    if (id === "floor") {
+      expect(sample(frames, 167)).toMatchObject({ kitReady: 0, keyReach: 0 });
+      expect(sample(frames, 235.26).seven).toBeGreaterThan(0);
+    }
+    if (id === "louder")
+      expect(
+        frames.slice(117 * fps, 124 * fps).some((f) => f.kit || f.pads),
+      ).toBe(false);
     if (id === "bite") {
+      for (const t of [287.5, 303.82, 308.24])
+        expect(sample(frames, t)).toMatchObject({ laugh: 1, vocal: 0 });
+      expect(sample(frames, 310.76).seven).toBeGreaterThan(0.3);
       expect(sample(frames, 13).bookend).toBe(1);
       expect(sample(frames, 306).bookend).toBe(1);
       expect(sample(frames, 40)).toMatchObject({
@@ -218,7 +295,6 @@ test.each(tracks)(
       expect(sample(frames, 213).bookend).toBe(1);
     }
     if (id === "move") {
-      expect(frames.length).toBe(Math.round(seconds * fps));
       expect(sample(frames, 1).keys).toBeGreaterThan(0);
       expect(sample(frames, 208.8).keys).toBeGreaterThan(0);
       expect(frames.slice(5 * fps, 7 * fps).some((f) => f.kit)).toBe(true);

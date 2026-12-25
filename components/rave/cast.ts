@@ -298,19 +298,20 @@ const bills: Record<string, Bill> = {
   floor: { lines: [], players: [10, 13] },
   louder: {
     lines: [
-      [2, "bassist", 90.46, 92.86],
+      [2, "bassist", 90.46, 92.78],
       [2, "bassist", 103.48, 105.38],
       [2, "bassist", 133.36, 135.1],
-      [2, "bassist", 136.18, 137.62],
-      [2, "bassist", 139, 140.5],
-      [2, "bassist", 141.82, 143.74],
+      [2, "bassist", 136.96, 137.9],
+      [2, "bassist", 139.96, 140.94],
+      [2, "bassist", 142.94, 143.94],
       [2, "bassist", 159.52, 160.92],
       [2, "bassist", 162.44, 165.32],
-      [2, "bassist", 201.78, 205.72],
-      [2, "bassist", 207.72, 211.2],
-      [2, "bassist", 230.54, 235.08],
+      [2, "bassist", 203.64, 210.46],
+      [2, "bassist", 223.2, 228.72],
+      [2, "bassist", 229.34, 238.2],
       [2, "bassist", 278.05, 279.74],
-      [2, "bassist", 286.9, 291.12],
+      [2, "bassist", 284, 288.88],
+      [2, "bassist", 291.46, 293.22],
     ],
     players: [12, 16],
   },
@@ -335,12 +336,12 @@ const bills: Record<string, Bill> = {
       [2, "bassist", 122.98, 124.18],
       [2, "bassist", 127.42, 141.4],
       [2, "bassist", 170.64, 172.06],
-      [2, "bassist", 190.62, 191.82],
-      [2, "bassist", 194.26, 195.64],
-      [2, "bassist", 198.02, 199.12],
-      [2, "bassist", 201.72, 202.78],
-      [2, "bassist", 227.98, 228.6],
-      [2, "bassist", 235.54, 236.52],
+      [2, "bassist", 190.62, 191.86],
+      [2, "bassist", 194.28, 195.7],
+      [2, "bassist", 197.98, 199.16],
+      [2, "bassist", 201.74, 203],
+      [2, "bassist", 228, 228.86],
+      [2, "bassist", 235.52, 236.54],
       [0, "seven", 29.8, 38.18],
     ],
     players: [8, 15],
@@ -382,6 +383,40 @@ const bills: Record<string, Bill> = {
       [2, "bassist", 212.06, 214.16],
     ],
     players: [8, 10],
+  },
+  snake: {
+    lines: [
+      [0, "seven", 61.78, 76.04],
+      [2, "bassist", 150, 165.08],
+      [2, "bassist", 183.46, 187.2],
+      [2, "bassist", 253.02, 254.9],
+      [2, "bassist", 260.4, 262.54],
+      [2, "bassist", 267.78, 269.58],
+      [2, "bassist", 275.18, 277.3],
+    ],
+    players: [8, 13],
+  },
+  deep: {
+    lines: [
+      [0, "seven", 29.72, 50.7],
+      [0, "seven", 174.26, 185.18],
+      [1, "bassist", 106.44, 129.94],
+      [1, "bassist", 185.18, 188.94],
+      [1, "bassist", 215.74, 217.68],
+    ],
+    players: [12, 10],
+  },
+  hotbox: {
+    lines: [
+      [0, "seven", 41.16, 67.04],
+      [0, "seven", 123.76, 135.18],
+      [1, "bassist", 109.02, 123.76],
+      [2, "bassist", 68.34, 91.22],
+      [2, "bassist", 137.28, 145.48],
+      [2, "bassist", 174.86, 179.44],
+      [2, "bassist", 205, 217.04],
+    ],
+    players: [3],
   },
 };
 // Only the actual guitars and basses stay strapped on. The keytar and
@@ -441,8 +476,10 @@ export function lineup(track: string) {
     const other = places.indexOf(destination);
     [places[id], places[other]] = [destination, places[id]];
   }
-  vocalists.forEach((id, i) => swap(id, i));
-  players.forEach((id, i) => swap(id, 4 + i));
+  // Four staircases. A third vocalist takes the first outer position.
+  const outer = [...vocalists.slice(2), ...players];
+  vocalists.slice(0, 2).forEach((id, i) => swap(id, i));
+  outer.forEach((id, i) => swap(id, 4 + i));
   return {
     ...blocking(track, [...vocalists, ...players]),
     places,
@@ -467,7 +504,13 @@ export function splitVoices(bill: BillOrder, t: number, a: Motion) {
       voices[id] = a.laugh ? 0 : a[lane];
       band[lane] = 0;
       band[mic] = 0;
-      if (voices[id] > 0.035 || (focus < 0 && mics[id] > 0.5)) {
+      // A raised guest mic during a rest must not steal the shot from
+      // the answering singer, even during rapid call and response.
+      const reply = lane === "seven" ? a.bassist : a.seven;
+      if (
+        voices[id] > 0.035 ||
+        (focus < 0 && mics[id] > 0.5 && reply <= 0.035)
+      ) {
         focus = id;
         // Let the director cut away during long verses.
         feature = (t - start) % 16 < 7;
@@ -487,9 +530,7 @@ export function seat(id: number) {
   };
 }
 export function stageMark(b: BillOrder, id: number) {
-  const v = b.vocalists.indexOf(id),
-    p = b.players.indexOf(id);
-  return v >= 0 ? (v ? 1 : -1) * 1.79 : p >= 0 ? (p ? 1 : -1) * 5.08 : 0;
+  return b.walks[id] ? seat(b.places[id]).x : 0;
 }
 // One trip each way, evaluated from media time even after a seek.
 export function passage(t: number, duration: number, walk: Walk | undefined) {

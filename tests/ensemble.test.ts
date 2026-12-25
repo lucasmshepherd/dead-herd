@@ -218,6 +218,78 @@ test("High on the Low End hands the verse back to Seven and reserves both growls
   expect(at(205).voices).toEqual([0, 0, 0]);
 });
 
+test.each([
+  [
+    "snake",
+    [
+      [68, 0],
+      [153, 2],
+      [166, -1],
+      [185, 2],
+      [188, -1],
+      [249, -1],
+      [254, 2],
+      [256, -1],
+      [261, 2],
+      [267, -1],
+      [269, 2],
+      [271, -1],
+      [276, 2],
+      [327, -1],
+    ],
+  ],
+  [
+    "deep",
+    [
+      [32, 0],
+      [52, -1],
+      [112, 1],
+      [131, -1],
+      [176, 0],
+      [187, 1],
+      [216.5, 1],
+      [219.54, -1],
+    ],
+  ],
+  [
+    "hotbox",
+    [
+      [43, 0],
+      [69, 2],
+      [71.67, -1],
+      [73, 2],
+      [75, -1],
+      [76.3, 2],
+      [78.5, -1],
+      [112.5, 1],
+      [125, 0],
+      [138, 2],
+      [139.8, -1],
+      [176, 2],
+      [206, 2],
+      [211, -1],
+      [216, 2],
+      [218, -1],
+    ],
+  ],
+] as const)(
+  "%s sends the vocal and camera to the performing artist",
+  (id, turns) => {
+    const bill = lineup(id),
+      frames = read(id);
+    const cast = [...bill.vocalists, ...bill.players];
+    expect(new Set(cast.map((i) => stageMark(bill, i))).size).toBe(cast.length);
+    for (const [t, who] of turns) {
+      const a = sample(frames, t);
+      const part = splitVoices(bill, t, a);
+      expect(part.focus, id + " at " + t).toBe(who);
+      expect(who < 0 ? part.band.seven : part.voices[who]).toBeGreaterThan(
+        0.035,
+      );
+    }
+  },
+);
+
 test("Rivet never takes female leads or clean male singing", () => {
   const a = {
     ...sample([], 0),

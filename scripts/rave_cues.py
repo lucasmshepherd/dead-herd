@@ -23,10 +23,9 @@ FPS = 50
 HOP = 441
 # Seconds on the media clock. Laughter takes priority over both vocalists.
 SHOW = {
-    "bite": ("seven", 41.8, 301.7, [(39.55, 41.7), (99.92, 102.08),
-        (103.05, 105.15), (106.25, 107.9), (290.9, 292.45), (295.4, 297.96)]),
-    "floor": ("seven", 10.1, 315.1, [(102.04, 105.05), (109.02, 109.92),
-        (112.42, 113.44), (115.84, 116.65), (118.7, 119.52), (179.25, 180.32)]),
+    "bite": ("seven", 41.8, 301.7, [(39.55, 41.7), (287.04, 288.8),
+        (303.6, 304.08), (307.94, 308.68)]),
+    "floor": ("seven", 10.1, 315.1, [(102.04, 105.05), (207.96, 208.46)]),
     "louder": ("bassist", 25, 292, []),
     "drop": ("seven", 20.2, 327.9, [(357.52, 359.3)]),
     "move": ("seven", 22.9, 325.7, [(19.76, 21.96), (328.38, 329.28), (333.58, 335.68)]),
@@ -46,6 +45,44 @@ SHOW = {
 # remaining pitched chops, echoes and recorded announcements go to keys.
 # Within each window the stem envelope still controls every syllable/rest.
 SEVEN = {
+    # Keep Seven on the counts, verses, whispers and screams. The
+    # pitched stutters between choruses are triggered from the keys.
+    "bite": [(12.54, 14.36), (19.12, 20.88), (25.42, 27.04), (38.24, 39.56),
+             (53.54, 80.14), (81.68, 93.2),
+             (98.02, 99.44), (101.92, 102.56), (105, 105.72), (107.92, 108.5),
+             (111.34, 112.16), (117.86, 118.88),
+             (124.26, 161.58), (163.12, 165.34), (170.62, 171.48), (177.22, 190.56),
+             (199.06, 213.88), (214.08, 233.38), (235.42, 237), (242.34, 243.5),
+             (248.16, 275.36), (276.88, 280.64), (282.42, 286.2),
+             (294, 294.98), (300.26, 301.4),
+             (305.2, 306.2), (310.5, 310.96)],
+    "floor": [(12.66, 14.88), (19.38, 21.6), (51.4, 76.36),
+              (78.62, 94.95), (95.58, 96.14), (97.94, 98.64), (101.3, 102.04),
+              (107.24, 108.94), (114.18, 115.84), (121.36, 146.92), (149.1, 165.6),
+              (178.4, 179.26), (192.46, 207.06), (208, 210.62), (211.8, 213.64),
+              (216.56, 218.12), (224.22, 225.14), (228.46, 230.38), (232.72, 233.82), (234.68, 235.82),
+              # The extra "one" between counts is a sampled repeat.
+              (241.94, 242.26), (242.84, 243.18), (243.68, 244.04),
+              (245.4, 245.74), (246.28, 246.64), (247.16, 247.5),
+              (248.88, 249.22), (249.84, 250.4), (250.64, 251.12),
+              (252.38, 252.78), (253.2, 253.72), (254.14, 254.6), (260.84, 261.64), (268.4, 269.94), (274.92, 297.62),
+              (302.8, 304.8), (310.86, 312.16), (317.36, 318.98)],
+    "snake": [(31, 42), (52.38, 54.42), (61.78, 86.24), (88.02, 91.98),
+              (92.36, 106.8), (107.08, 121.08), (165.08, 183.46), (187.2, 203.02),
+              (203.48, 216.34), (247.44, 253.02), (254.9, 260.4), (265.46, 267.78),
+              (269.58, 275.18), (318.48, 320.22), (321.7, 342.22),
+              (343.22, 347.96), (349.94, 353.78)],
+    "deep": [(29.72, 56.38), (58.54, 63.66), (65.2, 66.32), (67.06, 70.76),
+             (72.78, 77.48), (129.94, 142.9), (144.98, 146.12), (146.86, 150.2),
+             (152.58, 158.74), (174.26, 185.18), (217.68, 218.46), (219, 220.16),
+             (224.32, 225.38), (226.16, 227.18), (237.34, 241.26), (242.6, 247.32)],
+    "hotbox": [(41.16, 67.04), (71.02, 72.68), (74.38, 75.66), (77.4, 82.94),
+               (84.7, 86.62), (91.22, 93.6), (123.76, 135.18),
+               (139.06, 140.8), (142.48, 143.78), (145.48, 150.38),
+               (151.16, 152.26), (154.64, 156.26), (158.08, 159.52), (161.54, 163.06),
+               (165, 166.22), (168.38, 169.84), (171.86, 173.06),
+               (206.98, 208.64), (210.26, 211.9), (213.7, 215.38), (217.04, 218.7),
+               (238.38, 242.32), (261.06, 262.6)],
     "low": [(18.06, 20.72), (38.42, 42.18), (45.34, 49.28),
             (51.28, 70.14), (70.7, 84.92), (88.46, 90.6), (91.02, 98.12),
             (142.5, 144.1), (145.28, 147.4), (148.58, 163), (166.32, 176.3),
@@ -84,6 +121,29 @@ SEVEN = {
              (151.64, 161.68), (161.98, 164.86)],
 }
 BASSIST = {
+    # Leave gaps for the lead guitar, the heartbeat and the end of each
+    # "turn it up" instead of tracking the distorted tail as another line.
+    "louder": [(9.64, 12.88), (22.38, 24.18), (35.88, 58.72),
+               (71.64, 74.04), (77.72, 81.5), (83.94, 92.78),
+               (103.42, 117.14), (119.24, 120.16), (121.62, 122.14), (124.3, 125.72),
+               (127.06, 128.86), (130.12, 131.82), (133.36, 134.88),
+               (136.96, 137.9), (139.96, 140.94), (142.94, 143.94),
+               (144.78, 154.26), (156.78, 165.3), (183.16, 210.46),
+               (216.92, 219.56), (221.46, 222.46), (223.2, 227.2), (227.72, 228.72),
+               (229.34, 230.44), (230.78, 233.16), (233.68, 238.2),
+               (241.36, 269.78), (272.3, 274.38), (278, 279.86),
+               (284, 288.88), (291.46, 293.22)],
+    "snake": [(150, 165.08), (183.46, 187.2), (253.02, 254.9),
+              (260.4, 262.54), (267.78, 269.58), (275.18, 277.3)],
+    "deep": [(79.74, 80.64), (81.62, 84.94), (87.04, 92.12),
+             (94.24, 95.04), (96.2, 99.64), (101.66, 106.44),
+             (106.48, 106.92), (107.1, 107.58), (108.56, 129.94),
+             (185.18, 188.94), (215.74, 217.68)],
+    "hotbox": [(68.34, 71.02), (72.68, 74.38), (75.66, 77.4), (82.94, 84.7),
+               (89.24, 91.22), (109.02, 109.62), (110.34, 123.76),
+               (137.28, 139.06), (140.8, 142.48), (143.78, 145.48),
+               (174.86, 179.44), (205, 206.98), (208.64, 210.26),
+               (211.9, 213.7), (215.38, 217.04)],
     # Knox's pickups and verse, then Rivet's two isolated growls.
     "low": [(127.38, 127.8), (128.22, 128.68), (129.04, 142.5),
             (199.38, 201.44), (212.06, 214.16)],
@@ -107,6 +167,14 @@ BASSIST = {
 # Restrict the headset to layered passages. Growls and distortion can
 # otherwise look like an independent second harmonic series.
 HARMONIES = {
+    "bite": [(80.54, 93.2), (154.6, 165.34), (249, 275.36)],
+    "floor": [(78.62, 94.95), (149.1, 165.6), (193.7, 206.6), (275.16, 287.6)],
+    "louder": [(51.4, 58.72), (187, 199.6), (242, 263)],
+    "drop": [(78, 85), (130, 136), (174, 180.96), (204, 215), (223, 232), (290, 298)],
+    "move": [(125, 130), (169.8, 175.6), (218, 240), (252, 263)],
+    "snake": [(76, 85.26), (89, 91.9), (180, 183.46), (325.86, 329.64)],
+    "deep": [(58.54, 63.66), (72.78, 77.48), (152.58, 158.74), (237.34, 240)],
+    "hotbox": [(81.54, 82.9), (210.46, 211.9)],
     "low": [(77, 83.64), (91.5, 98.12), (156.44, 162.9), (168.78, 176.3)],
     "break": [(97.28, 108.68), (172.06, 190.62)],
     "cheese": [(57.24, 69.94), (132, 145.3), (197.8, 210), (226, 232)],
@@ -332,6 +400,51 @@ def bake(song, rows, export_stems=False):
         synth = synth + guitar * np.repeat(brass, HOP) + drums * np.repeat(ticks, HOP)
         bells = brass | ticks
         keys[bells] = part(synth, .001)[bells]
+    # Only reassign a source where listening confirms the instrument.
+    # A long bent guitar note often lands in the vocal or synth channel.
+    if song == "bite":
+        bells = intervals(timeline, (0, 37.56), (306.24, 310.4))
+        lead = part(guitar, .006, intervals(timeline, (47.5, 52), (154.5, 165.24),
+                                            (233.56, 235.6), (248.18, 275.24)))
+        synth += guitar * np.repeat(bells, HOP)
+        keys[bells] = part(synth, .001)[bells]
+    if song == "floor":
+        lead = part(guitar, .006, intervals(timeline, (77, 78.4), (137, 147.18),
+                                            (151.54, 165.36), (165.5, 178.56),
+                                            (235.18, 258.26), (297.6, 302.86)))
+        # The opening riff and the post-chorus pitched hook are loops.
+        hook = intervals(timeline, (0, 38.18), (99, 109), (179.22, 193.24),
+                         (218.66, 224.16), (305, 314.8))
+        synth += guitar * np.repeat(hook, HOP)
+        keys[hook] = part(synth, .002)[hook]
+    if song == "louder":
+        lead = part(guitar, .006, intervals(timeline, (6.22, 58.84), (74.22, 90.6),
+                    (105, 116.96), (125.78, 133.36), (144.2, 165.14), (183, 210.34),
+                    (216.88, 238.2), (241, 265.52), (281.52, 295.84)))
+    if song == "snake":
+        # The highest bends bleed into vocals during each long solo.
+        solo = intervals(timeline, (146.9, 149.96), (237.9, 247.44), (293.94, 318.46))
+        guitar = guitar + voice * np.repeat(solo, HOP)
+        lead = part(guitar, .005, intervals(timeline, (0, 31), (41.88, 49.74),
+                    (57.12, 61.92), (85.94, 88.9), (96, 120.84), (121.56, 165.08),
+                    (180.92, 203.44), (207.48, 247.86), (262.48, 318.64),
+                    (320.04, 335.98), (344.2, 350), (353.7, 361.4)))
+    if song == "deep":
+        bends = intervals(timeline, (0, 7), (231, 237.44))
+        guitar = guitar + (other + voice) * np.repeat(bends, HOP)
+        lead = part(guitar, .005, intervals(timeline, (0, 28.08), (56.04, 58.56),
+                    (63.32, 67.18), (70.62, 73.06), (76.56, 106.64), (143.12, 147),
+                    (150.36, 152.86), (156.26, 160.2), (187.84, 217.6),
+                    (222.94, 237.44), (238, 242.8), (252, 254), (258.16, 260.8)))
+        bells = timeline >= 260.82
+        keys[bells] = part(synth, .001)[bells]
+    if song == "hotbox":
+        lead = part(guitar, .006, intervals(timeline, (0, 10.98), (18.58, 21.38),
+                    (25.54, 28), (32.48, 36.76), (38.5, 41.36), (69.16, 110.98), (134.3, 150.3), (169.64, 172.44), (178.38, 233.54),
+                    (243.96, 245.1), (258.8, 259.7)))
+        bells = intervals(timeline, (10.94, 13.64), (150.8, 165.08), (233.5, 237.9),
+                          (247.86, 258.8), (261, 267.14))
+        keys[bells] = part(synth, .001)[bells]
     if song == "low":
         # Follow the wah bends and solos through dips in the guitar tag.
         riffs = intervals(timeline, (.12, 16.08), (27.5, 39.18), (69.84, 71.94),
@@ -424,7 +537,33 @@ def bake(song, rows, export_stems=False):
     if song == "drop":
         # Exclude whispers and choir tails.
         hits &= (timeline >= 5.8) & ((timeline < 328) | (timeline >= 340.9))
+    if song == "bite":
+        hits &= ~intervals(timeline, (0, 12.32), (199, 214), (303.44, 313.08))
+    if song == "floor":
+        hits &= ~intervals(timeline, (165.54, 168.88), (207.22, 233.02), (317.34, 319.08))
+    if song == "louder":
+        # Opening rumble and the heartbeat under the whispered dialogue.
+        hits &= ~intervals(timeline, (0, 12.84), (117, 124.32))
+    if song == "snake":
+        hits &= ~intervals(timeline, (93.22, 96.02), (203.48, 207.42),
+                           (252.96, 254.92), (260.36, 262.5), (335.96, 353.7))
+    if song == "deep":
+        hits &= ~intervals(timeline, (185.18, 188.26), (260.84, 267.2))
+    if song == "hotbox":
+        hits &= ~intervals(timeline, (174.42, 178.34), (259.6, 269.2))
+        fx[round(13.68 * FPS)] = 1
     kick[~hits] = snare[~hits] = hat[~hits] = 0
+    # The low band can peak a frame later than the crack of the same
+    # drum. Seat both contacts on the frame nearest the sharp attack.
+    pairs = np.flatnonzero((snare[:-1] > 0) & (kick[1:] > 0))
+    if len(pairs):
+        offsets = np.arange(HOP * 2)
+        edges = np.abs(np.diff(drums, prepend=drums[0]))
+        peak = edges[pairs[:, None] * HOP + offsets].argmax(axis=1)
+        contact = pairs + (peak > HOP // 2)
+        kick[contact], snare[contact] = kick[pairs + 1], snare[pairs]
+        kick[pairs[contact == pairs] + 1] = 0
+        snare[pairs[contact != pairs]] = 0
     sub = maximum_filter1d(percussion[:, 2:9].sum(axis=1), 5)
     electronic = (d(163) > .10) & (d(163) > 1.5 * d(162))
     pads = (kick > 0) & ((sub > np.percentile(sub, 92)) | (electronic & (kick > .72)))
@@ -434,11 +573,11 @@ def bake(song, rows, export_stems=False):
         laugh[(timeline >= start) & (timeline < end)] = 1
     vocal = norm(gaussian_filter1d(level(voice), 1), .005, 90) * (1 - laugh)
     untreated = vocal.copy()
-    # The opening risers are loud in the separated vocal channel. Keep
-    # the three counts, "still awake" and the closing count as spoken lines.
     if song == "bite":
-        for start, end in [(0, 12.38), (14.55, 19.1), (21.1, 25.3), (27.3, 38.1), (41.7, 53.4)]:
-            vocal[(timeline >= start) & (timeline < end)] = 0
+        # The last whispered words sit far below the sung phrases.
+        whisper = intervals(timeline, (310.5, 310.96))
+        vocal[whisper] = norm(gaussian_filter1d(level(voice)[whisper], 1), .001)
+        untreated[whisper] = vocal[whisper]
         for t in [1.1, 7.1, 14.6, 27.5, 35.4, 42.1]:
             fx[round(t*FPS)] = 1
     if song == "drop":
@@ -480,13 +619,32 @@ def bake(song, rows, export_stems=False):
     female, male = (vocal, muted) if vocalist == "seven" else (muted, vocal)
     if song == "move":
         female, male = move_voices(timeline, vocal)
-    if song in SEVEN:
-        female = vocal * intervals(timeline, *SEVEN[song])
+    if song in SEVEN or song in BASSIST:
+        female = vocal * intervals(timeline, *SEVEN.get(song, []))
         male = vocal * intervals(timeline, *BASSIST.get(song, []))
         vocal = np.maximum(female, male)
     # Previously excluded risers, processed replies and sampled choirs
     # have their own note envelope, independent of the live microphones.
     samples = np.maximum(0, untreated - vocal)
+    if song == "louder":
+        # Keep the drum roll, guitar wash and fading breaths off the keys.
+        samples *= intervals(timeline, (0, 9.6), (24.18, 35.88), (58.72, 71.64),
+                             (92.78, 103.42), (165.3, 183.16), (210.46, 216.92),
+                             (269.78, 272.3), (274.38, 278), (279.86, 284))
+    if song == "floor":
+        # Leave the exposed bass break alone. The voice source still
+        # contains the release of the previous shout under the riff.
+        samples[intervals(timeline, (165.54, 178.4), (207, 218.66))] = 0
+    if song == "snake":
+        samples *= intervals(timeline, (54.42, 61.78), (121.08, 121.56), (320.22, 321.7))
+    if song == "deep":
+        samples *= intervals(timeline, (28, 29.72), (80.64, 81.62), (95.04, 96.2),
+                             (158.74, 174.26), (188.94, 189.48), (247.32, 260.82))
+        keys[bends] = 0
+    if song == "hotbox":
+        # The same filtered vocal loop opens and closes the recording.
+        samples *= intervals(timeline, (13.92, 18.84), (20.84, 25.7), (27.72, 32.64),
+                             (34.72, 39.66), (93.6, 96.4), (135.18, 137.28), (245.34, 256.48))
     if song == "low":
         # Only the delayed verse endings and chopped "ground" are played
         # back. Keep distorted guitar bleed between growls off the keys.
@@ -498,10 +656,6 @@ def bake(song, rows, export_stems=False):
     backing = backing_vocal(voice_spec, vocal, vocalist == "bassist")
     if song in HARMONIES:
         backing *= intervals(timeline, *HARMONIES[song])
-    if song == "move":
-        backing[intervals(timeline, (0, 30), (205.3, 218.6), (325.6, 336))] = 0
-    if song == "drop":
-        backing[intervals(timeline, (0, 28), (347, 360))] = 0
     channels = [energy, brightness, kick, snare, hat, pads, regular, fx, keys, key_note,
                 low, low_note, pluck, lead, note, pick, female, male, rounded, laugh, bookend, blackout, backing,
                 midrange(song, len(timeline))]
@@ -539,4 +693,6 @@ if __name__ == "__main__":
     with path.open("w", newline="") as f:
         log = csv.writer(f)
         log.writerow(["track", "part", "start_seconds", "end_seconds"])
-        log.writerows(rows)
+        # A single-song bake must preserve the release order.
+        order = {name: i for i, name in enumerate(SHOW)}
+        log.writerows(sorted(rows, key=lambda row: order[row[0]]))

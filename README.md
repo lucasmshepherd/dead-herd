@@ -54,7 +54,7 @@ On “Nobody Move”, Seven sings lead and the bassist answers the low calls. Th
 
 The five resident artists share the stage with guests listed by song in `components/rave/cast.ts`. Guests take the stairs at staggered times and at individual speeds, stay through rests, and leave in a different order at the end of the song. Other guests dance in the audience. Guitarists and bassists keep their instruments through the full set of verses, breaks and solos. Only the opening and closing transitions use their stands. Other players can set their gear down during long rests. Gear for artists in the crowd stays on the side shelves. The pickup and release animations follow playback time, including after a seek. Local files have no assigned cast, so all guests dance in the crowd.
 
-Each vocal entry gives a guest index, the original voice channel, and start and end times in seconds. These are editorial assignments. Zia and Knox take the rap verses and Rivet only takes the deep male growls on Born to Break, I Thought the End Would Be Louder and High on the Low End. Seven keeps the female screams. Look for Zia at 0:46 in Hush Money and Rivet at 2:10 in Born to Break. In Mama Six Stories Tall, Knox hands the verse to Zia at 2:14. The original cue amplitudes still drive the mouths. Update the assignments when a master changes.
+Each vocal entry gives a guest index, the original voice channel, and start and end times in seconds. These are editorial assignments. Zia and Knox take the rap verses and Rivet only takes the deep male growls on Born to Break, I Thought the End Would Be Louder, High on the Low End, Black Snake Rattle That Tail and Hotbox. Seven keeps the female screams. Look for Zia at 0:46 in Hush Money and Rivet at 2:10 in Born to Break. In Mama Six Stories Tall, Knox hands the verse to Zia at 2:14. The original cue amplitudes still drive the mouths. Update the assignments when a master changes.
 
 Run `python scripts/rave_cues.py --song ride` to regenerate the performance cues for “Ride Slow”. Substitute the track's URL fragment for `ride`. The optional `--export-stems` flag writes six WAVs to `stems/<id>/` for local review. Git ignores this folder. Lyrics were transcribed from the recordings. Banner, title and cover prompts for recent singles are in `scripts/<id>-art-prompts.txt`.
 
@@ -80,6 +80,9 @@ The wardrobe and face coordinates in `components/rave` use the supplied artwork 
 - [Cost Too Much To Be Broke](http://localhost:41737/#broke)
 - [Hush Money](http://localhost:41737/#hush)
 - [High on the Low End](http://localhost:41737/#low)
+- [Black Snake Rattle That Tail](http://localhost:41737/#snake)
+- [Three Deep](http://localhost:41737/#deep)
+- [Hotbox](http://localhost:41737/#hotbox)
 
 Opening a track link selects the song and waits for the visitor to press Play. Clicking a cover starts playback immediately.
 

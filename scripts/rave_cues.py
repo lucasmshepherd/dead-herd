@@ -37,6 +37,9 @@ SHOW = {
     "broke": ("seven", 15, 175, []),
     "hush": ("seven", 8.72, 183.66, [(82.56, 84.32)]),
     "low": ("seven", 12.2, 310.8, []),
+    "snake": ("seven", 16, 353.5, []),
+    "deep": ("seven", 14.5, 259.4, []),
+    "hotbox": ("seven", 13.7, 261.4, []),
 }
 
 # Live mic windows in seconds, reviewed against the isolated voices. The
